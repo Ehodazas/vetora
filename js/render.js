@@ -1,0 +1,75 @@
+// Pure HTML-string renderers shared by the browser and scripts/build.mjs (prerender = no layout shift, works without JS).
+import { CARE, SERVICES, PRICES, PRICE_CATEGORIES, PREP, HOURS, CLINIC, STAGES } from './data.js';
+
+const svc = id => SERVICES.find(s => s.id === id);
+
+export function explorerPanel(animal, stage) {
+  const c = CARE[animal][stage];
+  const st = STAGES.find(s => s.id === stage);
+  return `<div class="ex-panel__head">
+      <h3 class="ex-panel__title">${st.label}</h3>
+      <p class="ex-panel__age">${c.age}</p>
+      <p class="ex-panel__lead">${c.lead}</p>
+    </div>
+    <ul class="ex-panel__list" role="list">
+      ${c.items.map(i => `<li class="ex-item">
+        <h4 class="ex-item__t">${i.t}</h4>
+        <p class="ex-item__d">${i.d}</p>
+        <a class="ex-item__link" href="paslaugos.html#${i.s}">${svc(i.s).name}</a>
+      </li>`).join('')}
+    </ul>`;
+}
+
+export function priceRows() {
+  return PRICE_CATEGORIES.map(cat => `<section class="price-group" data-cat="${cat.id}" aria-labelledby="k-${cat.id}">
+    <h2 class="price-group__title" id="k-${cat.id}">${cat.label}</h2>
+    <ul class="price-list" role="list">
+      ${PRICES.filter(p => p.k === cat.id).map(p => `<li class="price-row" data-testid="price-row" data-cat="${p.k}"><span class="price-row__name">${p.n}</span><span class="price-row__price">${p.p}</span></li>`).join('')}
+    </ul>
+  </section>`).join('');
+}
+
+export function prepPanel(id) {
+  const v = PREP.find(p => p.id === id);
+  if (v.urgent) {
+    return `<div class="prep-urgent" data-testid="prep-urgent">
+      <h2 class="prep-panel__title">Skubiu atveju nesiruoškite – skambinkite</h2>
+      <p>Paskambinkite prieš atvykdami, kad gydytojas galėtų jūsų laukti. Darbo valandomis: <a class="prep-urgent__tel" href="${CLINIC.phoneHref}">${CLINIC.phone}</a> <span class="demo-tag">demonstracinis numeris, neveikia</span></p>
+      <p><a href="skubi-pagalba.html">Kada skambinti nedelsiant ir ką daryti pakeliui</a></p>
+    </div>`;
+  }
+  const subject = encodeURIComponent(`Vizitas: ${v.label}`);
+  const body = encodeURIComponent(`Laba diena,\n\nnorėčiau užsiregistruoti vizitui: ${v.label.toLowerCase()}.\nGyvūnas (rūšis, amžius):\nTinkamos dienos ir laikas:\nTelefonas:\n\nAčiū`);
+  return `<h2 class="prep-panel__title">${v.label}</h2>
+    <p class="prep-panel__dur">${v.duration}</p>
+    <ol class="prep-steps">${v.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    <div class="prep-actions">
+      <a class="btn btn--primary" href="${CLINIC.phoneHref}" data-testid="prep-call">Skambinti</a>
+      <a class="btn btn--quiet" href="mailto:${CLINIC.email}?subject=${subject}&amp;body=${body}" data-testid="prep-mail">Rašyti el. laišką</a>
+    </div>`;
+}
+
+export function hoursTable() {
+  return `<table class="hours" data-testid="hours-table">
+    <caption class="sr-only">Darbo laikas</caption>
+    <tbody>${HOURS.map(h => `<tr data-day="${h.day}"><th scope="row">${h.label}</th><td>${h.open ? `${h.open.replace(/^0/, '')}–${h.close}` : 'Nedirbame'}</td></tr>`).join('')}</tbody>
+  </table>`;
+}
+
+// Open-now status for a given Date (evaluated in Europe/Vilnius).
+export function openStatus(now = new Date()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Vilnius', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(now).map(p => [p.type, p.value]));
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
+  const mins = Number(parts.hour) * 60 + Number(parts.minute);
+  const toMin = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+  const fmt = t => t.replace(/^0/, '');
+  const today = HOURS.find(h => h.day === day);
+  if (today.open && mins >= toMin(today.open) && mins < toMin(today.close)) return { open: true, text: `Dabar atidaryta, iki ${fmt(today.close)}` };
+  if (today.open && mins < toMin(today.open)) return { open: false, text: `Šiuo metu uždaryta, atidarysime ${fmt(today.open)}` };
+  for (let i = 1; i <= 7; i++) {
+    const h = HOURS.find(x => x.day === (day + i) % 7);
+    if (h.open) return { open: false, text: `Šiuo metu uždaryta, atidarysime ${i === 1 ? 'rytoj' : h.label.toLowerCase().replace(/is$/, 'į')} ${fmt(h.open)}` };
+  }
+  return { open: false, text: 'Šiuo metu uždaryta' };
+}

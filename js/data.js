@@ -1,0 +1,229 @@
+// VETORA content data. Shared by the browser (ES module) and scripts/build.mjs (static prerender).
+// [DEMO] Clinic facts, hours, prices and contacts are fictional (demo site).
+
+export const CLINIC = {
+  name: 'VETORA',
+  phone: '+370 600 00000', // [DEMO] non-functional demo number
+  phoneHref: 'tel:+37060000000',
+  email: 'registratura@vetora.example', // [DEMO] reserved .example domain
+  address: 'Pavyzdinė g. 12, Vilnius', // [DEMO]
+  mapHref: 'https://www.openstreetmap.org/search?query=Vilnius', // [DEMO] address is fictional
+};
+
+// [DEMO] Opening hours. 0 = Sunday … 6 = Saturday. Times in Europe/Vilnius.
+export const HOURS = [
+  { day: 1, label: 'Pirmadienis', open: '08:00', close: '20:00' },
+  { day: 2, label: 'Antradienis', open: '08:00', close: '20:00' },
+  { day: 3, label: 'Trečiadienis', open: '08:00', close: '20:00' },
+  { day: 4, label: 'Ketvirtadienis', open: '08:00', close: '20:00' },
+  { day: 5, label: 'Penktadienis', open: '08:00', close: '20:00' },
+  { day: 6, label: 'Šeštadienis', open: '09:00', close: '15:00' },
+  { day: 0, label: 'Sekmadienis', open: null, close: null },
+];
+
+// Life-line explorer. General preventive guidance (WSAVA 2024 vaccination guidelines,
+// AAHA canine and AAHA/AAFP feline life stage guidelines, RWAF for rabbits). No symptoms, no diagnosis.
+export const ANIMALS = [
+  { id: 'suo', label: 'Šuo' },
+  { id: 'kate', label: 'Katė' },
+  { id: 'triusis', label: 'Triušis ar graužikas' },
+];
+export const STAGES = [
+  { id: 'jauniklis', label: 'Jauniklis' },
+  { id: 'suauges', label: 'Suaugęs' },
+  { id: 'senjoras', label: 'Senjoras' },
+];
+
+export const CARE = {
+  suo: {
+    jauniklis: {
+      age: 'Iki 1 metų',
+      lead: 'Pirmieji mėnesiai lemia, kaip šuniukas augs ir kaip jaus veterinarijos klinikoje visą gyvenimą.',
+      items: [
+        { t: 'Vakcinacijos kursas', d: 'Pradedamas nuo 6–8 savaičių, kartojamas kas 2–4 savaites, kol šuniukui sukaks 16 savaičių ar daugiau. Tikslų planą sudarome per pirmą vizitą.', s: 'profilaktika' },
+        { t: 'Ženklinimas ir registracija', d: 'Mikroschema ir įrašas augintinių registre Lietuvoje privalomi šunims, katėms ir šeškams.', s: 'profilaktika' },
+        { t: 'Parazitų prevencija', d: 'Kirmėlių, erkių ir blusų prevencijos planas pagal amžių, svorį ir gyvenimo būdą.', s: 'profilaktika' },
+        { t: 'Sterilizacijos aptarimas', d: 'Kada ir ar verta – aptariame individualiai, atsižvelgdami į veislę ir dydį.', s: 'chirurgija' },
+      ],
+    },
+    suauges: {
+      age: 'Maždaug 1–7 metai',
+      lead: 'Suaugęs šuo dažnai atrodo sveikas, todėl kasmetinė apžiūra padeda pastebėti pokyčius anksčiau nei jie sukelia rūpesčių.',
+      items: [
+        { t: 'Kasmetinė sveikatos apžiūra', d: 'Širdis, oda, ausys, akys, sąnariai ir svorio pokyčiai per metus.', s: 'profilaktika' },
+        { t: 'Vakcinų pakartojimas', d: 'Pagal individualų planą: dalis vakcinų kartojama kasmet, kitos – rečiau. Pasiutligės vakcinacija – pagal teisės aktų reikalavimus ir kelionių planus.', s: 'profilaktika' },
+        { t: 'Dantų patikra', d: 'Apnašos ir dantenų būklė įvertinamos per kiekvieną apžiūrą; prireikus planuojamas dantų valymas.', s: 'odontologija' },
+        { t: 'Svoris ir mityba', d: 'Antsvoris trumpina gyvenimą, todėl kartu nustatome tinkamą racioną.', s: 'profilaktika' },
+      ],
+    },
+    senjoras: {
+      age: 'Nuo maždaug 7 metų, didelių veislių – anksčiau',
+      lead: 'Vyresniam šuniui apžiūros reikia dažniau: daug amžiaus pokyčių galima lengvinti, jei jie pastebimi laiku.',
+      items: [
+        { t: 'Apžiūra kas 6 mėnesius', d: 'Du vizitai per metus leidžia palyginti svorį, judrumą ir elgesį.', s: 'profilaktika' },
+        { t: 'Kraujo ir šlapimo tyrimai', d: 'Profilaktiniai tyrimai parodo inkstų, kepenų ir kitų organų būklę.', s: 'diagnostika' },
+        { t: 'Judėjimas ir sąnariai', d: 'Aptariame, kaip palengvinti kasdienį judėjimą namuose ir pasivaikščiojimuose.', s: 'profilaktika' },
+        { t: 'Dantys ir burna', d: 'Vyresniems šunims dantų priežiūra ypač svarbi ėdimui ir savijautai.', s: 'odontologija' },
+      ],
+    },
+  },
+  kate: {
+    jauniklis: {
+      age: 'Iki 1 metų',
+      lead: 'Kačiukas greitai auga, o ramus pirmas vizitas padeda katei vėliau lengviau priimti apžiūras.',
+      items: [
+        { t: 'Vakcinacijos kursas', d: 'Nuo 6–8 savaičių, kartojamas kas 2–4 savaites iki 16 savaičių ar vėliau.', s: 'profilaktika' },
+        { t: 'Ženklinimas ir registracija', d: 'Mikroschema ir registracija privalomos ir katėms, net jei jos gyvena tik namuose.', s: 'profilaktika' },
+        { t: 'Parazitų prevencija', d: 'Planas priklauso nuo to, ar katė išeina į lauką.', s: 'profilaktika' },
+        { t: 'Sterilizacija', d: 'Aptariame tinkamą laiką ir tai, kaip pasiruošti operacijai.', s: 'chirurgija' },
+      ],
+    },
+    suauges: {
+      age: 'Maždaug 1–10 metų',
+      lead: 'Katės ilgai slepia negalavimus, todėl kasmetinė apžiūra yra paprasčiausias būdas pastebėti pokyčius.',
+      items: [
+        { t: 'Kasmetinė sveikatos apžiūra', d: 'Svoris, kailis, dantys, širdis ir elgesio pokyčiai.', s: 'profilaktika' },
+        { t: 'Vakcinos pagal gyvenimo būdą', d: 'Namų ir lauko katėms planas skiriasi – sudarome individualiai.', s: 'profilaktika' },
+        { t: 'Dantų priežiūra', d: 'Dantų ligos katėms dažnos ir ilgai nepastebimos namuose.', s: 'odontologija' },
+        { t: 'Svoris ir mityba', d: 'Sterilizuotoms katėms dažnai reikia kitokio raciono.', s: 'profilaktika' },
+      ],
+    },
+    senjoras: {
+      age: 'Nuo maždaug 10 metų',
+      lead: 'Vyresnėms katėms rekomenduojamos dažnesnės apžiūros ir profilaktiniai tyrimai.',
+      items: [
+        { t: 'Apžiūra kas 6 mėnesius', d: 'Svorio ir apetito pokyčius lengviau pastebėti, kai turime ką palyginti.', s: 'profilaktika' },
+        { t: 'Kraujospūdis ir tyrimai', d: 'Kraujospūdžio matavimas, kraujo ir šlapimo tyrimai – inkstų ir skydliaukės būklei įvertinti.', s: 'diagnostika' },
+        { t: 'Dantys ir burna', d: 'Skausmingi dantys gali būti priežastis, kodėl katė ėda mažiau.', s: 'odontologija' },
+        { t: 'Patogumas namuose', d: 'Žemesnis kraikas, šiltos vietos ir lengvai pasiekiamas vanduo.', s: 'profilaktika' },
+      ],
+    },
+  },
+  triusis: {
+    jauniklis: {
+      age: 'Pirmieji mėnesiai',
+      lead: 'Triušiams ir graužikams svarbiausia nuo pradžių tinkama mityba ir laikymo sąlygos.',
+      items: [
+        { t: 'Pirmoji apžiūra', d: 'Įvertiname dantis, kailį, svorį ir aptariame laikymo sąlygas.', s: 'mazieji' },
+        { t: 'Triušių vakcinacija', d: 'Nuo miksomatozės ir hemoraginės ligos (RHD1 ir RHD2). Graužikams vakcinų nereikia.', s: 'mazieji' },
+        { t: 'Mityba', d: 'Šienas turi sudaryti didžiąją raciono dalį – nuo jo priklauso dantys ir virškinimas.', s: 'mazieji' },
+        { t: 'Sterilizacijos aptarimas', d: 'Triušiams sterilizacija dažnai rekomenduojama; laiką aptariame individualiai.', s: 'chirurgija' },
+      ],
+    },
+    suauges: {
+      age: 'Suaugęs gyvūnas',
+      lead: 'Triušių ir graužikų dantys auga visą gyvenimą, todėl reguliari patikra yra pagrindinė profilaktika.',
+      items: [
+        { t: 'Kasmetinė apžiūra', d: 'Triušiams kartu atliekama ir vakcinacija pagal planą.', s: 'mazieji' },
+        { t: 'Dantų patikra', d: 'Netaisyklingai dylantys dantys – dažna triušių ir graužikų problema.', s: 'odontologija' },
+        { t: 'Nagai ir kailis', d: 'Nagų trumpinimas ir kailio priežiūra, ypač ilgaplaukiams.', s: 'mazieji' },
+        { t: 'Svoris', d: 'Mažiems gyvūnams net nedidelis svorio pokytis yra svarbus ženklas.', s: 'mazieji' },
+      ],
+    },
+    senjoras: {
+      age: 'Vyresnio amžiaus gyvūnas',
+      lead: 'Vyresniems triušiams ir graužikams apžiūros reikia dažniau, nes pokyčiai vyksta greitai.',
+      items: [
+        { t: 'Dažnesnės apžiūros', d: 'Kas 6 mėnesius arba dažniau, jei gydytojas rekomenduoja.', s: 'mazieji' },
+        { t: 'Dantys ir ėdimas', d: 'Stebime, ar gyvūnas ėda pakankamai šieno ir ar dantys dyla tolygiai.', s: 'odontologija' },
+        { t: 'Judėjimas', d: 'Žemesni įėjimai, minkštas pagrindas ir patogi aplinka narvelyje ar aptvare.', s: 'mazieji' },
+        { t: 'Svorio stebėjimas', d: 'Svėrimas namuose kartą per savaitę padeda laiku pastebėti pokyčius.', s: 'mazieji' },
+      ],
+    },
+  },
+};
+
+export const SERVICES = [
+  { id: 'profilaktika', name: 'Profilaktika ir vakcinacija', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', from: 30, photo: 'services-prevention' },
+  { id: 'diagnostika', name: 'Diagnostika', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', from: 25, photo: 'services-diagnostics' },
+  { id: 'chirurgija', name: 'Chirurgija', short: 'Sterilizacija, minkštųjų audinių operacijos, priežiūra po jų', from: 90, photo: 'services-surgery' },
+  { id: 'odontologija', name: 'Dantų priežiūra', short: 'Dantų valymas ultragarsu, šalinimas, burnos apžiūra', from: 120, photo: 'services-dental' },
+  { id: 'mazieji', name: 'Triušiai ir graužikai', short: 'Apžiūros, vakcinacija, dantų trumpinimas, mityba', from: 30, photo: 'services-small' },
+];
+
+// [DEMO] All prices fictional. Category ids match SERVICES where possible.
+export const PRICE_CATEGORIES = [
+  { id: 'konsultacijos', label: 'Konsultacijos' },
+  { id: 'profilaktika', label: 'Profilaktika' },
+  { id: 'diagnostika', label: 'Diagnostika' },
+  { id: 'chirurgija', label: 'Chirurgija' },
+  { id: 'odontologija', label: 'Dantų priežiūra' },
+];
+export const PRICES = [
+  { k: 'konsultacijos', n: 'Gydytojo konsultacija ir apžiūra', p: '35 €' },
+  { k: 'konsultacijos', n: 'Pakartotinė apžiūra (per 14 dienų)', p: '20 €' },
+  { k: 'konsultacijos', n: 'Triušio ar graužiko apžiūra', p: '30 €' },
+  { k: 'konsultacijos', n: 'Mitybos konsultacija', p: '30 €' },
+  { k: 'profilaktika', n: 'Šuns vakcinacija (kompleksinė vakcina)', p: 'nuo 40 €' },
+  { k: 'profilaktika', n: 'Katės vakcinacija', p: 'nuo 38 €' },
+  { k: 'profilaktika', n: 'Pasiutligės vakcina', p: '25 €' },
+  { k: 'profilaktika', n: 'Triušio vakcinacija (miksomatozė, RHD1/RHD2)', p: '35 €' },
+  { k: 'profilaktika', n: 'Ženklinimas mikroschema ir registracija', p: '30 €' },
+  { k: 'profilaktika', n: 'Augintinio pasas', p: '15 €' },
+  { k: 'profilaktika', n: 'Nagų kirpimas', p: '10 €' },
+  { k: 'diagnostika', n: 'Bendras kraujo tyrimas', p: '25 €' },
+  { k: 'diagnostika', n: 'Biocheminis kraujo tyrimas', p: 'nuo 40 €' },
+  { k: 'diagnostika', n: 'Šlapimo tyrimas', p: '20 €' },
+  { k: 'diagnostika', n: 'Pilvo echoskopija', p: '55 €' },
+  { k: 'diagnostika', n: 'Rentgeno nuotrauka', p: 'nuo 45 €' },
+  { k: 'diagnostika', n: 'Kraujospūdžio matavimas', p: '15 €' },
+  { k: 'chirurgija', n: 'Katino kastracija', p: '90 €' },
+  { k: 'chirurgija', n: 'Katės sterilizacija', p: '140 €' },
+  { k: 'chirurgija', n: 'Šuns kastracija', p: 'nuo 160 €' },
+  { k: 'chirurgija', n: 'Kalės sterilizacija', p: 'nuo 220 €' },
+  { k: 'chirurgija', n: 'Triušio kastracija', p: '95 €' },
+  { k: 'chirurgija', n: 'Siūlų išėmimas', p: '10 €' },
+  { k: 'odontologija', n: 'Dantų valymas ultragarsu (su anestezija)', p: 'nuo 120 €' },
+  { k: 'odontologija', n: 'Danties šalinimas', p: 'nuo 20 €' },
+  { k: 'odontologija', n: 'Triušio ar graužiko dantų trumpinimas', p: 'nuo 35 €' },
+];
+
+// Visit preparation. General guidance; anaesthesia preparation is always individual
+// (AAHA 2020 Anesthesia and Monitoring Guidelines; RWAF: rabbits are not fasted).
+export const PREP = [
+  {
+    id: 'apziura', label: 'Profilaktinė apžiūra ar vakcinacija', duration: 'Apie 30 minučių',
+    steps: [
+      'Pasiimkite augintinio pasą ar ankstesnių vizitų dokumentus.',
+      'Užsirašykite, kokius vaistus ar papildus augintinis vartoja.',
+      'Užsirašykite klausimus ir tai, ką pastebėjote namuose: apetito, elgesio, tuštinimosi pokyčius.',
+      'Katę, triušį ar graužiką atvežkite uždaroje transportavimo dėžėje, šunį – su pavadžiu.',
+      'Kelias dienas prieš vizitą palikite dėžę atvirą namuose, kad gyvūnas prie jos priprastų.',
+    ],
+  },
+  {
+    id: 'operacija', label: 'Operacija ar procedūra su anestezija', duration: 'Atvežimo ir atsiėmimo laiką suderiname iš anksto',
+    steps: [
+      'Kada paskutinį kartą maitinti ir girdyti, pasakys gydytojas: tai priklauso nuo gyvūno rūšies, amžiaus ir sveikatos.',
+      'Triušių ir graužikų prieš operaciją paprastai nemarinama badu – neatimkite ėdalo, jei gydytojas nenurodė kitaip.',
+      'Paklauskite, ar operacijos rytą duoti įprastus vaistus.',
+      'Namuose paruoškite ramią, šiltą vietą poilsiui po operacijos.',
+      'Pasiimkite telefoną, kuriuo galėsime jums paskambinti, kai augintinis pabus.',
+    ],
+  },
+  {
+    id: 'dantys', label: 'Dantų valymas ar šalinimas', duration: 'Dažniausiai pusė dienos klinikoje',
+    steps: [
+      'Dantų valymas atliekamas su anestezija, todėl ruoškitės kaip operacijai: maitinimo laiką nurodys gydytojas.',
+      'Užsirašykite, ką pastebėjote: ar gyvūnas ėda vienoje burnos pusėje, ar sunkiau kramto.',
+      'Po procedūros kelias dienas gali reikėti minkštesnio ėdalo – aptarsime atsiimant.',
+    ],
+  },
+  {
+    id: 'tyrimai', label: 'Kraujo ar šlapimo tyrimai', duration: 'Apie 20 minučių',
+    steps: [
+      'Paklauskite registratūroje, ar prieš tyrimą gyvūnas turi būti nevalgęs: kai kuriems tyrimams tai svarbu, kitiems – ne.',
+      'Šlapimo mėginį surinkite į švarų indelį; kaip tai padaryti, paaiškinsime telefonu.',
+      'Pasiimkite ankstesnių tyrimų rezultatus, jei jų turite.',
+    ],
+  },
+  {
+    id: 'kontrole', label: 'Pakartotinis vizitas ar apžiūra po operacijos', duration: 'Apie 15–20 minučių',
+    steps: [
+      'Pasiimkite išrašą ir likusius vaistus.',
+      'Užsirašykite, kaip gyvūnas ėda, geria ir juda po gydymo.',
+      'Jei žaizda pasikeitė, nufotografuokite ją – bus lengviau palyginti.',
+    ],
+  },
+  { id: 'skubu', label: 'Skubi situacija', urgent: true, duration: '', steps: [] },
+];
