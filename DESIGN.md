@@ -1,0 +1,78 @@
+# DESIGN.md – VETORA (demo veterinary clinic)
+
+> Single source of truth. Keep ≤100 lines. Status: initial working version 2026-11-28 (demo gate PASS) – not complete: photos missing, see Art direction.
+
+## Business
+- Offer: independent small-animal clinic (dogs, cats, rabbits, rodents). City, address, phone, hours, prices, team = [DEMO] (hidden markers in source).
+- Goal: calls and visit enquiries. Primary CTA „Skambinti“ (phone-first, sticky on mobile); secondary „Pasiruošti vizitui“.
+- Audience: pet owners 25–60, mostly mobile, often anxious: is it urgent, what will it cost, who treats my pet, how to prepare.
+- Demo honesty: one visible notice on every page (clinic, phone, address and team are fictional). Urgent page and urgent strip say the number is not real and send real emergencies to a working local clinic. Team names are invented and never presented as real people.
+
+## Business functionality
+| Feature | Behaviour | Data | Test tag |
+|---|---|---|---|
+| Navigation | desktop menu, mobile menu, skip link, aria-current | – | @navigation |
+| Urgent care | strip on every page → skubi-pagalba.html: when to call immediately (general public guidance, no diagnosis), what to do on the way | static | @urgent |
+| Open-now status | „Atidaryta iki 20:00“ / „Uždaryta – atidarysime pirmadienį 8:00“ in Europe/Vilnius time | hours in js/data.js | @hours |
+| Life-line explorer (signature) | animal (šuo, katė, triušis ar graužikas) × stage (jauniklis, suaugęs, senjoras) → what preventive care that stage needs + links to paslaugos anchors | js/data.js, general guidance per WSAVA/AAHA, no symptoms | @explorer |
+| Services | one page, anchor nav (sticky on scroll), 5 sections | – | @services |
+| Pricing | diacritic-insensitive search („sun“ → „šuns“), category chips, URL state (?q=&k=), empty state with phone | js/data.js [DEMO] | @pricing |
+| Visit preparation | choose visit type → what to bring, how to prepare, how long; „Skambinti“ + „Rašyti“ (mailto with reason prefilled); urgent → phone only. No universal fasting rule: anaesthesia prep = „klinika nurodys individualiai“; rabbits/rodents flagged as not fasted unless told | js/data.js; sources listed on page | @prep |
+| FAQ | native details/summary, deep links | – | @faq |
+| Reduced motion | gate requires it | – | @reduced-motion |
+Removed by decision: vet filtering, lightbox gallery, printable checklists, map embed (→ „Atidaryti žemėlapyje“ link), booking.
+
+## Acceptance criteria (testable, used by QA final)
+- [x] `npm run gate:final` exits 0 (demo mode); all tags above tested, none skipped.
+- [ ] Full-page mobile and desktop screenshots of every page reviewed.
+- [ ] No horizontal scroll at 360–1920px; tap targets ≥44px; „Skambinti“ one thumb away on every page.
+- [x] Only the LCP image has fetchpriority="high"; nothing above the fold lazy; all images sized.
+- [x] Motion plan fallbacks work; no layout shift.
+- [x] Demo notice visible on every page; urgent number clearly non-functional.
+- [x] No diagnosis wording; prep advice general and sourced.
+- [x] Works under a GitHub Pages sub-path (relative URLs only).
+
+## Brand
+- Attentive, calm, warm-hearted (never cute). Voice: „jūs“, plain, concrete; no slogans, no exclamation marks.
+
+## Concept (original to this project)
+- Care almanac: the clinic follows an animal's whole life; the site is organised around that life line.
+- Signature: life-line explorer – one organic drawn line; stages sit on it and open the care for that stage. Service discovery starts from „who is your animal and how old“.
+- Hero: light; very large display H1 (cols 1–8), tall portrait photo on a sage field bleeding off the right edge, overlapping the H1's last line; species picker under the H1 starts the explorer; open-now status + phone beside it.
+- Home: hero → explorer → services as a typographic index (name, what it solves, price from) → urgent band → team strip → clinic mosaic → preparation entry → hours + contacts.
+- Registry: no dark full-bleed hero, no numbered chapters, no Manrope/Inter/serif pair. Deliberate overlap: cream + forest (brief); sage is the dominant field, cream cooler than past papers.
+
+## Art direction
+- Photos: illustrative Pexels photos (pexels.com/license), WebP 480–1600w via scripts/images.mjs; never presented as staff. Still placeholders: team ×3, clinic interiors ×4, surgery, dental.
+- Missing photos (name – ratio – min px): team-1…3 3:4 900×1200 · clinic-reception, clinic-consult 4:5 1000×1250 · clinic-lab, clinic-recovery 3:2 1200×800 · services-surgery, services-dental 3:2 1200×800. Real interiors/portraits only; no examination photos as substitutes.
+- Composition: 12-col, left-aligned, asymmetry via bleeding sage field and life line; square corners, 6px radius on controls only.
+- Breakpoints: 390 base, 768, 1024, 1440.
+
+## Tokens
+| Token | Value | Note |
+|---|---|---|
+| --cream / --paper | #F3F1E7 / #FBFAF4 | page / raised |
+| --sage / --sage-deep | #C7D2BC / #8FA382 | fields, line; sage-deep decorative only (2.4:1) |
+| --forest / --forest-2 | #1E3A2F / #4A5E52 | on cream 10.9 / 6.15:1; on sage only --forest (7.9:1) |
+| --persimmon | #B4442A | urgent only; white on it 5.5:1 |
+| --font-display | Bricolage Grotesque (var opsz, wght) | latin-ext, self-hosted |
+| --font-body | Atkinson Hyperlegible Next (var wght) | latin-ext, self-hosted |
+
+## Motion plan (quiet-organic)
+| Animation | Purpose | Trigger | Tool | Reduced-motion fallback |
+|---|---|---|---|---|
+| Life line draws to the selected stage | explanation | stage change | SVG stroke-dashoffset, CSS transition | static line, stage highlighted |
+| Explorer content swap | state | animal/stage | CSS opacity + 6px | instant |
+| Service index photo reveal | feedback | hover, fine pointer | clip-path | none |
+| Prep result swap | state | visit type | CSS opacity | instant |
+| Mobile menu, FAQ | state | click | CSS | instant |
+
+## Pages
+index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas (preparation), kontaktai (hours, map link, FAQ); privatumas, 404. Built from src/ by scripts/build.mjs (shared header/footer) to root for GitHub Pages.
+
+## Decisions log
+- 2026-11-28 – hero H1 includes rodents; mobile hero uses landscape photo (picture), desktop portrait with owner present.
+- 2026-11-28 – Pexels selection: 8 of 24 candidates used; rejected B&W, duplicates, mismatched look and identifiable people that would read as fictional staff. Unused converted files in _archive/ (ignored by GitHub Pages/Jekyll).
+- 2026-11-28 – 404 uses <base href="/vetora/">: assumes the GitHub repo is named vetora.
+- 2026-11-28 – scope simplified to 7 pages + 4 interactive features – quality over quantity.
+- 2026-11-28 – photos supplied by client later; placeholders until then.

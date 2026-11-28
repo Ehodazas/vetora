@@ -1,0 +1,30 @@
+<!--{"title":"Kainos – veterinarijos paslaugų kainoraštis | VETORA","description":"Konsultacijų, vakcinacijos, tyrimų, operacijų ir dantų priežiūros kainos. Ieškokite paslaugos pagal pavadinimą arba kategoriją.","nav":"kainos"}-->
+<header class="page-head wrap">
+  <h1 class="page-head__title">Kainos</h1>
+  <p class="page-head__intro">Galutinė kaina priklauso nuo gyvūno dydžio, sveikatos ir reikalingų vaistų – tiksliai ją pasakys gydytojas po apžiūros. Kainos su PVM.</p>
+</header>
+
+<div class="wrap" data-pricing data-testid="pricing">
+  <form class="price-tools" role="search" aria-label="Kainų paieška">
+    <div class="search">
+      <label for="kainu-paieska">Ieškoti paslaugos</label>
+      <input id="kainu-paieska" type="search" name="q" placeholder="Pvz., sterilizacija, dantys, vakcina" autocomplete="off" data-testid="price-search">
+    </div>
+    <div class="price-cats" role="group" aria-label="Kategorija">
+      <button type="button" data-cat="visos" aria-pressed="true">Visos</button>
+      <button type="button" data-cat="konsultacijos" aria-pressed="false">Konsultacijos</button>
+      <button type="button" data-cat="profilaktika" aria-pressed="false">Profilaktika</button>
+      <button type="button" data-cat="diagnostika" aria-pressed="false">Diagnostika</button>
+      <button type="button" data-cat="chirurgija" aria-pressed="false">Chirurgija</button>
+      <button type="button" data-cat="odontologija" aria-pressed="false">Dantų priežiūra</button>
+    </div>
+    <p class="sources" aria-live="polite" data-price-count data-testid="price-count"></p>
+  </form>
+  <!-- [DEMO] all prices fictional -->
+  <!--@prices-->
+  <div class="price-empty" data-price-empty data-testid="price-empty" hidden>
+    <p>Tokios paslaugos kainoraštyje neradome. Paskambinkite <a href="{{phoneHref}}">{{phone}}</a> – pasakysime kainą ir ar tokią paslaugą teikiame.</p>
+  </div>
+  <p class="price-note">Planinių operacijų ir dantų valymo kainą aptariame per konsultaciją, kai gydytojas apžiūri gyvūną. Kainos gali keistis; aktualias visada pasakysime telefonu.</p>
+</div>
+<div class="section--tight"></div>

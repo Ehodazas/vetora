@@ -1,0 +1,178 @@
+<!--{"title":"VETORA – šunų, kačių, triušių ir graužikų klinika Vilniuje","description":"Profilaktika, tyrimai, operacijos ir dantų priežiūra šunims, katėms, triušiams ir graužikams. Sužinokite, ko augintiniui reikia jo amžiuje.","nav":"index","head":"<link rel=\"preload\" as=\"image\" href=\"assets/img/klinika-3-800.webp\" imagesrcset=\"assets/img/klinika-3-480.webp 480w, assets/img/klinika-3-800.webp 800w, assets/img/klinika-3-1200.webp 1200w\" imagesizes=\"88vw\" media=\"(max-width: 767px)\" fetchpriority=\"high\">"}-->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <h1 class="hero__title" id="hero-title">Gydome šunis, kates, triušius ir graužikus</h1>
+    <div class="hero__visual">
+      <div class="hero__field" aria-hidden="true"></div>
+      <!-- [DEMO] illustrative Pexels photo (pexels.com/license), not clinic staff -->
+      <figure class="hero__photo photo">
+        <picture><source media="(max-width: 767px)" srcset="assets/img/klinika-3-480.webp 480w, assets/img/klinika-3-800.webp 800w, assets/img/klinika-3-1200.webp 1200w" sizes="88vw" width="1200" height="800"><img src="assets/img/hero-naujas-1200.webp" srcset="assets/img/hero-naujas-480.webp 480w, assets/img/hero-naujas-800.webp 800w, assets/img/hero-naujas-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 62vw" width="1200" height="1811" alt="Gydytojas kalbasi su šeimininke, laikančia šunį, konsultacijų kabinete" fetchpriority="high"></picture>
+      </figure>
+    </div>
+    <div class="hero__text">
+      <p class="hero__sub">Nuo pirmųjų skiepų iki senatvės – profilaktika, tyrimai, operacijos ir dantų priežiūra vienoje klinikoje Vilniuje.</p>
+      <div class="picker" role="group" aria-labelledby="picker-q">
+        <p class="picker__q" id="picker-q">Kas jūsų augintinis?</p>
+        <div class="picker__opts">
+          <a class="chip" href="?gyvunas=suo#gyvenimo-linija" data-animal="suo" data-testid="hero-pick">Šuo</a>
+          <a class="chip" href="?gyvunas=kate#gyvenimo-linija" data-animal="kate" data-testid="hero-pick">Katė</a>
+          <a class="chip" href="?gyvunas=triusis#gyvenimo-linija" data-animal="triusis" data-testid="hero-pick">Triušis ar graužikas</a>
+        </div>
+      </div>
+      <div class="hero__meta">
+        <a class="btn btn--primary" href="{{phoneHref}}">Skambinti {{phone}}</a>
+        <p class="status" data-open-status>I–V 8–20, VI 9–15 val.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section explorer" id="gyvenimo-linija" aria-labelledby="ex-title" data-explorer>
+  <div class="wrap">
+    <div class="explorer__top">
+      <div class="section__head">
+        <h2 class="section__title" id="ex-title">Ko augintiniui reikia jo amžiuje</h2>
+        <p class="section__intro">Pasirinkite gyvūną ir gyvenimo etapą. Čia – bendros profilaktikos rekomendacijos; tikslų planą gydytojas sudaro apžiūrėjęs jūsų augintinį.</p>
+      </div>
+      <fieldset class="ex-animals">
+        <legend>Gyvūnas</legend>
+        <div class="seg">
+          <input type="radio" name="gyvunas" id="a-suo" value="suo" checked><label for="a-suo">Šuo</label>
+          <input type="radio" name="gyvunas" id="a-kate" value="kate"><label for="a-kate">Katė</label>
+          <input type="radio" name="gyvunas" id="a-triusis" value="triusis"><label for="a-triusis">Triušis ar graužikas</label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="lifeline" data-testid="lifeline">
+      <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="lifeline__base" d="M0 72 C 60 72 80 60 120 60 S 300 18 500 60 S 760 102 880 60 S 960 44 1000 50" vector-effect="non-scaling-stroke"/>
+        <path class="lifeline__progress" data-animate d="M0 72 C 60 72 80 60 120 60 S 300 18 500 60 S 760 102 880 60 S 960 44 1000 50" pathLength="1" vector-effect="non-scaling-stroke" style="--off:0.5"/>
+      </svg>
+      <fieldset class="ex-stages">
+        <legend>Gyvenimo etapas</legend>
+        <div class="stage"><input type="radio" name="etapas" id="s-jauniklis" value="jauniklis"><label for="s-jauniklis"><span class="stage__dot"></span><span class="stage__name">Jauniklis</span></label></div>
+        <div class="stage"><input type="radio" name="etapas" id="s-suauges" value="suauges" checked><label for="s-suauges"><span class="stage__dot"></span><span class="stage__name">Suaugęs</span></label></div>
+        <div class="stage"><input type="radio" name="etapas" id="s-senjoras" value="senjoras"><label for="s-senjoras"><span class="stage__dot"></span><span class="stage__name">Senjoras</span></label></div>
+      </fieldset>
+    </div>
+    <div class="ex-panel" data-ex-panel data-testid="explorer-panel" aria-live="polite" data-animate><!--@explorer:suo:suauges--></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title" id="svc-title">Ką gydome ir tiriame klinikoje</h2>
+    </div>
+    <div class="services-home">
+      <ul class="svc-index" role="list" data-svc-index>
+        <li class="svc-row"><a href="paslaugos.html#profilaktika" data-peek="0"><span class="svc-row__name">Profilaktika ir vakcinacija</span><span class="svc-row__short">Apžiūros, vakcinos, ženklinimas, parazitų prevencija</span><span class="svc-row__from">nuo 30 €</span></a></li>
+        <li class="svc-row"><a href="paslaugos.html#diagnostika" data-peek="1"><span class="svc-row__name">Diagnostika</span><span class="svc-row__short">Kraujo ir šlapimo tyrimai, echoskopija, rentgenas</span><span class="svc-row__from">nuo 25 €</span></a></li>
+        <li class="svc-row"><a href="paslaugos.html#chirurgija" data-peek="2"><span class="svc-row__name">Chirurgija</span><span class="svc-row__short">Sterilizacija, minkštųjų audinių operacijos</span><span class="svc-row__from">nuo 90 €</span></a></li>
+        <li class="svc-row"><a href="paslaugos.html#odontologija" data-peek="3"><span class="svc-row__name">Dantų priežiūra</span><span class="svc-row__short">Dantų valymas ultragarsu, šalinimas</span><span class="svc-row__from">nuo 120 €</span></a></li>
+        <li class="svc-row"><a href="paslaugos.html#mazieji" data-peek="4"><span class="svc-row__name">Triušiai ir graužikai</span><span class="svc-row__short">Apžiūros, vakcinacija, dantų trumpinimas</span><span class="svc-row__from">nuo 30 €</span></a></li>
+      </ul>
+      <div class="svc-peek" aria-hidden="true">
+        <img class="is-default" src="assets/img/profilaktika-800.webp" srcset="assets/img/profilaktika-800.webp 800w, assets/img/profilaktika-1200.webp 1200w" sizes="30vw" width="1200" height="800" alt="" loading="lazy">
+        <img src="assets/img/ultragarsas-800.webp" srcset="assets/img/ultragarsas-800.webp 800w, assets/img/ultragarsas-1200.webp 1200w" sizes="30vw" width="1200" height="800" alt="" loading="lazy">
+        <img src="assets/img/services-surgery.svg" width="1200" height="800" alt="" loading="lazy">
+        <img src="assets/img/services-dental.svg" width="1200" height="800" alt="" loading="lazy">
+        <img src="assets/img/triusis-800.webp" srcset="assets/img/triusis-800.webp 800w, assets/img/triusis-1200.webp 1200w" sizes="30vw" width="1200" height="800" alt="" loading="lazy">
+      </div>
+    </div>
+    <p class="price-note">Kainos nurodytos orientacinės. <a href="kainos.html">Visas kainoraštis su paieška</a></p>
+  </div>
+</section>
+
+<section class="section urgent-band" aria-labelledby="urg-title">
+  <div class="wrap urgent-band__grid">
+    <div>
+      <h2 class="urgent-band__title" id="urg-title">Kada skambinti nedelsiant</h2>
+      <div class="urgent-band__call">
+        <p>Darbo valandomis paskambinkite prieš atvykdami – gydytojas pasiruoš jus priimti.</p>
+        <a class="urgent-band__phone" href="{{phoneHref}}">{{phone}}</a>
+        <p class="demo-tag">Demonstracinis numeris, neveikia.</p>
+        <a href="skubi-pagalba.html">Ką daryti pakeliui ir po darbo valandų</a>
+      </div>
+    </div>
+    <ul class="signs" role="list">
+      <li>Gyvūnas sunkiai kvėpuoja</li>
+      <li>Kraujavimas nesiliauja</li>
+      <li>Traukuliai ar staigus alpimas</li>
+      <li>Prarijo vaistų, nuodų, šokolado ar daiktą</li>
+      <li>Patyrė smūgį, iškrito, partrenkė automobilis</li>
+      <li>Nepavyksta pasišlapinti, nors bando</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title" id="team-title">Trys gydytojai, kiekvienas su savo sritimi</h2>
+      <!-- [DEMO] --><p class="section__intro">Jūsų augintinį dažniausiai apžiūrės tas pats gydytojas, todėl nereikės kaskart pasakoti visko iš naujo.</p>
+    </div>
+    <!-- [DEMO] fictional team -->
+    <div class="team team--strip">
+      <article class="person">
+        <div class="person__photo photo"><img src="assets/img/team-1.svg" width="900" height="1200" alt="Gydytojos Rūtos Vaitkutės portreto vieta" loading="lazy"></div>
+        <h3 class="person__name">Rūta Vaitkutė</h3><p class="person__role">Chirurgija ir anestezija</p>
+      </article>
+      <article class="person">
+        <div class="person__photo photo"><img src="assets/img/team-2.svg" width="900" height="1200" alt="Gydytojo Manto Gedvilos portreto vieta" loading="lazy"></div>
+        <h3 class="person__name">Mantas Gedvila</h3><p class="person__role">Dantų priežiūra ir diagnostika</p>
+      </article>
+      <article class="person">
+        <div class="person__photo photo"><img src="assets/img/team-3.svg" width="900" height="1200" alt="Gydytojos Eglės Stankutės portreto vieta" loading="lazy"></div>
+        <h3 class="person__name">Eglė Stankutė</h3><p class="person__role">Triušiai ir graužikai</p>
+      </article>
+    </div>
+    <p class="price-note"><a href="klinika.html">Apie gydytojus ir kliniką</a></p>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="clinic-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title" id="clinic-title">Kaip atrodo klinika</h2>
+    </div>
+    <!-- [DEMO] clinic facts in captions -->
+    <div class="mosaic">
+      <figure class="m-a"><div class="photo"><img src="assets/img/clinic-lab.svg" width="1200" height="800" alt="Laboratorijos nuotraukos vieta" loading="lazy"></div><figcaption>Tyrimus atliekame vietoje, dažniausiai rezultatus žinote dar per vizitą.</figcaption></figure>
+      <figure class="m-b"><div class="photo"><img src="assets/img/clinic-reception.svg" width="1000" height="1250" alt="Registratūros nuotraukos vieta" loading="lazy"></div><figcaption>Šunys ir katės laukia atskirose zonose.</figcaption></figure>
+      <figure class="m-c"><div class="photo"><img src="assets/img/clinic-consult.svg" width="1000" height="1250" alt="Konsultacijų kabineto nuotraukos vieta" loading="lazy"></div><figcaption>Konsultacijų kabinetas.</figcaption></figure>
+      <figure class="m-d"><div class="photo"><img src="assets/img/clinic-recovery.svg" width="1200" height="800" alt="Pooperacinės palatos nuotraukos vieta" loading="lazy"></div><figcaption>Po operacijos gyvūnai atsigauna ramioje palatoje.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section prep-entry" aria-labelledby="prep-title">
+  <div class="wrap prep-entry__grid">
+    <div>
+      <h2 class="section__title" id="prep-title">Ką pasiimti ir kaip pasiruošti vizitui</h2>
+      <p class="section__intro">Pasirinkite vizito priežastį – pamatysite, ką atsivežti, kiek laiko užtruks ir kaip susisiekti.</p>
+    </div>
+    <div class="picker__opts">
+      <a class="chip" href="vizitas.html?tipas=apziura">Apžiūra ar vakcinacija</a>
+      <a class="chip" href="vizitas.html?tipas=operacija">Operacija</a>
+      <a class="chip" href="vizitas.html?tipas=dantys">Dantų valymas</a>
+      <a class="chip" href="vizitas.html?tipas=tyrimai">Tyrimai</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="hours-title">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="section__title" id="hours-title">Darbo laikas ir kontaktai</h2>
+      <p class="section__intro" data-open-status>I–V 8–20, VI 9–15 val.</p>
+    </div>
+    <div>
+      <!--@hours-->
+      <dl class="contact-list">
+        <div><dt>Telefonas</dt><dd><a href="{{phoneHref}}">{{phone}}</a></dd></div>
+        <div><dt>Adresas</dt><dd>{{address}}<br><a href="{{mapHref}}" rel="noopener">Atidaryti žemėlapyje</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+{
+  "mode": "demo",
+  "basePath": "/vetora/",
+  "pages": [
+    "",
+    "paslaugos.html",
+    "skubi-pagalba.html",
+    "kainos.html",
+    "klinika.html",
+    "vizitas.html",
+    "kontaktai.html",
+    "privatumas.html"
+  ],
+  "requiredFeatures": [
+    "@navigation",
+    "@urgent",
+    "@hours",
+    "@explorer",
+    "@services",
+    "@pricing",
+    "@prep",
+    "@faq",
+    "@reduced-motion"
+  ],
+  "integrationFeatures": [],
+  "integration": {
+    "endpointHost": "",
+    "testEmailPattern": "^$",
+    "clientEmails": []
+  },
+  "preview": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs . 4173",
+    "url": "http://127.0.0.1:4173"
+  },
+  "lighthouseMin": {
+    "performance": 85,
+    "accessibility": 90,
+    "best-practices": 90,
+    "seo": 90
+  },
+  "sourceDirs": [
+    "src",
+    "js",
+    "css"
+  ]
+}
