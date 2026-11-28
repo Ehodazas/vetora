@@ -12,7 +12,8 @@
     "gate:final": "node scripts/gate.mjs --final",
     "qa:shot": "node scripts/shot.mjs",
     "qa:lh": "node scripts/lh.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "dist": "node scripts/dist.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
