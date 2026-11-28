@@ -90,6 +90,10 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
     anim.onfinish = () => { if (current === i) hideExcept(i, prev); };
   };
   const hideExcept = i => imgs.forEach((img, j) => { if (j !== i) img.style.clipPath = 'inset(100% 0 0 0)'; });
+  // Hidden (clipped) lazy images are never fetched; load them once the list is approached so the first wipe has a photo.
+  const preload = () => imgs.forEach(img => { img.loading = 'eager'; });
+  index.addEventListener('pointerenter', preload, { once: true });
+  index.addEventListener('focusin', preload, { once: true });
   $$('a[data-peek]', index).forEach(a => {
     const i = Number(a.dataset.peek);
     a.addEventListener('mouseenter', () => show(i));
