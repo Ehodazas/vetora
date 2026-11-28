@@ -76,11 +76,11 @@ export function openStatus(now = new Date()) {
 
 // Home service index + photo peek. Starting prices come from the price list (priceFrom).
 export function servicesIndex() {
-  const withPhoto = SERVICES.filter(s => s.photo);
+  const photos = [...new Set(SERVICES.map(s => s.photo).filter(Boolean))]; // one image per distinct photo
   const rows = SERVICES.map(s => {
-    const i = withPhoto.indexOf(s);
+    const i = photos.indexOf(s.photo);
     return `<li class="svc-row"><a href="paslaugos.html#${s.id}"${i >= 0 ? ` data-peek="${i}"` : ''}><span class="svc-row__name">${s.name}</span><span class="svc-row__short">${s.short}</span><span class="svc-row__from" data-testid="svc-from" data-service="${s.id}">nuo ${priceFrom(s.id)} €</span></a></li>`;
   }).join('\n');
-  const imgs = withPhoto.map(s => `<img src="assets/img/${s.photo}-800.webp" srcset="assets/img/${s.photo}-800.webp 800w, assets/img/${s.photo}-1200.webp 1200w" sizes="30vw" width="1200" height="800" alt="" loading="lazy">`).join('\n');
+  const imgs = photos.map(p => `<img src="assets/img/${p}-800.webp" srcset="assets/img/${p}-800.webp 800w, assets/img/${p}-1200.webp 1200w" sizes="30vw" width="1200" height="800" alt="" loading="lazy">`).join('\n');
   return `<ul class="svc-index" role="list" data-svc-index>\n${rows}\n</ul>\n<div class="svc-peek" aria-hidden="true">\n${imgs}\n</div>`;
 }
