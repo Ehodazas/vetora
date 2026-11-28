@@ -3,3 +3,4 @@ node_modules/
 _archive/
 tests/_*.spec.mjs
 dist/
+share/
