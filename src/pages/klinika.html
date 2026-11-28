@@ -1,71 +1,72 @@
-<!--{"title":"Klinika ir gydytojai | VETORA","description":"Susipažinkite su VETORA gydytojais ir klinika: kas gydys jūsų augintinį, kokiose srityse jie dirba ir kaip atrodo klinika viduje.","nav":"klinika"}-->
-<header class="page-head wrap">
-  <h1 class="page-head__title">Klinika ir gydytojai</h1>
-  <p class="page-head__intro">Nedidelė klinika, kurioje gyvūną gydo tie patys gydytojai – nuo pirmo skiepo iki senatvės. Taip lengviau pastebėti pokyčius ir pasitikėti vieni kitais.</p>
+<!--{"title":"Klinika ir gydytojai | VETORA","description":"Susipažinkite su VETORA gydytojais ir klinika: kas gydys jūsų augintinį, kokiose srityse jie dirba ir kaip vyksta vizitas.","nav":"klinika"}-->
+<header class="clinic-lead">
+  <div class="wrap clinic-lead__text">
+    <h1 class="page-head__title">Klinika ir gydytojai</h1>
+    <p class="page-head__intro">Nedidelė klinika, kurioje gyvūną gydo tie patys gydytojai – nuo pirmo skiepo iki senatvės.</p>
+  </div>
+  <!-- [DEMO] illustrative Pexels photo, not clinic staff -->
+  <figure class="wrap clinic-lead__photo photo">
+    <img src="assets/img/konsultacija-1200.webp" srcset="assets/img/konsultacija-480.webp 480w, assets/img/konsultacija-800.webp 800w, assets/img/konsultacija-1200.webp 1200w, assets/img/konsultacija-1600.webp 1600w" sizes="(min-width: 1440px) 1300px, 100vw" width="1600" height="1067" alt="Gydytojas aptaria apžiūrą su šuns šeimininke konsultacijų kabinete" fetchpriority="high">
+  </figure>
 </header>
 
-<section class="section section--tight" aria-labelledby="visit-title">
-  <div class="wrap svc__grid">
-    <div>
+<section class="section" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div class="section__head">
       <h2 class="section__title" id="visit-title">Kaip vyksta vizitas</h2>
-      <!-- [DEMO] clinic practice -->
-      <ol class="steps-way steps-way--spaced">
-        <li><p><strong>Užsiregistruojate telefonu.</strong> Paklausime, kodėl atvykstate, ir pasakysime, kaip pasiruošti.</p></li>
-        <li><p><strong>Apžiūra be skubos.</strong> Gydytojas apžiūri gyvūną ir paaiškina, ką mato, kol jūs esate šalia.</p></li>
-        <li><p><strong>Planas ir kaina.</strong> Prieš tyrimus ar gydymą aptariame, kas būtina, kas gali palaukti ir kiek tai kainuos.</p></li>
-        <li><p><strong>Po vizito.</strong> Gaunate rekomendacijas raštu; po operacijų paskambiname patys.</p></li>
-      </ol>
     </div>
-    <figure class="svc__photo photo">
-      <img src="assets/img/konsultacija-1200.webp" srcset="assets/img/konsultacija-480.webp 480w, assets/img/konsultacija-800.webp 800w, assets/img/konsultacija-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 100vw" width="1200" height="800" alt="Gydytojas aptaria apžiūrą su šuns šeimininke">
-    </figure>
+    <!-- [DEMO] clinic practice -->
+    <ol class="visit-steps" data-testid="visit-steps">
+      <li><h3>Užsiregistruojate telefonu</h3><p>Paklausime, kodėl atvykstate, ir pasakysime, kaip pasiruošti.</p></li>
+      <li><h3>Apžiūra be skubos</h3><p>Gydytojas apžiūri gyvūną ir paaiškina, ką mato, kol jūs esate šalia.</p></li>
+      <li><h3>Planas ir kaina</h3><p>Prieš tyrimus ar gydymą aptariame, kas būtina, kas gali palaukti ir kiek tai kainuos.</p></li>
+      <li><h3>Po vizito</h3><p>Gaunate rekomendacijas raštu; po operacijų paskambiname patys.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="section" id="gydytojai" aria-labelledby="team-title">
+<section class="section explorer" id="gydytojai" aria-labelledby="team-title">
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title" id="team-title">Gydytojai</h2>
-      <p class="section__intro">Gydytojų vardai šioje demonstracinėje svetainėje išgalvoti; nuotraukos bus įkeltos, kai klinika pateiks tikrus portretus.</p>
+      <p class="section__intro">Vardai šioje demonstracinėje svetainėje išgalvoti. Portretai bus įkelti, kai klinika pateiks tikras nuotraukas.</p>
     </div>
     <!-- [DEMO] fictional team -->
-    <div class="team team--full">
-      <article class="person" data-testid="person">
-        <div class="person__photo photo"><img src="assets/img/team-1.svg" width="900" height="1200" alt="Gydytojos Rūtos Vaitkutės portreto vieta" loading="lazy"></div>
-        <h3 class="person__name">Rūta Vaitkutė</h3>
+    <div class="profiles" data-testid="team">
+      <article class="profile" id="ruta-vaitkute" tabindex="-1" data-testid="person">
+        <span class="roster__mono" aria-hidden="true">RV</span>
+        <h3 class="profile__name">Rūta Vaitkutė</h3>
         <p class="person__role">Chirurgija ir anestezija</p>
-        <p class="person__text">Atlieka planines operacijas ir rūpinasi, kad gyvūnas saugiai užmigtų ir pabustų. Prieš operaciją visada paskambina šeimininkui ir atsako į klausimus.</p>
-        <p class="person__text"><strong>Gyvūnai:</strong> šunys, katės. <strong>Kalbos:</strong> lietuvių, anglų.</p>
+        <p class="profile__text">Atlieka planines operacijas ir rūpinasi, kad gyvūnas saugiai užmigtų ir pabustų. Prieš operaciją visada paskambina šeimininkui ir atsako į klausimus.</p>
+        <dl class="profile__facts"><div><dt>Gyvūnai</dt><dd>šunys, katės</dd></div><div><dt>Kalbos</dt><dd>lietuvių, anglų</dd></div></dl>
       </article>
-      <article class="person" data-testid="person">
-        <div class="person__photo photo"><img src="assets/img/team-2.svg" width="900" height="1200" alt="Gydytojo Manto Gedvilos portreto vieta" loading="lazy"></div>
-        <h3 class="person__name">Mantas Gedvila</h3>
+      <article class="profile" id="mantas-gedvila" tabindex="-1" data-testid="person">
+        <span class="roster__mono" aria-hidden="true">MG</span>
+        <h3 class="profile__name">Mantas Gedvila</h3>
         <p class="person__role">Dantų priežiūra ir diagnostika</p>
-        <p class="person__text">Valo ir gydo dantis, atlieka echoskopiją ir aiškina tyrimų rezultatus taip, kad juos suprastų ir ne medikas.</p>
-        <p class="person__text"><strong>Gyvūnai:</strong> šunys, katės. <strong>Kalbos:</strong> lietuvių, rusų.</p>
+        <p class="profile__text">Valo ir gydo dantis, atlieka echoskopiją ir aiškina tyrimų rezultatus taip, kad juos suprastų ir ne medikas.</p>
+        <dl class="profile__facts"><div><dt>Gyvūnai</dt><dd>šunys, katės</dd></div><div><dt>Kalbos</dt><dd>lietuvių, rusų</dd></div></dl>
       </article>
-      <article class="person" data-testid="person">
-        <div class="person__photo photo"><img src="assets/img/team-3.svg" width="900" height="1200" alt="Gydytojos Eglės Stankutės portreto vieta" loading="lazy"></div>
-        <h3 class="person__name">Eglė Stankutė</h3>
+      <article class="profile" id="egle-stankute" tabindex="-1" data-testid="person">
+        <span class="roster__mono" aria-hidden="true">ES</span>
+        <h3 class="profile__name">Eglė Stankutė</h3>
         <p class="person__role">Triušiai ir graužikai</p>
-        <p class="person__text">Gydo triušius, jūrų kiaulytes, žiurkėnus ir šinšilas, konsultuoja dėl mitybos ir laikymo sąlygų.</p>
-        <p class="person__text"><strong>Gyvūnai:</strong> triušiai, graužikai, katės. <strong>Kalbos:</strong> lietuvių, anglų.</p>
+        <p class="profile__text">Gydo triušius, jūrų kiaulytes, žiurkėnus ir šinšilas, konsultuoja dėl mitybos ir laikymo sąlygų.</p>
+        <dl class="profile__facts"><div><dt>Gyvūnai</dt><dd>triušiai, graužikai, katės</dd></div><div><dt>Kalbos</dt><dd>lietuvių, anglų</dd></div></dl>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section section--tight" aria-labelledby="clinic-title">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="clinic-title">Klinika viduje</h2>
-    </div>
-    <!-- [DEMO] clinic facts in captions; interior photos pending -->
-    <div class="mosaic">
-      <figure class="m-a"><div class="photo"><img src="assets/img/clinic-lab.svg" width="1200" height="800" alt="Laboratorijos nuotraukos vieta" loading="lazy"></div><figcaption>Laboratorija: dauguma kraujo tyrimų atliekami vietoje.</figcaption></figure>
-      <figure class="m-b"><div class="photo"><img src="assets/img/clinic-reception.svg" width="1000" height="1250" alt="Registratūros nuotraukos vieta" loading="lazy"></div><figcaption>Registratūra ir laukiamasis su atskira zona katėms.</figcaption></figure>
-      <figure class="m-c"><div class="photo"><img src="assets/img/clinic-consult.svg" width="1000" height="1250" alt="Konsultacijų kabineto nuotraukos vieta" loading="lazy"></div><figcaption>Konsultacijų kabinetas.</figcaption></figure>
-      <figure class="m-d"><div class="photo"><img src="assets/img/clinic-recovery.svg" width="1200" height="800" alt="Pooperacinės palatos nuotraukos vieta" loading="lazy"></div><figcaption>Pooperacinė palata.</figcaption></figure>
-    </div>
+<section class="section" aria-labelledby="clinic-title">
+  <div class="wrap contact-grid">
+    <h2 class="section__title" id="clinic-title">Klinikoje</h2>
+    <!-- [DEMO] clinic facts; interior photos pending -->
+    <dl class="spaces">
+      <div><dt>Registratūra ir laukiamasis</dt><dd>Atskira rami zona katėms ir mažiems gyvūnams.</dd></div>
+      <div><dt>Konsultacijų kabinetai</dt><dd>Du kabinetai, kad šeimininkas galėtų būti šalia per apžiūrą.</dd></div>
+      <div><dt>Laboratorija</dt><dd>Dauguma kraujo tyrimų atliekami vietoje.</dd></div>
+      <div><dt>Pooperacinė palata</dt><dd>Šilta ir tyli vieta atsigauti po anestezijos.</dd></div>
+    </dl>
   </div>
 </section>

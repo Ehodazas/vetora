@@ -1,5 +1,6 @@
 // VETORA functional tests – one describe per feature in DESIGN.md "Business functionality".
 import { test, expect } from '@playwright/test';
+import { PRICES, SERVICES, priceFrom, priceValue } from '../js/data.js';
 
 // ---------- Urgent care ----------
 test.describe('urgent care @urgent', () => {
@@ -56,8 +57,7 @@ test.describe('life-line explorer @explorer', () => {
     await page.locator('label[for="s-senjoras"]').click();
     await expect(panel).toContainText('Nuo maždaug 10 metų');
     await expect(panel).toContainText('Kraujospūdis');
-    const offAfter = await page.locator('.lifeline__progress').evaluate(e => getComputedStyle(e).strokeDashoffset);
-    expect(offAfter).not.toBe(offBefore);
+    await expect.poll(() => page.locator('.lifeline__progress').evaluate(e => getComputedStyle(e).strokeDashoffset)).not.toBe(offBefore);
     await expect(panel.getByRole('link').first()).toHaveAttribute('href', /paslaugos\.html#/);
   });
 
@@ -98,7 +98,7 @@ test.describe('services @services', () => {
 
   test('home service list links to the matching section', async ({ page }) => {
     await page.goto('./');
-    await page.locator('a[data-peek="3"]').click();
+    await page.locator('.svc-index a[href="paslaugos.html#odontologija"]').click();
     await expect(page).toHaveURL(/paslaugos\.html#odontologija$/);
     await expect(page.locator('#odontologija h2')).toBeInViewport();
   });
@@ -218,4 +218,193 @@ test.describe('motion @reduced-motion', () => {
       expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
     });
   }
+});
+
+// ===== Refinement round regression tests =====
+test.describe('life line interaction @explorer', () => {
+  test('rapid clicks always end on the latest selection; URL keeps animal and stage', async ({ page }) => {
+    await page.goto('./');
+    await page.locator('label[for="a-kate"]').click();
+    for (const s of ['jauniklis', 'senjoras', 'jauniklis', 'suauges']) await page.locator(`label[for="s-${s}"]`).click();
+    await expect(page.locator('#s-suauges')).toBeChecked();
+    await expect(page.getByTestId('explorer-panel').locator('.ex-panel__title')).toHaveText('Suaugęs');
+    await expect(page.getByTestId('explorer-panel')).toContainText('Maždaug 1–10 metų');
+    await expect(page).toHaveURL(/gyvunas=kate&etapas=suauges/);
+    await page.reload();
+    await expect(page.locator('#a-kate')).toBeChecked();
+    await expect(page.locator('#s-suauges')).toBeChecked();
+  });
+
+  test('heading text updates immediately and stays put (no fade on the heading)', async ({ page }) => {
+    await page.goto('./');
+    const title = page.getByTestId('explorer-panel').locator('.ex-panel__title');
+    const docY = () => title.evaluate(e => e.getBoundingClientRect().top + scrollY);
+    const before = await docY();
+    await page.locator('label[for="s-senjoras"]').click();
+    await expect(title).toHaveText('Senjoras', { timeout: 150 });
+    expect(await title.evaluate(e => getComputedStyle(e).opacity)).toBe('1');
+    expect(Math.abs((await docY()) - before)).toBeLessThan(2);
+  });
+
+  test('line moves in 350–450ms, then the active node expands', async ({ page }) => {
+    await page.goto('./');
+    const t = parseFloat(await page.locator('.lifeline__progress').evaluate(e => getComputedStyle(e).transitionDuration));
+    expect(t).toBeGreaterThanOrEqual(0.35); expect(t).toBeLessThanOrEqual(0.45);
+    const delay = await page.locator('#s-suauges + label .stage__dot').evaluate(e => getComputedStyle(e).transitionDelay);
+    expect(delay).toContain('0.36s');
+  });
+});
+
+test.describe('service photo peek @services', () => {
+  test('outgoing photo stays visible until covered, even when hover is interrupted', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'desktop hover');
+    await page.goto('./');
+    const rows = page.locator('a[data-peek]');
+    await rows.nth(0).scrollIntoViewIfNeeded();
+    await rows.nth(1).hover();
+    await rows.nth(2).hover(); // interrupt mid-transition
+    for (let i = 0; i < 6; i++) { // some photo always covers the frame: no background flash
+      const covered = await page.$$eval('.svc-peek img', imgs => imgs.some(img => /^inset\(0(px)?\)$|^inset\(0(px)? 0(px)? 0(px)? 0(px)?\)$/.test(getComputedStyle(img).clipPath) || getComputedStyle(img).clipPath === 'none'));
+      expect(covered).toBe(true);
+      await page.waitForTimeout(50);
+    }
+    await page.waitForTimeout(300);
+    const top = await page.$$eval('.svc-peek img', imgs => imgs.reduce((a, b) => (+b.style.zIndex > +a.style.zIndex ? b : a)).getAttribute('src'));
+    expect(top).toContain('triusis');
+  });
+});
+
+test.describe('visit preparation marker @prep', () => {
+  test('marker slides to the chosen type in ~180ms; sheet text updates immediately', async ({ page }) => {
+    await page.goto('vizitas.html');
+    const marker = page.locator('.prep-marker');
+    await expect.poll(() => marker.evaluate(e => getComputedStyle(e).transitionDuration)).toContain('0.18s');
+    const panel = page.getByTestId('prep-panel');
+    const box = await panel.boundingBox();
+    await page.locator('label[for="t-tyrimai"]').click();
+    await expect(panel).toContainText('Kraujo ar šlapimo tyrimai', { timeout: 150 });
+    expect(await panel.evaluate(e => getComputedStyle(e).opacity)).toBe('1');
+    expect(Math.abs((await panel.boundingBox()).y - box.y)).toBeLessThan(2);
+    await expect.poll(async () => {
+      const [m, l] = await Promise.all([marker.boundingBox(), page.locator('label[for="t-tyrimai"]').boundingBox()]);
+      return Math.abs(m.y - l.y);
+    }, { timeout: 1000 }).toBeLessThan(2);
+    await page.locator('label[for="t-skubu"]').click();
+    await expect(marker).toHaveClass(/is-urgent/);
+  });
+
+  test('keyboard: arrows change the visit type', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'desktop keyboard');
+    await page.goto('vizitas.html');
+    await page.locator('#t-apziura').focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('#t-operacija')).toBeChecked();
+    await expect(page.getByTestId('prep-panel')).toContainText('pasakys gydytojas');
+  });
+});
+
+test.describe('mobile menu and hero links @navigation', () => {
+  test('opening and closing use the same transition', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'mobile only');
+    await page.goto('./');
+    const menu = page.getByTestId('nav-menu');
+    const tr = await menu.evaluate(e => getComputedStyle(e).transitionProperty);
+    expect(tr).toContain('opacity'); expect(tr).toContain('display');
+    await page.getByTestId('nav-toggle').click();
+    await expect(menu).toBeVisible();
+    await expect.poll(() => menu.evaluate(e => getComputedStyle(e).opacity)).toBe('1');
+    await page.getByTestId('nav-toggle').click();
+    await expect(menu).toBeHidden();
+  });
+
+  test('hero links to services and prices on mobile', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'mobile only');
+    await page.goto('./');
+    const links = page.getByTestId('hero-links');
+    await expect(links.getByRole('link', { name: 'Paslaugos' })).toHaveAttribute('href', 'paslaugos.html');
+    await expect(links.getByRole('link', { name: 'Kainos' })).toHaveAttribute('href', 'kainos.html');
+  });
+});
+
+test.describe('price search synonyms @pricing', () => {
+  const visible = page => page.locator('[data-testid="price-row"]:visible .price-row__name').allTextContents();
+  const cases = [
+    ['sterilizacija', /sterilizacija|kastracija/i], ['dantys', /dant/i], ['vakcina', /vakcin/i],
+    ['skiepai', /vakcin/i], ['skiepas šuniui', /šuns vakcin/i], ['čipas', /mikroschem/i], ['čipavimas', /mikroschem/i],
+    ['kastracija', /kastracija|sterilizacija/i], ['kraujas', /kraujo/i], ['ultragarsas', /echoskopij|ultragars/i],
+    ['peršvietimas', /rentgen/i], ['operacija', /kastracija|sterilizacija|operacij/i], ['nagai', /nagų/i],
+    ['triušis', /triuš/i], ['jūrų kiaulytė', /graužik/i], ['pasiutligė', /pasiutligės/i], ['apžiūra', /apžiūra|konsultacija/i],
+  ];
+  for (const [q, re] of cases) {
+    test(`"${q}" finds matching services`, async ({ page }) => {
+      await page.goto(`kainos.html?q=${encodeURIComponent(q)}`);
+      const names = await visible(page);
+      expect(names.length, q).toBeGreaterThan(0);
+      for (const n of names) expect(n, q).toMatch(re);
+    });
+  }
+  test('placeholder examples all return results', async ({ page }) => {
+    await page.goto('kainos.html');
+    const ph = await page.getByTestId('price-search').getAttribute('placeholder');
+    for (const q of ph.replace(/^Pvz\.,\s*/, '').split(/,\s*/)) {
+      await page.getByTestId('price-search').fill(q);
+      await expect(page.getByTestId('price-empty'), q).toBeHidden();
+    }
+  });
+});
+
+test.describe('call bar layout @urgent', () => {
+  for (const w of [360, 390]) {
+    test(`call bar fits on one line and never covers content at ${w}px`, async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'mobile only');
+      await page.setViewportSize({ width: w, height: 760 });
+      await page.goto('kontaktai.html');
+      const bar = page.locator('.callbar');
+      for (const a of await bar.locator('a').all()) expect((await a.boundingBox()).height).toBeLessThanOrEqual(52);
+      await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+      await page.waitForTimeout(200);
+      const last = await page.locator('.site-footer__demo').boundingBox();
+      const top = (await bar.boundingBox()).y;
+      expect(last.y + last.height).toBeLessThanOrEqual(top + 1);
+    });
+  }
+});
+
+test.describe('homepage content @services', () => {
+  test('advertised starting prices match the price list', async ({ page }) => {
+    await page.goto('./');
+    for (const s of SERVICES) {
+      const min = Math.min(...PRICES.filter(s.match).map(priceValue));
+      expect(min).toBe(priceFrom(s.id));
+      await expect(page.locator(`[data-testid="svc-from"][data-service="${s.id}"]`)).toHaveText(`nuo ${min} €`);
+    }
+  });
+
+  test('no duplicated contact block or photo placeholders on the homepage', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.locator('main [data-testid="hours-table"]')).toHaveCount(0);
+    await expect(page.locator('main img[src$=".svg"]')).toHaveCount(0);
+  });
+
+  test('team is reachable by keyboard and links to profiles', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'desktop keyboard');
+    await page.goto('./');
+    const link = page.getByTestId('team-roster').getByRole('link').first();
+    await link.focus();
+    await expect(link).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/klinika\.html#ruta-vaitkute$/);
+    await expect(page.locator('#ruta-vaitkute')).toBeInViewport();
+  });
+});
+
+test.describe('clinic page layout @navigation', () => {
+  test('starts with a large consultation photo; visit steps follow', async ({ page }) => {
+    await page.goto('klinika.html');
+    const photo = page.locator('.clinic-lead__photo img');
+    await expect(photo).toBeInViewport({ ratio: 0.3 });
+    const [p, s] = await Promise.all([photo.boundingBox(), page.getByTestId('visit-steps').boundingBox()]);
+    expect(s.y).toBeGreaterThan(p.y + p.height - 1);
+    await expect(page.locator('main img[src$=".svg"]')).toHaveCount(0);
+  });
 });

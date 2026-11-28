@@ -134,11 +134,11 @@ export const CARE = {
 };
 
 export const SERVICES = [
-  { id: 'profilaktika', name: 'Profilaktika ir vakcinacija', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', from: 30, photo: 'services-prevention' },
-  { id: 'diagnostika', name: 'Diagnostika', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', from: 25, photo: 'services-diagnostics' },
-  { id: 'chirurgija', name: 'Chirurgija', short: 'Sterilizacija, minkštųjų audinių operacijos, priežiūra po jų', from: 90, photo: 'services-surgery' },
-  { id: 'odontologija', name: 'Dantų priežiūra', short: 'Dantų valymas ultragarsu, šalinimas, burnos apžiūra', from: 120, photo: 'services-dental' },
-  { id: 'mazieji', name: 'Triušiai ir graužikai', short: 'Apžiūros, vakcinacija, dantų trumpinimas, mityba', from: 30, photo: 'services-small' },
+  { id: 'profilaktika', name: 'Profilaktika ir vakcinacija', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'profilaktika', match: p => p.k === 'profilaktika' },
+  { id: 'diagnostika', name: 'Diagnostika', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', photo: 'ultragarsas', match: p => p.k === 'diagnostika' },
+  { id: 'chirurgija', name: 'Chirurgija', short: 'Sterilizacija, minkštųjų audinių operacijos', photo: null, match: p => p.k === 'chirurgija' },
+  { id: 'odontologija', name: 'Dantų priežiūra', short: 'Dantų valymas ultragarsu, šalinimas', photo: null, match: p => p.k === 'odontologija' },
+  { id: 'mazieji', name: 'Triušiai ir graužikai', short: 'Apžiūros, vakcinacija, dantų trumpinimas', photo: 'triusis', match: p => /triuš|graužik/i.test(p.n) },
 ];
 
 // [DEMO] All prices fictional. Category ids match SERVICES where possible.
@@ -154,6 +154,7 @@ export const PRICES = [
   { k: 'konsultacijos', n: 'Pakartotinė apžiūra (per 14 dienų)', p: '20 €' },
   { k: 'konsultacijos', n: 'Triušio ar graužiko apžiūra', p: '30 €' },
   { k: 'konsultacijos', n: 'Mitybos konsultacija', p: '30 €' },
+  { k: 'konsultacijos', n: 'Siūlų išėmimas po operacijos', p: '10 €' },
   { k: 'profilaktika', n: 'Šuns vakcinacija (kompleksinė vakcina)', p: 'nuo 40 €' },
   { k: 'profilaktika', n: 'Katės vakcinacija', p: 'nuo 38 €' },
   { k: 'profilaktika', n: 'Pasiutligės vakcina', p: '25 €' },
@@ -172,7 +173,6 @@ export const PRICES = [
   { k: 'chirurgija', n: 'Šuns kastracija', p: 'nuo 160 €' },
   { k: 'chirurgija', n: 'Kalės sterilizacija', p: 'nuo 220 €' },
   { k: 'chirurgija', n: 'Triušio kastracija', p: '95 €' },
-  { k: 'chirurgija', n: 'Siūlų išėmimas', p: '10 €' },
   { k: 'odontologija', n: 'Dantų valymas ultragarsu (su anestezija)', p: 'nuo 120 €' },
   { k: 'odontologija', n: 'Danties šalinimas', p: 'nuo 20 €' },
   { k: 'odontologija', n: 'Triušio ar graužiko dantų trumpinimas', p: 'nuo 35 €' },
@@ -227,3 +227,19 @@ export const PREP = [
   },
   { id: 'skubu', label: 'Skubi situacija', urgent: true, duration: '', steps: [] },
 ];
+
+// Lowest listed price for a service = the advertised "nuo" price (kept in sync with the price list).
+export const priceValue = p => Number(p.p.replace(/[^\d,]/g, '').replace(',', '.'));
+export const priceFrom = id => Math.min(...PRICES.filter(SERVICES.find(s => s.id === id).match).map(priceValue));
+
+// Price search: normalised (no diacritics) stems → extra terms to look for. "k:<cat>" matches a whole category.
+export const PRICE_SYNONYMS = {
+  skiep: ['vakcin'], vakcin: ['vakcin'], cip: ['mikroschem'], zenklin: ['mikroschem'],
+  kastr: ['kastracij', 'sterilizacij'], steril: ['sterilizacij', 'kastracij'],
+  krauj: ['krauj'], kraujosp: ['kraujosp'], slapim: ['slapim'], tyrim: ['tyrim', 'k:diagnostika'], analiz: ['tyrim'],
+  echo: ['echoskopij'], ultragars: ['echoskopij', 'ultragars'], persviet: ['rentgen'], rentg: ['rentgen'],
+  operac: ['k:chirurgija'], chirurg: ['k:chirurgija'], dant: ['dant'], nag: ['nag'],
+  vizit: ['konsultacij', 'apziur'], apziur: ['apziur', 'konsultacij'], patikr: ['apziur'],
+  triu: ['triusi'], grauz: ['grauzik'], jur: ['grauzik'], ziurken: ['grauzik'], sinsil: ['grauzik'],
+  pasiut: ['pasiutlig'], siul: ['siul'], kate: ['kat'], kac: ['kat'], sun: ['sun'], kiaul: ['grauzik'],
+};

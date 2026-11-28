@@ -3,7 +3,7 @@
 // Markers: <!--@explorer:animal:stage-->  <!--@prices-->  <!--@prep:id-->  <!--@hours-->  and {{phone}} {{phoneHref}} {{email}} {{address}} {{mapHref}}
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { CLINIC } from '../js/data.js';
-import { explorerPanel, priceRows, prepPanel, hoursTable } from '../js/render.js';
+import { explorerPanel, priceRows, prepPanel, hoursTable, servicesIndex } from '../js/render.js';
 
 const layout = readFileSync('src/layout.html', 'utf8');
 const NAV = [
@@ -19,6 +19,7 @@ const fill = s => s
   .replace(/<!--@prices-->/g, () => priceRows())
   .replace(/<!--@prep:(\w+)-->/g, (_, id) => prepPanel(id))
   .replace(/<!--@hours-->/g, () => hoursTable())
+  .replace(/<!--@services-index-->/g, () => servicesIndex())
   .replace(/\{\{(phone|phoneHref|email|address|mapHref)\}\}/g, (_, k) => CLINIC[k]);
 
 let count = 0;
