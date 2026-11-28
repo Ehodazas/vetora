@@ -74,23 +74,28 @@
   </div>
 </section>
 
-<section class="svc" id="diagnostika" aria-labelledby="h-diagnostika" data-testid="service">
-  <div class="wrap svc__grid">
-    <div>
-      <h2 class="svc__title" id="h-diagnostika">Diagnostika</h2>
-      <p class="lead svc__lead">Kai apžiūros nepakanka, tyrimai parodo, kas vyksta organizme. Dauguma jų atliekami klinikoje.</p>
-      <dl class="svc__facts">
+<section class="svc svc--diag" id="diagnostika" aria-labelledby="h-diagnostika" data-testid="service">
+  <div class="wrap">
+    <div class="diag-photos">
+      <figure class="diag-photos__main photo"><img src="assets/img/ultragarsas-1200.webp" srcset="assets/img/ultragarsas-480.webp 480w, assets/img/ultragarsas-800.webp 800w, assets/img/ultragarsas-1200.webp 1200w, assets/img/ultragarsas-1600.webp 1600w" sizes="(min-width: 1024px) 62vw, 100vw" width="1600" height="1067" alt="Gydytojai atlieka šuns echoskopiją" loading="lazy"></figure>
+      <figure class="diag-photos__side photo"><img src="assets/img/tyrimai-800.webp" srcset="assets/img/tyrimai-480.webp 480w, assets/img/tyrimai-800.webp 800w, assets/img/tyrimai-1200.webp 1200w" sizes="(min-width: 1024px) 28vw, 45vw" width="1200" height="1800" alt="Gydytojas matuoja šuns temperatūrą bekontakčiu termometru" loading="lazy"></figure>
+    </div>
+    <div class="diag-text">
+      <div>
+        <h2 class="svc__title" id="h-diagnostika">Diagnostika</h2>
+        <p class="lead svc__lead">Kai apžiūros nepakanka, tyrimai parodo, kas vyksta organizme. Dauguma jų atliekami klinikoje.</p>
+        <div class="svc__more"><a class="btn btn--quiet" href="kainos.html?k=diagnostika">Diagnostikos kainos</a><a href="vizitas.html?tipas=tyrimai">Kaip pasiruošti</a></div>
+      </div>
+      <dl class="svc__facts diag-facts">
         <div><dt>Ką atliekame</dt><dd>Bendrą ir biocheminį kraujo tyrimą, šlapimo tyrimą, pilvo echoskopiją, rentgeno nuotraukas, kraujospūdžio matavimą.</dd></div>
         <div><dt>Kas vyksta per vizitą</dt><dd>Gydytojas paaiškina, kodėl tyrimas reikalingas ir ką jis gali parodyti, o gavęs rezultatus aptaria juos su jumis.</dd></div>
         <div><dt>Prieš tyrimą</dt><dd>Kai kuriems tyrimams gyvūnas turi būti nevalgęs – apie tai pasakysime registruodami.</dd></div>
       </dl>
-      <div class="svc__more"><a class="btn btn--quiet" href="kainos.html?k=diagnostika">Diagnostikos kainos</a><a href="vizitas.html?tipas=tyrimai">Kaip pasiruošti</a></div>
     </div>
-    <div class="svc__photo photo"><img src="assets/img/ultragarsas-1200.webp" srcset="assets/img/ultragarsas-480.webp 480w, assets/img/ultragarsas-800.webp 800w, assets/img/ultragarsas-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 100vw" width="1200" height="800" alt="Gydytojai atlieka šuns echoskopiją" loading="lazy"></div>
   </div>
 </section>
 
-<section class="svc" id="chirurgija" aria-labelledby="h-chirurgija" data-testid="service">
+<section class="svc svc--text" id="chirurgija" aria-labelledby="h-chirurgija" data-testid="service">
   <div class="wrap svc__grid">
     <div>
       <h2 class="svc__title" id="h-chirurgija">Chirurgija</h2>
@@ -102,11 +107,10 @@
       </dl>
       <div class="svc__more"><a class="btn btn--quiet" href="kainos.html?k=chirurgija">Chirurgijos kainos</a><a href="vizitas.html?tipas=operacija">Kaip pasiruošti operacijai</a></div>
     </div>
-    <div class="svc__photo photo"><img src="assets/img/services-surgery.svg" width="1200" height="800" alt="Operacinės nuotraukos vieta" loading="lazy"></div>
   </div>
 </section>
 
-<section class="svc" id="odontologija" aria-labelledby="h-odontologija" data-testid="service">
+<section class="svc svc--text" id="odontologija" aria-labelledby="h-odontologija" data-testid="service">
   <div class="wrap svc__grid">
     <div>
       <h2 class="svc__title" id="h-odontologija">Dantų priežiūra</h2>
@@ -118,7 +122,6 @@
       </dl>
       <div class="svc__more"><a class="btn btn--quiet" href="kainos.html?k=odontologija">Dantų priežiūros kainos</a><a href="vizitas.html?tipas=dantys">Kaip pasiruošti</a></div>
     </div>
-    <div class="svc__photo photo"><img src="assets/img/services-dental.svg" width="1200" height="800" alt="Dantų priežiūros nuotraukos vieta" loading="lazy"></div>
   </div>
 </section>
 

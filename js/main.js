@@ -1,13 +1,14 @@
 // VETORA site behaviour. Each feature initialises only when its markup exists.
-import { CARE, PRICES } from './data.js';
+import { CARE, PRICES, PRICE_SYNONYMS } from './data.js';
 import { explorerPanel, prepPanel, openStatus } from './render.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const params = new URLSearchParams(location.search);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
-// Mobile navigation
+// Mobile navigation (open and close use the same CSS transition)
 (() => {
   const toggle = $('.nav-toggle'), menu = $('#meniu');
   if (!toggle || !menu) return;
@@ -26,60 +27,73 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   $$(`.hours tr[data-day="${day}"]`).forEach(tr => tr.classList.add('is-today'));
 })();
 
-// Swap helper: short fade for state changes, instant under reduced motion
-function swap(el, html) {
-  if (reduceMotion.matches) { el.innerHTML = html; return; }
-  el.classList.add('is-swapping');
-  setTimeout(() => { el.innerHTML = html; el.classList.remove("is-swapping"); }, 150);
-}
-
-// Life-line explorer
+// Life-line explorer – signature interaction.
+// The line moves to the stage (CSS, 400ms, retargets on rapid clicks), then the active node expands (CSS delay).
+// Text updates immediately so the latest selection always wins; only the care list gets a short settle.
 (() => {
   const root = $('[data-explorer]');
   if (!root) return;
   const panel = $('[data-ex-panel]', root);
   const progress = $('.lifeline__progress', root);
   const stageX = { jauniklis: 120, suauges: 500, senjoras: 880 };
-  // Dash offset so the drawn line ends exactly at the stage node.
-  const fractionAt = x => {
+  const fractionAt = x => { // dash offset so the drawn line ends exactly at the stage node
     const len = progress.getTotalLength();
     let lo = 0, hi = len;
     for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (progress.getPointAtLength(mid).x < x) lo = mid; else hi = mid; }
     return lo / len;
   };
+  let settle;
   const state = () => ({ a: $('input[name="gyvunas"]:checked', root).value, s: $('input[name="etapas"]:checked', root).value });
   const render = (animate = true) => {
     const { a, s } = state();
     progress.style.setProperty('--off', String(1 - fractionAt(stageX[s])));
-    animate ? swap(panel, explorerPanel(a, s)) : (panel.innerHTML = explorerPanel(a, s));
+    panel.innerHTML = explorerPanel(a, s);
     root.dataset.selAnimal = a; root.dataset.selStage = s;
+    settle?.cancel();
+    const list = $('.ex-panel__list', panel);
+    if (animate && list && !reduceMotion.matches) settle = list.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 180, easing: EASE_OUT });
   };
+  const persist = () => { const { a, s } = state(); history.replaceState(null, '', `?gyvunas=${a}&etapas=${s}${location.hash}`); };
   const choose = (animal, stage) => {
     if (animal && CARE[animal]) $(`#a-${animal}`, root).checked = true;
     if (stage && CARE.suo[stage]) $(`#s-${stage}`, root).checked = true;
   };
-  root.addEventListener('change', () => render());
+  root.addEventListener('change', () => { render(); persist(); });
   choose(params.get('gyvunas'), params.get('etapas'));
   render(false);
   $$('a[data-animal]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     choose(a.dataset.animal);
     render();
-    history.replaceState(null, '', `?gyvunas=${a.dataset.animal}#gyvenimo-linija`);
+    history.replaceState(null, '', `?gyvunas=${state().a}&etapas=${state().s}#gyvenimo-linija`);
     root.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     $(`#a-${a.dataset.animal}`, root).focus({ preventScroll: true });
   }));
 })();
 
-// Services index photo peek (desktop, fine pointer)
+// Services index photo peek (desktop). The incoming photo wipes over the outgoing one, which stays fully
+// visible underneath until covered – no background flash. Interruptions stack the newest photo on top.
 (() => {
   const index = $('[data-svc-index]');
   const imgs = $$('.svc-peek img');
   if (!index || !imgs.length) return;
-  const show = i => imgs.forEach((img, j) => { img.classList.toggle('is-active', j === i); img.classList.remove('is-default'); });
+  let current = 0, z = 1, anim;
+  imgs.forEach((img, j) => { img.style.zIndex = j === 0 ? '1' : '0'; img.style.clipPath = j === 0 ? 'inset(0 0 0 0)' : 'inset(100% 0 0 0)'; });
+  const show = i => {
+    if (i === current || !imgs[i]) return;
+    const prev = current; current = i;
+    const img = imgs[i];
+    img.style.zIndex = String(++z);
+    img.style.clipPath = 'inset(0 0 0 0)';
+    if (reduceMotion.matches) { hideExcept(i); return; }
+    anim = img.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 240, easing: EASE_OUT });
+    anim.onfinish = () => { if (current === i) hideExcept(i, prev); };
+  };
+  const hideExcept = i => imgs.forEach((img, j) => { if (j !== i) img.style.clipPath = 'inset(100% 0 0 0)'; });
   $$('a[data-peek]', index).forEach(a => {
-    a.addEventListener('mouseenter', () => show(Number(a.dataset.peek)));
-    a.addEventListener('focus', () => show(Number(a.dataset.peek)));
+    const i = Number(a.dataset.peek);
+    a.addEventListener('mouseenter', () => show(i));
+    a.addEventListener('focus', () => show(i));
   });
 })();
 
@@ -94,7 +108,7 @@ function swap(el, html) {
   $$('.svc[id]').forEach(s => io.observe(s));
 })();
 
-// Pricing: diacritic-insensitive search + category filter, state in the URL
+// Pricing: diacritic-insensitive search with Lithuanian stems and synonyms + category filter, state in the URL
 (() => {
   const root = $('[data-pricing]');
   if (!root) return;
@@ -105,13 +119,22 @@ function swap(el, html) {
   const empty = $('[data-price-empty]', root);
   const count = $('[data-price-count]', root);
   const norm = s => s.toLocaleLowerCase('lt').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const ENDINGS = ['iams', 'iems', 'ams', 'ems', 'oms', 'ius', 'ais', 'ys', 'us', 'as', 'is', 'es', 'os', 'ai', 'ei', 'ui', 'iu', 'a', 'e', 'i', 'o', 'u', 'y'];
+  const stem = w => { for (const e of ENDINGS) if (w.endsWith(e) && w.length - e.length >= 4) return w.slice(0, -e.length); return w; };
+  // Each query word must match the row text (as written or as a stem) or one of its synonyms.
+  const alternatives = w => {
+    const s = stem(w), out = new Set([w, s]);
+    for (const [key, alts] of Object.entries(PRICE_SYNONYMS)) if (s.startsWith(key) || key.startsWith(s) && s.length >= 4) alts.forEach(x => out.add(x));
+    return [...out];
+  };
   rows.forEach(r => { r.dataset.search = norm(r.textContent); });
   let cat = buttons.some(b => b.dataset.cat === params.get('k')) ? params.get('k') : 'visos';
+  const matches = (r, words) => words.every(w => alternatives(w).some(x => x.startsWith('k:') ? r.dataset.cat === x.slice(2) : r.dataset.search.includes(x)));
   const apply = () => {
-    const q = norm(input.value.trim());
+    const words = norm(input.value.trim()).split(/[\s,]+/).filter(Boolean);
     let shown = 0;
     rows.forEach(r => {
-      const ok = (cat === 'visos' || r.dataset.cat === cat) && (!q || r.dataset.search.includes(q));
+      const ok = (cat === 'visos' || r.dataset.cat === cat) && (!words.length || matches(r, words));
       r.hidden = !ok; if (ok) shown++;
     });
     groups.forEach(g => { g.hidden = !$$('.price-row:not([hidden])', g).length; });
@@ -130,22 +153,33 @@ function swap(el, html) {
   apply();
 })();
 
-// Visit preparation
+// Visit preparation: a coloured marker slides to the chosen visit type (CSS transform, 180ms);
+// the instruction sheet stays in place and its text updates immediately.
 (() => {
   const root = $('[data-prep]');
   if (!root) return;
   const panel = $('[data-prep-panel]', root);
+  const seg = $('.prep-types .seg', root);
+  const marker = document.createElement('span');
+  marker.className = 'prep-marker'; marker.setAttribute('aria-hidden', 'true');
+  seg.prepend(marker); seg.classList.add('has-marker');
   const pick = params.get('tipas');
   if (pick && $(`#t-${pick}`, root)) $(`#t-${pick}`, root).checked = true;
-  const render = animate => {
-    const id = $('input[name="tipas"]:checked', root).value;
-    animate ? swap(panel, prepPanel(id)) : (panel.innerHTML = prepPanel(id));
+  const place = () => {
+    const input = $('input[name="tipas"]:checked', root);
+    const label = $(`label[for="${input.id}"]`, root);
+    marker.style.transform = `translateY(${label.offsetTop}px)`;
+    marker.style.height = `${label.offsetHeight}px`;
+    marker.classList.toggle('is-urgent', input.value === 'skubu');
   };
+  const render = () => { panel.innerHTML = prepPanel($('input[name="tipas"]:checked', root).value); place(); };
   root.addEventListener('change', () => {
-    render(true);
+    render();
     history.replaceState(null, '', `?tipas=${$('input[name="tipas"]:checked', root).value}`);
   });
-  if (pick) render(false);
+  addEventListener('resize', place);
+  if (pick) render(); else place();
+  requestAnimationFrame(() => marker.classList.add('is-ready')); // no slide on first paint
 })();
 
 // FAQ: open the answer named in the URL hash

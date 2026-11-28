@@ -1,5 +1,5 @@
 // Pure HTML-string renderers shared by the browser and scripts/build.mjs (prerender = no layout shift, works without JS).
-import { CARE, SERVICES, PRICES, PRICE_CATEGORIES, PREP, HOURS, CLINIC, STAGES } from './data.js';
+import { CARE, SERVICES, PRICES, PRICE_CATEGORIES, PREP, HOURS, CLINIC, STAGES, priceFrom } from './data.js';
 
 const svc = id => SERVICES.find(s => s.id === id);
 
@@ -72,4 +72,15 @@ export function openStatus(now = new Date()) {
     if (h.open) return { open: false, text: `Šiuo metu uždaryta, atidarysime ${i === 1 ? 'rytoj' : h.label.toLowerCase().replace(/is$/, 'į')} ${fmt(h.open)}` };
   }
   return { open: false, text: 'Šiuo metu uždaryta' };
+}
+
+// Home service index + photo peek. Starting prices come from the price list (priceFrom).
+export function servicesIndex() {
+  const withPhoto = SERVICES.filter(s => s.photo);
+  const rows = SERVICES.map(s => {
+    const i = withPhoto.indexOf(s);
+    return `<li class="svc-row"><a href="paslaugos.html#${s.id}"${i >= 0 ? ` data-peek="${i}"` : ''}><span class="svc-row__name">${s.name}</span><span class="svc-row__short">${s.short}</span><span class="svc-row__from" data-testid="svc-from" data-service="${s.id}">nuo ${priceFrom(s.id)} €</span></a></li>`;
+  }).join('\n');
+  const imgs = withPhoto.map(s => `<img src="assets/img/${s.photo}-800.webp" srcset="assets/img/${s.photo}-800.webp 800w, assets/img/${s.photo}-1200.webp 1200w" sizes="30vw" width="1200" height="800" alt="" loading="lazy">`).join('\n');
+  return `<ul class="svc-index" role="list" data-svc-index>\n${rows}\n</ul>\n<div class="svc-peek" aria-hidden="true">\n${imgs}\n</div>`;
 }
