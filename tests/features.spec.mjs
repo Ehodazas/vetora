@@ -270,7 +270,7 @@ test.describe('service photo peek @services', () => {
     }
     await page.waitForTimeout(300);
     const top = await page.$$eval('.svc-peek img', imgs => imgs.reduce((a, b) => (+b.style.zIndex > +a.style.zIndex ? b : a)).getAttribute('src'));
-    expect(top).toContain('triusis');
+    expect(top).toContain('klinika-1');
   });
 });
 
@@ -407,4 +407,40 @@ test.describe('clinic page layout @navigation', () => {
     expect(s.y).toBeGreaterThan(p.y + p.height - 1);
     await expect(page.locator('main img[src$=".svg"]')).toHaveCount(0);
   });
+});
+
+test.describe('audit follow-up @services', () => {
+  test('surgery and dental previews show the neutral clinic photo, never the previous service', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'desktop hover');
+    await page.goto('./');
+    const top = () => page.$$eval('.svc-peek img', imgs => imgs.reduce((a, b) => (+b.style.zIndex > +a.style.zIndex ? b : a)).getAttribute('src'));
+    for (const [from, to] of [['diagnostika', 'chirurgija'], ['profilaktika', 'odontologija'], ['mazieji', 'odontologija']]) {
+      await page.locator(`.svc-index a[href$="#${from}"]`).hover();
+      await page.locator(`.svc-index a[href$="#${to}"]`).hover();
+      await expect.poll(top).toContain('klinika-1');
+    }
+  });
+
+  test('clinic page keeps the fictional-team disclosure without the portrait note', async ({ page }) => {
+    await page.goto('klinika.html');
+    const intro = page.locator('#gydytojai .section__intro');
+    await expect(intro).toContainText('išgalvoti');
+    await expect(page.locator('main')).not.toContainText('Portretai bus');
+  });
+});
+
+test.describe('mobile hero links placement @navigation', () => {
+  for (const [w, h] of [[360, 740], [390, 844]]) {
+    test(`links sit under the heading, above the photo, fully visible at ${w}×${h}`, async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'mobile only');
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('./');
+      const [h1, links, photo, bar] = await Promise.all(['#hero-title', '[data-testid="hero-links"]', '.hero__photo', '.callbar'].map(s => page.locator(s).boundingBox()));
+      expect(links.y).toBeGreaterThan(h1.y + h1.height - 1);
+      expect(links.y + links.height).toBeLessThanOrEqual(photo.y + 1);
+      expect(links.y + links.height).toBeLessThanOrEqual(bar.y);
+      for (const a of await page.getByTestId('hero-links').getByRole('link').all()) await expect(a).toBeInViewport({ ratio: 1 });
+      await page.screenshot({ path: `.qa/hero-links-${w}.png` });
+    });
+  }
 });

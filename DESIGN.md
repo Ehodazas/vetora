@@ -45,7 +45,7 @@ Removed by decision: vet filtering, lightbox gallery, printable checklists, map 
 - Registry: no dark full-bleed hero, no numbered chapters, no Manrope/Inter/serif pair. Deliberate overlap: cream + forest (brief); sage is the dominant field, cream cooler than past papers.
 
 ## Art direction
-- Photos: illustrative Pexels photos (pexels.com/license), WebP 480–1600w via scripts/images.mjs; never presented as staff. Temporary layouts instead of placeholders: team = monogram roster/profiles, interiors = text list, surgery/dental = text sections.
+- Photos: illustrative Pexels photos (pexels.com/license), WebP 480–1600w via scripts/images.mjs; never presented as staff. Temporary layouts instead of placeholders: team = monogram roster/profiles, interiors = text list, surgery/dental = text sections; their home previews use the neutral klinika-1 photo.
 - Missing photos (name – ratio – min px): team-1…3 3:4 900×1200 · clinic-reception, clinic-consult 4:5 1000×1250 · clinic-lab, clinic-recovery 3:2 1200×800 · services-surgery, services-dental 3:2 1200×800. Real interiors/portraits only; no examination photos as substitutes.
 - Composition: 12-col, left-aligned, asymmetry via bleeding sage field and life line; square corners, 6px radius on controls only.
 - Breakpoints: 390 base, 768, 1024, 1440.

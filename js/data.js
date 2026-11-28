@@ -136,8 +136,10 @@ export const CARE = {
 export const SERVICES = [
   { id: 'profilaktika', name: 'Profilaktika ir vakcinacija', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'profilaktika', match: p => p.k === 'profilaktika' },
   { id: 'diagnostika', name: 'Diagnostika', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', photo: 'ultragarsas', match: p => p.k === 'diagnostika' },
-  { id: 'chirurgija', name: 'Chirurgija', short: 'Sterilizacija, minkštųjų audinių operacijos', photo: null, match: p => p.k === 'chirurgija' },
-  { id: 'odontologija', name: 'Dantų priežiūra', short: 'Dantų valymas ultragarsu, šalinimas', photo: null, match: p => p.k === 'odontologija' },
+  { id: 'chirurgija', name: 'Chirurgija', short: 'Sterilizacija, minkštųjų audinių operacijos', photo: 'klinika-1', // neutral clinic photo until surgery photos exist
+    match: p => p.k === 'chirurgija' },
+  { id: 'odontologija', name: 'Dantų priežiūra', short: 'Dantų valymas ultragarsu, šalinimas', photo: 'klinika-1', // neutral clinic photo until dental photos exist
+    match: p => p.k === 'odontologija' },
   { id: 'mazieji', name: 'Triušiai ir graužikai', short: 'Apžiūros, vakcinacija, dantų trumpinimas', photo: 'triusis', match: p => /triuš|graužik/i.test(p.n) },
 ];
 

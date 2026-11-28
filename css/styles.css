@@ -489,3 +489,4 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
   .clinic-lead__photo { aspect-ratio: 2 / 1; }
   .svc.svc--text:nth-of-type(n) .svc__grid { grid-template-columns: 1fr; }
 }
+.hero__links { margin-top: 0; }
