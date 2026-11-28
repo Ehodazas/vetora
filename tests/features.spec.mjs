@@ -444,3 +444,11 @@ test.describe('mobile hero links placement @navigation', () => {
     });
   }
 });
+
+test('peek photos load once the pointer enters the service list @services', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop hover');
+  await page.goto('./');
+  await page.locator('.services-home').scrollIntoViewIfNeeded();
+  await page.locator('.svc-index a[href$="#profilaktika"]').hover();
+  await expect.poll(() => page.$$eval('.svc-peek img', i => i.every(x => x.complete && x.naturalWidth > 0)), { timeout: 5000 }).toBe(true);
+});
