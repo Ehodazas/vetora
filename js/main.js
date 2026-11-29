@@ -36,17 +36,54 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   const panel = $('[data-ex-panel]', root);
   const progress = $('.lifeline__progress', root);
   const stageX = { jauniklis: 120, suauges: 500, senjoras: 880 };
-  const fractionAt = x => { // dash offset so the drawn line ends exactly at the stage node
-    const len = progress.getTotalLength();
-    let lo = 0, hi = len;
-    for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (progress.getPointAtLength(mid).x < x) lo = mid; else hi = mid; }
-    return lo / len;
+  // Animal photo: the new photo wipes in over the previous one (which stays underneath until covered).
+  const photoBox = $('[data-ex-photo]', root);
+  const PHOTOS = {
+    // Dog: never repeat the hero photo – the hero shows klinika-3 on phones and hero-naujas on desktop.
+    suo: () => matchMedia('(min-width: 1024px)').matches ? ['profilaktika', 'Gydytojas stetoskopu apžiūri vokiečių aviganį', 1200, 800] : ['hero-naujas', 'Šeimininkė su šunimi kalbasi su gydytoju klinikoje', 1200, 1811],
+    kate: () => ['kate', 'Balta katė apžiūros metu, ją laiko šeimininkė ir gydytojas', 1200, 800],
+    triusis: () => ['triusis', 'Triušiui apžiūros metu kerpami nagai', 1200, 800],
   };
+  let shownAnimal = 'suo';
+  const showPhoto = async (a, animate) => {
+    if (!photoBox || a === shownAnimal || !PHOTOS[a]) return;
+    shownAnimal = a;
+    const [name, alt, w, h] = PHOTOS[a]();
+    const img = new Image(w, h);
+    img.dataset.photo = name;
+    img.srcset = [480, 800, 1200].map(w => `assets/img/${name}-${w}.webp ${w}w`).join(', ');
+    img.sizes = '(min-width: 1024px) 38vw, 92vw';
+    img.src = `assets/img/${name}-1200.webp`;
+    img.alt = alt;
+    try { await img.decode(); } catch { /* show anyway */ }
+    if (shownAnimal !== a) return; // a newer choice won
+    photoBox.append(img);
+    const prev = [...photoBox.children].filter(i => i !== img);
+    const done = () => prev.forEach(i => i.remove());
+    if (!animate || reduceMotion.matches) return done();
+    img.animate([{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 320, easing: EASE_OUT }).finished.then(done, done);
+  };
+  // The line draws once from the start to the chosen stage when the explorer first comes into view.
+  let drawn = reduceMotion.matches || !('IntersectionObserver' in window);
+  if (!drawn) {
+    progress.style.setProperty('--x', '0%');
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect(); drawn = true;
+      progress.classList.add('is-drawing');
+      progress.addEventListener('transitionend', () => progress.classList.remove('is-drawing'), { once: true });
+      requestAnimationFrame(() => setLine(state().s));
+    }, { threshold: 0.4 });
+    io.observe($('.lifeline', root));
+  }
+  // The drawn part is clipped at the stage's x position, so it ends exactly at the node.
+  const setLine = s => progress.style.setProperty('--x', `${stageX[s] / 10}%`);
   let settle;
   const state = () => ({ a: $('input[name="gyvunas"]:checked', root).value, s: $('input[name="etapas"]:checked', root).value });
   const render = (animate = true) => {
     const { a, s } = state();
-    progress.style.setProperty('--off', String(1 - fractionAt(stageX[s])));
+    if (drawn) setLine(s);
+    showPhoto(a, animate);
     panel.innerHTML = explorerPanel(a, s);
     root.dataset.selAnimal = a; root.dataset.selStage = s;
     settle?.cancel();
