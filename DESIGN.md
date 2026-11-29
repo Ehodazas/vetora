@@ -74,9 +74,10 @@ Removed by decision: vet filtering, lightbox gallery, printable checklists, map 
 index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas (preparation), kontaktai (hours, map link, FAQ); privatumas, 404. Built from src/ by scripts/build.mjs (shared header/footer) to root for GitHub Pages.
 
 ## Photos still wanted
-3 life-stage photos (young/adult/senior, one style) to replace the per-animal explorer photos + 1 urgent-care photo; team ×3, interiors ×4, surgery, dental.
+1 urgent-care photo; team ×3, interiors ×4, surgery, dental.
 
 ## Decisions log
+- 2026-11-29 – round 5: 9 explorer photos (animal × stage, Pexels, animal-only, warm natural light; rodent senior = guinea pig), wipe follows the line direction; mobile hero links + Kontaktai; mobile explorer photo 16:9; call-bar space moved into the footer. P87 in the gate was noise (TBT from parallel load) – standalone runs P95–96.
 - 2026-11-29 – round 4: explorer gets a large animal photo (wipes in on animal change; dog photo never repeats the hero's), line clipped at the stage node (fixes overshoot) and drawn once on first view; urgent band = dark forest block with persimmon phone + dot only; giant static footer wordmark; lighter hero pills; smaller monogram tiles with colour accent.
 - 2026-11-29 – life-line motif moved into the hero (static, no entrance animation); urgent and team sections no longer use the ruled-list pattern; desktop hero photo 5:6 so stage links fit in 1440×900.
 - 2026-11-29 – refinement round from independent browser audit: motion rework (above), clinic page lead photo, diagnostics composition, temporary layouts replace placeholders, call bar fixed at 360/390, price synonyms, URL-persisted explorer, homepage contact duplication removed, „Siūlų išėmimas“ moved to Konsultacijos so surgery „nuo 90 €“ stays true.

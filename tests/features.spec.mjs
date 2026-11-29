@@ -57,6 +57,7 @@ test.describe('life-line explorer @explorer', () => {
     await page.locator('label[for="s-senjoras"]').click();
     await expect(panel).toContainText('Nuo maždaug 10 metų');
     await expect(panel).toContainText('Kraujospūdis');
+    await expect(page.locator('[data-ex-photo] img').last()).toHaveAttribute('src', /etapas-kate-senjoras/);
     await expect.poll(() => page.locator('.lifeline__progress').evaluate(e => getComputedStyle(e).clipPath)).not.toBe(offBefore);
     await expect(panel.getByRole('link').first()).toHaveAttribute('href', /paslaugos\.html#/);
   });
@@ -323,6 +324,7 @@ test.describe('mobile menu and hero links @navigation', () => {
     const links = page.getByTestId('hero-links');
     await expect(links.getByRole('link', { name: 'Paslaugos' })).toHaveAttribute('href', 'paslaugos.html');
     await expect(links.getByRole('link', { name: 'Kainos' })).toHaveAttribute('href', 'kainos.html');
+    await expect(links.getByRole('link', { name: 'Kontaktai' })).toHaveAttribute('href', 'kontaktai.html');
   });
 });
 
