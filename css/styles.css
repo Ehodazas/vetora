@@ -490,3 +490,45 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
   .svc.svc--text:nth-of-type(n) .svc__grid { grid-template-columns: 1fr; }
 }
 .hero__links { margin-top: 0; }
+
+/* ===== Round 3: hero life line, poster signs, team feature (2026-11-29) ===== */
+/* Life line straddles the photo's bottom edge: half over the photo, half over the sage field */
+.hero__visual { padding-bottom: 2.25rem; }
+.hero-stages { position: absolute; left: 0; width: 88%; bottom: 0.625rem; height: 3.25rem; z-index: 2; display: flex; justify-content: space-around; align-items: center; }
+.hero-stages__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hero-stages__line path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.hero-stages__line .halo { stroke: rgb(243 241 231 / .85); stroke-width: 10; }
+.hero-stages__line .line { stroke: var(--forest); stroke-width: 4; }
+.hero-stages a { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.75rem; background: var(--cream); color: var(--forest); border: 2px solid var(--forest); border-radius: var(--radius);
+  font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: background-color .15s ease, color .15s ease; }
+.hero-stages a:hover { background: var(--forest); color: var(--cream); }
+@media (min-width: 768px) { .hero-stages { left: auto; right: var(--gutter); width: 70%; } }
+@media (min-width: 1024px) {
+  .hero__visual { padding-bottom: 0; }
+  .hero-stages { left: 4%; right: auto; width: 78%; bottom: -1.625rem; }
+  .hero-stages a { font-size: 1rem; padding: 0 1rem; }
+}
+
+.signs--poster { border-top: 0; }
+.signs--poster li { border-bottom: 0; padding: 0.15rem 0; font: 600 clamp(1.45rem, 1rem + 1.7vw, 2.3rem)/1.15 var(--font-display); letter-spacing: -0.015em; }
+@media (min-width: 1024px) { .signs--poster { grid-template-columns: 1fr; } }
+
+.team-feature__grid { display: grid; gap: var(--space-6); }
+.team-feature__quote { margin-top: var(--space-5); font: 500 var(--step-2)/1.3 var(--font-display); max-width: 32rem; }
+.team-feature__more { margin-top: var(--space-5); font-weight: 700; }
+.trio { list-style: none; padding: 0; display: grid; gap: var(--space-5); }
+.trio__item { display: grid; grid-template-columns: 4.5rem 1fr; column-gap: var(--space-4); align-items: center; }
+.trio__mono { grid-row: span 2; display: grid; place-items: center; width: 4.5rem; height: 4.5rem; background: var(--sage); font: 600 1.4rem/1 var(--font-display); }
+.trio__name { font-size: var(--step-2); align-self: end; }
+.trio__name a { text-decoration: none; }
+.trio__name a:hover { text-decoration: underline; }
+.trio .person__role { align-self: start; }
+@media (min-width: 1024px) {
+  .team-feature__grid { grid-template-columns: 6fr 6fr; column-gap: var(--space-7); align-items: center; }
+  .trio { grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  .trio__item { grid-template-columns: 1fr; row-gap: var(--space-3); align-items: start; }
+  .trio__mono { grid-row: auto; width: 100%; height: auto; aspect-ratio: 1; font-size: var(--step-3); }
+  .trio__name { align-self: start; font-size: var(--step-1); }
+}
+@media (min-width: 1024px) { .hero__photo { aspect-ratio: 5 / 6; } }
+@media (min-width: 1024px) { .hero__grid { min-height: min(68svh, 44rem); } }
