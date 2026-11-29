@@ -18,7 +18,9 @@ writeFileSync('dist/.nojekyll', '');
 // Copy only assets referenced by pages, CSS or JS.
 const text = code.map(f => readFileSync(f, 'utf8')).join('\n');
 const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name).replace(/\\/g, '/')]);
-const assets = walk('assets').filter(f => text.includes(f) || text.includes(f.replace(/^assets\//, '../assets/')));
+// JS template paths (e.g. `assets/img/etapas-${key}-${w}.webp`) count as a prefix: every file starting with it is copied.
+const prefixes = [...text.matchAll(/(?:\.\.\/)?(assets\/[\w./-]*?)\$\{/g)].map(m => m[1]);
+const assets = walk('assets').filter(f => text.includes(f) || text.includes(f.replace(/^assets\//, '../assets/')) || prefixes.some(p => f.startsWith(p)));
 assets.forEach(copy);
 const missing = [...text.matchAll(/(?:\.\.\/)?assets\/[\w./-]+\.(?:webp|svg|woff2)/g)].map(m => m[0].replace(/^\.\.\//, '')).filter(f => !existsSync(f));
 if (missing.length) { console.error('Missing assets:', [...new Set(missing)].join(', ')); process.exit(1); }
