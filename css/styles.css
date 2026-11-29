@@ -588,3 +588,14 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
   body { padding-bottom: 0; }
   .site-footer { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
 }
+
+/* Team photos (illustrative, masked or hands only) */
+.profile__photo { aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: var(--space-4); background: var(--sage); }
+.profile__photo img { width: 100%; height: 100%; object-fit: cover; }
+.trio__item { grid-template-columns: 5rem 1fr; }
+.trio__photo { grid-row: span 2; width: 5rem; aspect-ratio: 4 / 5; overflow: hidden; background: var(--sage); box-shadow: inset 0 -4px 0 var(--forest); }
+.trio__photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  .trio__item { grid-template-columns: 1fr; }
+  .trio__photo { grid-row: auto; width: 100%; }
+}
