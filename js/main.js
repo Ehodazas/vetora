@@ -175,7 +175,7 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
     for (const [key, alts] of Object.entries(PRICE_SYNONYMS)) if (s.startsWith(key) || key.startsWith(s) && s.length >= 4) alts.forEach(x => out.add(x));
     return [...out];
   };
-  rows.forEach(r => { r.dataset.search = norm(r.textContent); });
+  rows.forEach(r => { r.dataset.search = norm($('.price-row__name', r).textContent); }); // name only: the prep link text must not match searches
   let cat = buttons.some(b => b.dataset.cat === params.get('k')) ? params.get('k') : 'visos';
   const matches = (r, words) => words.every(w => alternatives(w).some(x => x.startsWith('k:') ? r.dataset.cat === x.slice(2) : r.dataset.search.includes(x)));
   const apply = () => {

@@ -634,7 +634,7 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
 .hero-stages__name { font-weight: 700; font-size: 0.875rem; }
 .hero-stages__hint { font-weight: 500; font-size: 0.75rem; color: var(--forest-2); }
 .hero-stages a:hover .hero-stages__hint { color: var(--sage); }
-@media (max-width: 400px) { .hero-stages a { padding-inline: 0.55rem; } .hero-stages__hint { font-size: 0.6875rem; } }
+
 @media (min-width: 1024px) {
   .hero { padding-bottom: 0; }
   .hero__title { font-size: clamp(3.5rem, 0.5rem + 5.4vw, 7rem); }
@@ -647,4 +647,21 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
   /* type and spacing for desktop: calm, generous, content-led */
   .section { padding-block: var(--space-9); }
   .section__title { font-size: clamp(2.8rem, 1rem + 2.9vw, 4.25rem); }
+}
+
+/* Prices always name the service they belong to; price rows link to the matching visit preparation */
+.svc-row__from { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
+.svc-row__what { font-weight: 400; font-size: var(--step--1); color: var(--forest-2); }
+@media (min-width: 1024px) {
+  .svc-row a { grid-template-columns: 1fr 14rem 11rem; }
+  .svc-row__from { flex-direction: column; align-items: flex-end; text-align: right; }
+}
+.price-row__main { display: grid; gap: 0.15rem; }
+.price-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; font-size: 0.875rem; color: var(--forest-2); }
+.price-row__meta a { display: inline-flex; align-items: center; min-height: 2rem; font-weight: 600; color: var(--forest); }
+/* Phone: stage hints wrap onto two lines instead of shrinking */
+@media (max-width: 1023px) {
+  .hero-stages { height: 4.5rem; padding-inline: 0.75rem; justify-content: space-between; }
+  .hero-stages a { width: 31%; max-width: 8.5rem; padding: 0.4rem 0.6rem; }
+  .hero-stages__hint { font-size: 0.8125rem; line-height: 1.2; }
 }
