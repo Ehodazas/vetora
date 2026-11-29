@@ -626,5 +626,25 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
   .site-footer__nav a { min-height: 0; padding-block: 0.1rem; }
   .site-footer__demo { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid rgb(243 241 231 / .2); }
 }
-/* Speed: sections below the first screen are laid out only when they approach the viewport */
-main > section:not(:first-child) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Round 7: first screen without duplicates; stage pills say what each age brings */
+.hero { position: relative; }
+.hero-stages { height: 3.75rem; }
+.hero-stages a { flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.1rem; padding: 0.3rem 0.75rem; line-height: 1.15; }
+.hero-stages__name { font-weight: 700; font-size: 0.875rem; }
+.hero-stages__hint { font-weight: 500; font-size: 0.75rem; color: var(--forest-2); }
+.hero-stages a:hover .hero-stages__hint { color: var(--sage); }
+@media (max-width: 400px) { .hero-stages a { padding-inline: 0.55rem; } .hero-stages__hint { font-size: 0.6875rem; } }
+@media (min-width: 1024px) {
+  .hero { padding-bottom: 0; }
+  .hero__title { font-size: clamp(3.5rem, 0.5rem + 5.4vw, 7rem); }
+  .hero__text { position: absolute; z-index: 3; top: calc(var(--space-6) + 0.75rem); right: max(var(--gutter), (100vw - var(--max)) / 2); width: min(23rem, 25vw); display: block; margin: 0; }
+  .hero__sub { max-width: none; color: var(--forest); }
+  .hero-stages { height: 4.5rem; }
+  .hero-stages a { padding: 0.45rem 1rem; }
+  .hero-stages__name { font-size: 1rem; }
+  .hero-stages__hint { font-size: 0.875rem; }
+  /* type and spacing for desktop: calm, generous, content-led */
+  .section { padding-block: var(--space-9); }
+  .section__title { font-size: clamp(2.8rem, 1rem + 2.9vw, 4.25rem); }
+}
