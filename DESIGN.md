@@ -79,6 +79,7 @@ index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas
 1 urgent-care photo; interiors ×4, surgery, dental.
 
 ## Decisions log
+- 2026-11-29 – hero links (Paslaugos/Kainos/Kontaktai) removed entirely (menu covers them); giant footer wordmark replaced by the small logo; footer compact (2-col contacts/hours on phones, inline site links).
 - 2026-11-29 – hero v3 (user request): heading + call sit directly on the photo's light wall (no scrim, no fade); phone links are small cream pills; hero height fits heading, links and life line above the call bar.
 - 2026-11-29 – round 6: wide hero – H1 + sub-line, full-bleed photo (senior shepherd, hands only) with the life line and stage links across it, picker + call under the photo; desktop-only scroll motion (hero drift, one-time photo reveal on klinika/paslaugos). Replaces the portrait-on-sage hero.
 - 2026-11-29 – team photos: illustrative Pexels shots where people are masked or only hands show (named fictional staff must not carry a recognisable real face); disclosure „nuotraukos iliustracinės“. dist.mjs now copies assets referenced via JS template paths (explorer photos were missing live).
