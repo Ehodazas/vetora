@@ -665,3 +665,15 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
   .hero-stages a { width: 31%; max-width: 8.5rem; padding: 0.4rem 0.6rem; }
   .hero-stages__hint { font-size: 0.8125rem; line-height: 1.2; }
 }
+
+/* Phone stage pills: two lines (name, short hint), sized by content */
+@media (max-width: 1023px) {
+  .hero-stages { height: 3.75rem; }
+  .hero-stages a { width: auto; max-width: none; padding: 0.35rem 0.6rem; white-space: nowrap; }
+}
+/* Clinic page „Klinikoje“: heading with its list below, list in two columns on wide screens */
+.clinic-spaces .spaces { margin-top: var(--space-5); }
+@media (min-width: 1024px) {
+  .clinic-spaces .spaces { grid-template-columns: 1fr 1fr; column-gap: var(--space-7); border-top: 0; }
+  .clinic-spaces .spaces > div { border-top: 2px solid var(--forest); border-bottom: 0; padding-block: var(--space-4) var(--space-5); }
+}
