@@ -39,7 +39,7 @@ Removed by decision: vet filtering, lightbox gallery, printable checklists, map 
 - Care almanac: the clinic follows an animal's whole life; the site is organised around that life line.
 - Signature: life-line explorer – one organic drawn line; stages sit on it and open the care for that stage. Service discovery starts from „who is your animal and how old“.
 - Hero: light; very large display H1 (cols 1–8), tall portrait photo on a sage field bleeding off the right edge, overlapping the H1's last line; species picker under the H1 starts the explorer; open-now status + phone beside it.
-- Home: hero (+ mobile links Paslaugos/Kainos; life line with Jauniklis/Suaugęs/Senjoras links straddles the photo bottom edge – signature visible in the first screen) → explorer → services index (prices from the list) → urgent band (poster-style signs in display type) → team feature (statement + monogram trio) → preparation entry. Contacts live in top bar + footer only.
+- Home: hero (+ mobile links Paslaugos/Kainos; life line with Jauniklis/Suaugęs/Senjoras links straddles the photo bottom edge – signature visible in the first screen) → explorer → services index (prices from the list) → urgent block (dark forest, poster-style signs, persimmon phone) → team feature (statement + monogram trio) → preparation entry. Contacts live in top bar + footer only.
 - Clinic page: large consultation photo + short intro → 4 visit steps → team profiles → clinic spaces (text list until interior photos).
 - Services: diagnostics uses a two-photo composition (ultragarsas + tyrimai); surgery and dental use a text-only layout until photos arrive.
 - Registry: no dark full-bleed hero, no numbered chapters, no Manrope/Inter/serif pair. Deliberate overlap: cream + forest (brief); sage is the dominant field, cream cooler than past papers.
@@ -63,7 +63,8 @@ Removed by decision: vet filtering, lightbox gallery, printable checklists, map 
 ## Motion plan (quiet-organic)
 | Animation | Purpose | Trigger | Tool | Reduced-motion fallback |
 |---|---|---|---|---|
-| Life line moves to the stage, then active node expands | explanation (signature) | stage change | stroke-dashoffset 400ms ease-in-out (retargets on rapid clicks); node scale 1.22 after 360ms | static, instant |
+| Life line moves to the stage, then active node expands | explanation (signature) | stage change; once on first view (900ms) | clip-path at stage x, 400ms ease-in-out (retargets); node scale 1.22 after 360ms | static, instant |
+| Explorer animal photo wipes over the previous one | state | animal change | WAAPI clip-path 320ms ease-out | instant swap |
 | Explorer: heading/text update immediately; care list settles | state | animal/stage | WAAPI opacity .35→1, 180ms, previous cancelled | none |
 | Service photo wipe over the previous photo | feedback | hover/focus, desktop | WAAPI clip-path 240ms; outgoing stays visible underneath; newest stacks on top | instant swap |
 | Visit type selection marker slides | state | visit type | CSS transform 180ms; sheet text updates immediately | instant |
@@ -72,17 +73,11 @@ Removed by decision: vet filtering, lightbox gallery, printable checklists, map 
 ## Pages
 index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas (preparation), kontaktai (hours, map link, FAQ); privatumas, 404. Built from src/ by scripts/build.mjs (shared header/footer) to root for GitHub Pages.
 
-## Next round (approved 2026-11-29, not started) – one round, no intermediate approvals
-Constraints: professional individual design, mobile-first, meaningful motion (not quantity). No scroll hijacking, no repeated fade-ins, no AI-template compositions. Not fully static either. Phone priority: speed + short path to services, prices, contacts.
-1. Life line stays original and interactive (NOT three generic cards): stages with large photos, animal choice kept, line draws once / moves on stage change; subtle purposeful effects allowed.
-2. Urgent band → dark forest full-width block, big type, signs, phone; persimmon only as urgency accent; static.
-3. Giant static „vetora“ wordmark in the footer.
-4. Lighter hero stage pills (thinner border, smaller type); smaller team monogram tiles with a colour accent.
-Dropped: sticky scroll scenes, rolling counters, heading/image reveal on scroll, hide-on-scroll header.
-Then: self-review in browser (360/390/1440), fix issues, `npm run gate:final`, commit, push main, deploy (`npm run dist` → push dist/ to gh-pages).
-Photos still wanted: 3 life-stage photos (young/adult/senior, one style) + 1 urgent-care photo; team ×3, interiors ×4, surgery, dental.
+## Photos still wanted
+3 life-stage photos (young/adult/senior, one style) to replace the per-animal explorer photos + 1 urgent-care photo; team ×3, interiors ×4, surgery, dental.
 
 ## Decisions log
+- 2026-11-29 – round 4: explorer gets a large animal photo (wipes in on animal change; dog photo never repeats the hero's), line clipped at the stage node (fixes overshoot) and drawn once on first view; urgent band = dark forest block with persimmon phone + dot only; giant static footer wordmark; lighter hero pills; smaller monogram tiles with colour accent.
 - 2026-11-29 – life-line motif moved into the hero (static, no entrance animation); urgent and team sections no longer use the ruled-list pattern; desktop hero photo 5:6 so stage links fit in 1440×900.
 - 2026-11-29 – refinement round from independent browser audit: motion rework (above), clinic page lead photo, diagnostics composition, temporary layouts replace placeholders, call bar fixed at 360/390, price synonyms, URL-persisted explorer, homepage contact duplication removed, „Siūlų išėmimas“ moved to Konsultacijos so surgery „nuo 90 €“ stays true.
 - 2026-11-28 – hero H1 includes rodents; mobile hero uses landscape photo (picture), desktop portrait with owner present.

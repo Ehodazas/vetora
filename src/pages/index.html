@@ -51,10 +51,8 @@
       </fieldset>
     </div>
     <div class="lifeline" data-testid="lifeline">
-      <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-        <path class="lifeline__base" d="M0 72 C 60 72 80 60 120 60 S 300 18 500 60 S 760 102 880 60 S 960 44 1000 50" vector-effect="non-scaling-stroke"/>
-        <path class="lifeline__progress" data-animate d="M0 72 C 60 72 80 60 120 60 S 300 18 500 60 S 760 102 880 60 S 960 44 1000 50" pathLength="1" vector-effect="non-scaling-stroke" style="--off:0.5"/>
-      </svg>
+      <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="lifeline__base" d="M0 72 C 60 72 80 60 120 60 S 300 18 500 60 S 760 102 880 60 S 960 44 1000 50" vector-effect="non-scaling-stroke"/></svg>
+      <svg class="lifeline__progress" data-animate viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" style="--x:50%"><path d="M0 72 C 60 72 80 60 120 60 S 300 18 500 60 S 760 102 880 60 S 960 44 1000 50" vector-effect="non-scaling-stroke"/></svg>
       <fieldset class="ex-stages">
         <legend>Gyvenimo etapas</legend>
         <div class="stage"><input type="radio" name="etapas" id="s-jauniklis" value="jauniklis"><label for="s-jauniklis"><span class="stage__dot"></span><span class="stage__name">Jauniklis</span></label></div>
@@ -62,7 +60,11 @@
         <div class="stage"><input type="radio" name="etapas" id="s-senjoras" value="senjoras"><label for="s-senjoras"><span class="stage__dot"></span><span class="stage__name">Senjoras</span></label></div>
       </fieldset>
     </div>
-    <div class="ex-panel" data-ex-panel data-testid="explorer-panel" aria-live="polite" data-animate><!--@explorer:suo:suauges--></div>
+    <div class="ex-body">
+      <!-- [DEMO] illustrative Pexels photos (pexels.com/license), not clinic staff; replace with one photo per life stage when supplied -->
+      <figure class="ex-photo photo" data-ex-photo><picture><source media="(min-width: 1024px)" srcset="assets/img/profilaktika-480.webp 480w, assets/img/profilaktika-800.webp 800w, assets/img/profilaktika-1200.webp 1200w" sizes="38vw" width="1200" height="800"><img src="assets/img/hero-naujas-800.webp" srcset="assets/img/hero-naujas-480.webp 480w, assets/img/hero-naujas-800.webp 800w, assets/img/hero-naujas-1200.webp 1200w" sizes="92vw" width="1200" height="1811" alt="Šeimininkė su šunimi kalbasi su gydytoju klinikoje" loading="lazy" decoding="async"></picture></figure>
+      <div class="ex-panel" data-ex-panel data-testid="explorer-panel" aria-live="polite" data-animate><!--@explorer:suo:suauges--></div>
+    </div>
   </div>
 </section>
 

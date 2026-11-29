@@ -52,12 +52,12 @@ test.describe('life-line explorer @explorer', () => {
     await page.goto('./');
     const panel = page.getByTestId('explorer-panel');
     await expect(panel).toContainText('Maždaug 1–7 metai');
-    const offBefore = await page.locator('.lifeline__progress').evaluate(e => getComputedStyle(e).strokeDashoffset);
+    const offBefore = await page.locator('.lifeline__progress').evaluate(e => getComputedStyle(e).clipPath);
     await page.locator('label[for="a-kate"]').click();
     await page.locator('label[for="s-senjoras"]').click();
     await expect(panel).toContainText('Nuo maždaug 10 metų');
     await expect(panel).toContainText('Kraujospūdis');
-    await expect.poll(() => page.locator('.lifeline__progress').evaluate(e => getComputedStyle(e).strokeDashoffset)).not.toBe(offBefore);
+    await expect.poll(() => page.locator('.lifeline__progress').evaluate(e => getComputedStyle(e).clipPath)).not.toBe(offBefore);
     await expect(panel.getByRole('link').first()).toHaveAttribute('href', /paslaugos\.html#/);
   });
 
