@@ -433,13 +433,14 @@ test.describe('audit follow-up @services', () => {
 
 test.describe('mobile hero links placement @navigation', () => {
   for (const [w, h] of [[360, 740], [390, 844]]) {
-    test(`links sit under the heading, above the photo, fully visible at ${w}×${h}`, async ({ page, isMobile }) => {
+    test(`links sit under the heading, above the life line, fully visible at ${w}×${h}`, async ({ page, isMobile }) => {
       test.skip(!isMobile, 'mobile only');
       await page.setViewportSize({ width: w, height: h });
       await page.goto('./');
-      const [h1, links, photo, bar] = await Promise.all(['#hero-title', '[data-testid="hero-links"]', '.hero__photo', '.callbar'].map(s => page.locator(s).boundingBox()));
+      const [h1, links, stages, bar] = await Promise.all(['#hero-title', '[data-testid="hero-links"]', '[data-testid="hero-stages"]', '.callbar'].map(s => page.locator(s).boundingBox()));
       expect(links.y).toBeGreaterThan(h1.y + h1.height - 1);
-      expect(links.y + links.height).toBeLessThanOrEqual(photo.y + 1);
+      expect(links.y + links.height).toBeLessThanOrEqual(stages.y);
+      await expect(page.getByTestId('hero-stages')).toBeInViewport({ ratio: 1 }); // heading, links and life line share the first screen
       expect(links.y + links.height).toBeLessThanOrEqual(bar.y);
       for (const a of await page.getByTestId('hero-links').getByRole('link').all()) await expect(a).toBeInViewport({ ratio: 1 });
       await page.screenshot({ path: `.qa/hero-links-${w}.png` });
