@@ -36,32 +36,39 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   const panel = $('[data-ex-panel]', root);
   const progress = $('.lifeline__progress', root);
   const stageX = { jauniklis: 120, suauges: 500, senjoras: 880 };
-  // Animal photo: the new photo wipes in over the previous one (which stays underneath until covered).
+  // Stage photo (animal × stage): the new photo wipes in over the previous one, in the direction the line moved.
   const photoBox = $('[data-ex-photo]', root);
-  const PHOTOS = {
-    // Dog: never repeat the hero photo – the hero shows klinika-3 on phones and hero-naujas on desktop.
-    suo: () => matchMedia('(min-width: 1024px)').matches ? ['profilaktika', 'Gydytojas stetoskopu apžiūri vokiečių aviganį', 1200, 800] : ['hero-naujas', 'Šeimininkė su šunimi kalbasi su gydytoju klinikoje', 1200, 1811],
-    kate: () => ['kate', 'Balta katė apžiūros metu, ją laiko šeimininkė ir gydytojas', 1200, 800],
-    triusis: () => ['triusis', 'Triušiui apžiūros metu kerpami nagai', 1200, 800],
+  const ALT = {
+    'suo-jauniklis': 'Rudas šuniukas smalsiai žiūri į kamerą',
+    'suo-suauges': 'Suaugęs terjeras ramiai guli namuose',
+    'suo-senjoras': 'Senas šuo pražilusiu snukiu',
+    'kate-jauniklis': 'Dryžuotas kačiukas guli ant kilimo',
+    'kate-suauges': 'Trispalvė katė sėdi kambaryje',
+    'kate-senjoras': 'Vyresnė ruda katė prisimerkusi ilsisi',
+    'triusis-jauniklis': 'Jaunas pilkas triušiukas',
+    'triusis-suauges': 'Suaugęs rusvas triušis žolėje',
+    'triusis-senjoras': 'Jūrų kiaulytė ant šieno',
   };
-  let shownAnimal = 'suo';
-  const showPhoto = async (a, animate) => {
-    if (!photoBox || a === shownAnimal || !PHOTOS[a]) return;
-    shownAnimal = a;
-    const [name, alt, w, h] = PHOTOS[a]();
-    const img = new Image(w, h);
-    img.dataset.photo = name;
-    img.srcset = [480, 800, 1200].map(w => `assets/img/${name}-${w}.webp ${w}w`).join(', ');
+  const ORDER = ['jauniklis', 'suauges', 'senjoras'];
+  let shown = 'suo-suauges';
+  const showPhoto = async (a, s, animate) => {
+    const key = `${a}-${s}`;
+    if (!photoBox || key === shown || !ALT[key]) return;
+    const back = shown.split('-')[0] === a && ORDER.indexOf(s) < ORDER.indexOf(shown.split('-')[1]);
+    shown = key;
+    const img = new Image(1200, 800);
+    img.srcset = [480, 800, 1200].map(w => `assets/img/etapas-${key}-${w}.webp ${w}w`).join(', ');
     img.sizes = '(min-width: 1024px) 38vw, 92vw';
-    img.src = `assets/img/${name}-1200.webp`;
-    img.alt = alt;
+    img.src = `assets/img/etapas-${key}-1200.webp`;
+    img.alt = ALT[key];
     try { await img.decode(); } catch { /* show anyway */ }
-    if (shownAnimal !== a) return; // a newer choice won
+    if (shown !== key) return; // a newer choice won
     photoBox.append(img);
     const prev = [...photoBox.children].filter(i => i !== img);
     const done = () => prev.forEach(i => i.remove());
     if (!animate || reduceMotion.matches) return done();
-    img.animate([{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 320, easing: EASE_OUT }).finished.then(done, done);
+    const from = back ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
+    img.animate([{ clipPath: from }, { clipPath: 'inset(0 0 0 0)' }], { duration: 320, easing: EASE_OUT }).finished.then(done, done);
   };
   // The line draws once from the start to the chosen stage when the explorer first comes into view.
   let drawn = reduceMotion.matches || !('IntersectionObserver' in window);
@@ -83,7 +90,7 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   const render = (animate = true) => {
     const { a, s } = state();
     if (drawn) setLine(s);
-    showPhoto(a, animate);
+    showPhoto(a, s, animate);
     panel.innerHTML = explorerPanel(a, s);
     root.dataset.selAnimal = a; root.dataset.selStage = s;
     settle?.cancel();
