@@ -72,6 +72,16 @@ Removed by decision: vet filtering, lightbox gallery, printable checklists, map 
 ## Pages
 index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas (preparation), kontaktai (hours, map link, FAQ); privatumas, 404. Built from src/ by scripts/build.mjs (shared header/footer) to root for GitHub Pages.
 
+## Next round (approved 2026-11-29, not started) – one round, no intermediate approvals
+Constraints: professional individual design, mobile-first, meaningful motion (not quantity). No scroll hijacking, no repeated fade-ins, no AI-template compositions. Not fully static either. Phone priority: speed + short path to services, prices, contacts.
+1. Life line stays original and interactive (NOT three generic cards): stages with large photos, animal choice kept, line draws once / moves on stage change; subtle purposeful effects allowed.
+2. Urgent band → dark forest full-width block, big type, signs, phone; persimmon only as urgency accent; static.
+3. Giant static „vetora“ wordmark in the footer.
+4. Lighter hero stage pills (thinner border, smaller type); smaller team monogram tiles with a colour accent.
+Dropped: sticky scroll scenes, rolling counters, heading/image reveal on scroll, hide-on-scroll header.
+Then: self-review in browser (360/390/1440), fix issues, `npm run gate:final`, commit, push main, deploy (`npm run dist` → push dist/ to gh-pages).
+Photos still wanted: 3 life-stage photos (young/adult/senior, one style) + 1 urgent-care photo; team ×3, interiors ×4, surgery, dental.
+
 ## Decisions log
 - 2026-11-29 – life-line motif moved into the hero (static, no entrance animation); urgent and team sections no longer use the ruled-list pattern; desktop hero photo 5:6 so stage links fit in 1440×900.
 - 2026-11-29 – refinement round from independent browser audit: motion rework (above), clinic page lead photo, diagnostics composition, temporary layouts replace placeholders, call bar fixed at 360/390, price synonyms, URL-persisted explorer, homepage contact duplication removed, „Siūlų išėmimas“ moved to Konsultacijos so surgery „nuo 90 €“ stays true.
