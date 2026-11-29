@@ -79,6 +79,7 @@ index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas
 1 urgent-care photo; interiors ×4, surgery, dental.
 
 ## Decisions log
+- 2026-11-29 – round 7: one colour grade for all photos (scripts/grade.mjs: warmer white balance, softer contrast, cream highlights, sage-lifted shadows; applied once); first screen without duplicates (hero call/status removed – header + top bar carry them; hero animal picker removed – explorer follows); stage pills show what each age brings (skiepai ir čipas / kasmetinė apžiūra / apžiūra kas pusmetį); sub-line on the photo wall on desktop; desktop section padding 7.5rem, section titles up to 4.25rem.
 - 2026-11-29 – hero links (Paslaugos/Kainos/Kontaktai) removed entirely (menu covers them); giant footer wordmark replaced by the small logo; footer compact (2-col contacts/hours on phones, inline site links).
 - 2026-11-29 – hero v3 (user request): heading + call sit directly on the photo's light wall (no scrim, no fade); phone links are small cream pills; hero height fits heading, links and life line above the call bar.
 - 2026-11-29 – round 6: wide hero – H1 + sub-line, full-bleed photo (senior shepherd, hands only) with the life line and stage links across it, picker + call under the photo; desktop-only scroll motion (hero drift, one-time photo reveal on klinika/paslaugos). Replaces the portrait-on-sage hero.

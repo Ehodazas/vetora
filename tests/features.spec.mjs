@@ -62,14 +62,6 @@ test.describe('life-line explorer @explorer', () => {
     await expect(panel.getByRole('link').first()).toHaveAttribute('href', /paslaugos\.html#/);
   });
 
-  test('hero picker selects the animal and opens the explorer', async ({ page }) => {
-    await page.goto('./');
-    await page.getByTestId('hero-pick').filter({ hasText: 'Triušis' }).click();
-    await expect(page.locator('#a-triusis')).toBeChecked();
-    await expect(page.getByTestId('explorer-panel')).toContainText('dantys auga visą gyvenimą');
-    await expect(page.getByTestId('lifeline')).toBeInViewport();
-  });
-
   test('URL preselects animal and stage', async ({ page }) => {
     await page.goto('?gyvunas=kate&etapas=jauniklis');
     await expect(page.locator('#s-jauniklis')).toBeChecked();

@@ -120,6 +120,8 @@ if (!final) {
         runTests(home, integrationOk ? { INTEGRATION: '1' } : {});
         const pages = client ? cfg.pages : cfg.pages.slice(0, 1);
         const urls = pages.map(p => urlFor(cfg.preview.url, p));
+        // Let the test browsers shut down first: measuring on a still-busy CPU inflates Total Blocking Time.
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 8000);
         const lh = sh(`node scripts/lh.mjs ${urls.map(u => `"${u}"`).join(' ')}`); process.stdout.write(lh.stdout);
         if (lh.status !== 0) blockers.push('Lighthouse (mobile, production) below thresholds or failed');
         if (client) {
