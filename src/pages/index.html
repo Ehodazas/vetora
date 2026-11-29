@@ -6,9 +6,15 @@
     <div class="hero__visual">
       <div class="hero__field" aria-hidden="true"></div>
       <!-- [DEMO] illustrative Pexels photo (pexels.com/license), not clinic staff -->
-      <figure class="hero__photo photo">
+      <div class="hero__photo photo">
         <picture><source media="(max-width: 767px)" srcset="assets/img/klinika-3-480.webp 480w, assets/img/klinika-3-800.webp 800w, assets/img/klinika-3-1200.webp 1200w" sizes="88vw" width="1200" height="800"><img src="assets/img/hero-naujas-1200.webp" srcset="assets/img/hero-naujas-480.webp 480w, assets/img/hero-naujas-800.webp 800w, assets/img/hero-naujas-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 62vw" width="1200" height="1811" alt="Gydytojas kalbasi su šeimininke, laikančia šunį, konsultacijų kabinete" fetchpriority="high"></picture>
-      </figure>
+      </div>
+      <nav class="hero-stages" aria-label="Priežiūra pagal gyvūno amžių" data-testid="hero-stages">
+        <svg class="hero-stages__line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="halo" d="M0 70 C 80 70 110 60 167 60 S 330 22 500 60 S 720 98 833 60 S 940 46 1000 52"/><path class="line" d="M0 70 C 80 70 110 60 167 60 S 330 22 500 60 S 720 98 833 60 S 940 46 1000 52"/></svg>
+        <a href="?etapas=jauniklis#gyvenimo-linija" data-stage="jauniklis"><span class="sr-only">Priežiūra: </span>Jauniklis</a>
+        <a href="?etapas=suauges#gyvenimo-linija" data-stage="suauges"><span class="sr-only">Priežiūra: </span>Suaugęs</a>
+        <a href="?etapas=senjoras#gyvenimo-linija" data-stage="senjoras"><span class="sr-only">Priežiūra: </span>Senjoras</a>
+      </nav>
     </div>
     <div class="hero__text">
       <p class="hero__sub">Nuo pirmųjų skiepų iki senatvės – profilaktika, tyrimai, operacijos ir dantų priežiūra vienoje klinikoje Vilniuje.</p>
@@ -83,7 +89,7 @@
         <a href="skubi-pagalba.html">Ką daryti pakeliui ir po darbo valandų</a>
       </div>
     </div>
-    <ul class="signs" role="list">
+    <ul class="signs signs--poster" role="list">
       <li>Gyvūnas sunkiai kvėpuoja</li>
       <li>Kraujavimas nesiliauja</li>
       <li>Traukuliai ar staigus alpimas</li>
@@ -94,19 +100,19 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="team-title">
-  <div class="wrap">
-    <div class="section__head">
+<section class="section team-feature" aria-labelledby="team-title">
+  <div class="wrap team-feature__grid">
+    <div>
       <h2 class="section__title" id="team-title">Trys gydytojai, kiekvienas su savo sritimi</h2>
-      <!-- [DEMO] --><p class="section__intro">Jūsų augintinį dažniausiai apžiūrės tas pats gydytojas, todėl nereikės kaskart pasakoti visko iš naujo.</p>
+      <!-- [DEMO] --><p class="team-feature__quote">Jūsų augintinį dažniausiai apžiūrės tas pats gydytojas, todėl nereikės kaskart pasakoti visko iš naujo.</p>
+      <p class="team-feature__more"><a href="klinika.html#gydytojai">Apie gydytojus ir kliniką</a></p>
     </div>
     <!-- [DEMO] fictional team -->
-    <ul class="roster" role="list" data-testid="team-roster">
-      <li class="roster__item"><span class="roster__mono" aria-hidden="true">RV</span><div><h3 class="roster__name"><a href="klinika.html#ruta-vaitkute">Rūta Vaitkutė</a></h3><p class="person__role">Chirurgija ir anestezija</p></div></li>
-      <li class="roster__item"><span class="roster__mono" aria-hidden="true">MG</span><div><h3 class="roster__name"><a href="klinika.html#mantas-gedvila">Mantas Gedvila</a></h3><p class="person__role">Dantų priežiūra ir diagnostika</p></div></li>
-      <li class="roster__item"><span class="roster__mono" aria-hidden="true">ES</span><div><h3 class="roster__name"><a href="klinika.html#egle-stankute">Eglė Stankutė</a></h3><p class="person__role">Triušiai ir graužikai</p></div></li>
+    <ul class="trio" role="list" data-testid="team-roster">
+      <li class="trio__item"><span class="trio__mono" aria-hidden="true">RV</span><h3 class="trio__name"><a href="klinika.html#ruta-vaitkute">Rūta Vaitkutė</a></h3><p class="person__role">Chirurgija ir anestezija</p></li>
+      <li class="trio__item"><span class="trio__mono" aria-hidden="true">MG</span><h3 class="trio__name"><a href="klinika.html#mantas-gedvila">Mantas Gedvila</a></h3><p class="person__role">Dantų priežiūra ir diagnostika</p></li>
+      <li class="trio__item"><span class="trio__mono" aria-hidden="true">ES</span><h3 class="trio__name"><a href="klinika.html#egle-stankute">Eglė Stankutė</a></h3><p class="person__role">Triušiai ir graužikai</p></li>
     </ul>
-    <p class="price-note"><a href="klinika.html">Apie gydytojus ir kliniką</a></p>
   </div>
 </section>
 

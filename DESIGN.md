@@ -39,7 +39,7 @@ Removed by decision: vet filtering, lightbox gallery, printable checklists, map 
 - Care almanac: the clinic follows an animal's whole life; the site is organised around that life line.
 - Signature: life-line explorer – one organic drawn line; stages sit on it and open the care for that stage. Service discovery starts from „who is your animal and how old“.
 - Hero: light; very large display H1 (cols 1–8), tall portrait photo on a sage field bleeding off the right edge, overlapping the H1's last line; species picker under the H1 starts the explorer; open-now status + phone beside it.
-- Home: hero (+ mobile links Paslaugos/Kainos) → explorer → services index (prices from the list) → urgent band → team roster → preparation entry. Contacts live in top bar + footer only.
+- Home: hero (+ mobile links Paslaugos/Kainos; life line with Jauniklis/Suaugęs/Senjoras links straddles the photo bottom edge – signature visible in the first screen) → explorer → services index (prices from the list) → urgent band (poster-style signs in display type) → team feature (statement + monogram trio) → preparation entry. Contacts live in top bar + footer only.
 - Clinic page: large consultation photo + short intro → 4 visit steps → team profiles → clinic spaces (text list until interior photos).
 - Services: diagnostics uses a two-photo composition (ultragarsas + tyrimai); surgery and dental use a text-only layout until photos arrive.
 - Registry: no dark full-bleed hero, no numbered chapters, no Manrope/Inter/serif pair. Deliberate overlap: cream + forest (brief); sage is the dominant field, cream cooler than past papers.
@@ -73,6 +73,7 @@ Removed by decision: vet filtering, lightbox gallery, printable checklists, map 
 index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas (preparation), kontaktai (hours, map link, FAQ); privatumas, 404. Built from src/ by scripts/build.mjs (shared header/footer) to root for GitHub Pages.
 
 ## Decisions log
+- 2026-11-29 – life-line motif moved into the hero (static, no entrance animation); urgent and team sections no longer use the ruled-list pattern; desktop hero photo 5:6 so stage links fit in 1440×900.
 - 2026-11-29 – refinement round from independent browser audit: motion rework (above), clinic page lead photo, diagnostics composition, temporary layouts replace placeholders, call bar fixed at 360/390, price synonyms, URL-persisted explorer, homepage contact duplication removed, „Siūlų išėmimas“ moved to Konsultacijos so surgery „nuo 90 €“ stays true.
 - 2026-11-28 – hero H1 includes rodents; mobile hero uses landscape photo (picture), desktop portrait with owner present.
 - 2026-11-28 – Pexels selection: 8 of 24 candidates used; rejected B&W, duplicates, mismatched look and identifiable people that would read as fictional staff. Unused converted files in _archive/ (ignored by GitHub Pages/Jekyll).

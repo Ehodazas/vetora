@@ -452,3 +452,36 @@ test('peek photos load once the pointer enters the service list @services', asyn
   await page.locator('.svc-index a[href$="#profilaktika"]').hover();
   await expect.poll(() => page.$$eval('.svc-peek img', i => i.every(x => x.complete && x.naturalWidth > 0)), { timeout: 5000 }).toBe(true);
 });
+
+test.describe('hero life line @explorer', () => {
+  for (const [w, h] of [[360, 740], [390, 844], [1440, 900]]) {
+    test(`stage links are fully visible in the first screen at ${w}×${h}`, async ({ page, isMobile }) => {
+      test.skip(isMobile !== (w < 1024), 'matching project');
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('./');
+      const bar = w < 1024 ? (await page.locator('.callbar').boundingBox()).y : h;
+      for (const a of await page.getByTestId('hero-stages').getByRole('link').all()) {
+        await expect(a).toBeInViewport({ ratio: 1 });
+        const b = await a.boundingBox();
+        expect(b.y + b.height).toBeLessThanOrEqual(bar);
+        expect(b.height).toBeGreaterThanOrEqual(44);
+      }
+    });
+  }
+
+  test('a hero stage opens the explorer on that stage and keeps it in the URL', async ({ page }) => {
+    await page.goto('./');
+    await page.getByTestId('hero-stages').getByRole('link', { name: /Senjoras/ }).click();
+    await expect(page.locator('#s-senjoras')).toBeChecked();
+    await expect(page.getByTestId('explorer-panel').locator('.ex-panel__title')).toHaveText('Senjoras');
+    await expect(page).toHaveURL(/etapas=senjoras/);
+    await expect(page.getByTestId('lifeline')).toBeInViewport();
+  });
+
+  test('the hero line does not cover the photo subject on mobile', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'mobile only');
+    await page.goto('./');
+    const [photo, nav] = await Promise.all([page.locator('.hero__photo').boundingBox(), page.getByTestId('hero-stages').boundingBox()]);
+    expect(nav.y + nav.height / 2).toBeGreaterThanOrEqual(photo.y + photo.height - 4); // centred on the bottom edge
+  });
+});

@@ -61,13 +61,13 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   root.addEventListener('change', () => { render(); persist(); });
   choose(params.get('gyvunas'), params.get('etapas'));
   render(false);
-  $$('a[data-animal]').forEach(a => a.addEventListener('click', e => {
+  $$('a[data-animal], a[data-stage]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    choose(a.dataset.animal);
+    choose(a.dataset.animal, a.dataset.stage);
     render();
     history.replaceState(null, '', `?gyvunas=${state().a}&etapas=${state().s}#gyvenimo-linija`);
     root.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-    $(`#a-${a.dataset.animal}`, root).focus({ preventScroll: true });
+    $(a.dataset.animal ? `#a-${a.dataset.animal}` : `#s-${a.dataset.stage}`, root).focus({ preventScroll: true });
   }));
 })();
 
