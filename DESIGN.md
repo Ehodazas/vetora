@@ -64,7 +64,9 @@ Removed by decision: vet filtering, lightbox gallery, printable checklists, map 
 | Animation | Purpose | Trigger | Tool | Reduced-motion fallback |
 |---|---|---|---|---|
 | Life line moves to the stage, then active node expands | explanation (signature) | stage change; once on first view (900ms) | clip-path at stage x, 400ms ease-in-out (retargets); node scale 1.22 after 360ms | static, instant |
-| Explorer animal photo wipes over the previous one | state | animal change | WAAPI clip-path 320ms ease-out | instant swap |
+| Explorer photo wipes over the previous one | state | animal/stage change | WAAPI clip-path 320ms ease-out, direction follows the line | instant swap |
+| Hero photo drifts slower than the page | depth (desktop only) | scroll, hero leaving view | CSS scroll-driven animation (view timeline), translateY 0→7% at scale 1.06 | static; no support = static |
+| Large photos open from a slightly cropped frame, once | emphasis (desktop only) | first time in view | IO + WAAPI clip-path inset 7%/5%→0 900ms, img scale 1.08→1 | static (phones too) |
 | Explorer: heading/text update immediately; care list settles | state | animal/stage | WAAPI opacity .35→1, 180ms, previous cancelled | none |
 | Service photo wipe over the previous photo | feedback | hover/focus, desktop | WAAPI clip-path 240ms; outgoing stays visible underneath; newest stacks on top | instant swap |
 | Visit type selection marker slides | state | visit type | CSS transform 180ms; sheet text updates immediately | instant |
@@ -77,6 +79,7 @@ index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas
 1 urgent-care photo; interiors ×4, surgery, dental.
 
 ## Decisions log
+- 2026-11-29 – round 6: wide hero – H1 + sub-line, full-bleed photo (senior shepherd, hands only) with the life line and stage links across it, picker + call under the photo; desktop-only scroll motion (hero drift, one-time photo reveal on klinika/paslaugos). Replaces the portrait-on-sage hero.
 - 2026-11-29 – team photos: illustrative Pexels shots where people are masked or only hands show (named fictional staff must not carry a recognisable real face); disclosure „nuotraukos iliustracinės“. dist.mjs now copies assets referenced via JS template paths (explorer photos were missing live).
 - 2026-11-29 – round 5: 9 explorer photos (animal × stage, Pexels, animal-only, warm natural light; rodent senior = guinea pig), wipe follows the line direction; mobile hero links + Kontaktai; mobile explorer photo 16:9; call-bar space moved into the footer. P87 in the gate was noise (TBT from parallel load) – standalone runs P95–96.
 - 2026-11-29 – round 4: explorer gets a large animal photo (wipes in on animal change; dog photo never repeats the hero's), line clipped at the stage node (fixes overshoot) and drawn once on first view; urgent band = dark forest block with persimmon phone + dot only; giant static footer wordmark; lighter hero pills; smaller monogram tiles with colour accent.

@@ -484,6 +484,8 @@ test.describe('hero life line @explorer', () => {
     test.skip(!isMobile, 'mobile only');
     await page.goto('./');
     const [photo, nav] = await Promise.all([page.locator('.hero__photo').boundingBox(), page.getByTestId('hero-stages').boundingBox()]);
-    expect(nav.y + nav.height / 2).toBeGreaterThanOrEqual(photo.y + photo.height - 4); // centred on the bottom edge
+    // the line runs across the lowest quarter of the photo, below the dog's head
+    expect(nav.y).toBeGreaterThanOrEqual(photo.y + photo.height * 0.7);
+    expect(nav.y + nav.height).toBeLessThanOrEqual(photo.y + photo.height + 1);
   });
 });

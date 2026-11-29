@@ -1,35 +1,30 @@
-<!--{"title":"VETORA – šunų, kačių, triušių ir graužikų klinika Vilniuje","description":"Profilaktika, tyrimai, operacijos ir dantų priežiūra šunims, katėms, triušiams ir graužikams. Sužinokite, ko augintiniui reikia jo amžiuje.","nav":"index","head":"<link rel=\"preload\" as=\"image\" href=\"assets/img/klinika-3-800.webp\" imagesrcset=\"assets/img/klinika-3-480.webp 480w, assets/img/klinika-3-800.webp 800w, assets/img/klinika-3-1200.webp 1200w\" imagesizes=\"88vw\" media=\"(max-width: 767px)\" fetchpriority=\"high\">"}-->
+<!--{"title":"VETORA – šunų, kačių, triušių ir graužikų klinika Vilniuje","description":"Profilaktika, tyrimai, operacijos ir dantų priežiūra šunims, katėms, triušiams ir graužikams. Sužinokite, ko augintiniui reikia jo amžiuje.","nav":"index","head":"<link rel=\"preload\" as=\"image\" href=\"assets/img/hero-senjoras-800.webp\" imagesrcset=\"assets/img/hero-senjoras-480.webp 480w, assets/img/hero-senjoras-800.webp 800w, assets/img/hero-senjoras-1200.webp 1200w, assets/img/hero-senjoras-1600.webp 1600w\" imagesizes=\"100vw\" fetchpriority=\"high\">"}-->
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero__grid">
-    <h1 class="hero__title" id="hero-title">Gydome šunis, kates, triušius ir graužikus</h1>
-    <p class="hero__links" data-testid="hero-links"><a href="paslaugos.html">Paslaugos</a><a href="kainos.html">Kainos</a><a href="kontaktai.html">Kontaktai</a></p>
-    <div class="hero__visual">
-      <div class="hero__field" aria-hidden="true"></div>
-      <!-- [DEMO] illustrative Pexels photo (pexels.com/license), not clinic staff -->
-      <div class="hero__photo photo">
-        <picture><source media="(max-width: 767px)" srcset="assets/img/klinika-3-480.webp 480w, assets/img/klinika-3-800.webp 800w, assets/img/klinika-3-1200.webp 1200w" sizes="88vw" width="1200" height="800"><img src="assets/img/hero-naujas-1200.webp" srcset="assets/img/hero-naujas-480.webp 480w, assets/img/hero-naujas-800.webp 800w, assets/img/hero-naujas-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 62vw" width="1200" height="1811" alt="Gydytojas kalbasi su šeimininke, laikančia šunį, konsultacijų kabinete" fetchpriority="high"></picture>
+  <h1 class="hero__title" id="hero-title">Gydome šunis, kates, triušius ir graužikus</h1>
+  <p class="hero__links" data-testid="hero-links"><a href="paslaugos.html">Paslaugos</a><a href="kainos.html">Kainos</a><a href="kontaktai.html">Kontaktai</a></p>
+  <div class="hero__visual">
+    <!-- [DEMO] illustrative Pexels photo (pexels.com/license); no faces shown -->
+    <div class="hero__photo photo"><img src="assets/img/hero-senjoras-1200.webp" srcset="assets/img/hero-senjoras-480.webp 480w, assets/img/hero-senjoras-800.webp 800w, assets/img/hero-senjoras-1200.webp 1200w, assets/img/hero-senjoras-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Senas vokiečių aviganis ramiai guli ant apžiūros stalo, gydytojo rankos laiko jo leteną" fetchpriority="high"></div>
+    <nav class="hero-stages" aria-label="Priežiūra pagal gyvūno amžių" data-testid="hero-stages">
+      <svg class="hero-stages__line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="halo" d="M0 70 C 80 70 110 60 167 60 S 330 22 500 60 S 720 98 833 60 S 940 46 1000 52"/><path class="line" d="M0 70 C 80 70 110 60 167 60 S 330 22 500 60 S 720 98 833 60 S 940 46 1000 52"/></svg>
+      <a href="?etapas=jauniklis#gyvenimo-linija" data-stage="jauniklis"><span class="sr-only">Priežiūra: </span>Jauniklis</a>
+      <a href="?etapas=suauges#gyvenimo-linija" data-stage="suauges"><span class="sr-only">Priežiūra: </span>Suaugęs</a>
+      <a href="?etapas=senjoras#gyvenimo-linija" data-stage="senjoras"><span class="sr-only">Priežiūra: </span>Senjoras</a>
+    </nav>
+  </div>
+  <div class="hero__text">
+    <p class="hero__sub">Nuo pirmųjų skiepų iki senatvės – profilaktika, tyrimai, operacijos ir dantų priežiūra vienoje klinikoje Vilniuje.</p>
+    <div class="picker" role="group" aria-labelledby="picker-q">
+      <p class="picker__q" id="picker-q">Kas jūsų augintinis?</p>
+      <div class="picker__opts">
+        <a class="chip" href="?gyvunas=suo#gyvenimo-linija" data-animal="suo" data-testid="hero-pick">Šuo</a>
+        <a class="chip" href="?gyvunas=kate#gyvenimo-linija" data-animal="kate" data-testid="hero-pick">Katė</a>
+        <a class="chip" href="?gyvunas=triusis#gyvenimo-linija" data-animal="triusis" data-testid="hero-pick">Triušis ar graužikas</a>
       </div>
-      <nav class="hero-stages" aria-label="Priežiūra pagal gyvūno amžių" data-testid="hero-stages">
-        <svg class="hero-stages__line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="halo" d="M0 70 C 80 70 110 60 167 60 S 330 22 500 60 S 720 98 833 60 S 940 46 1000 52"/><path class="line" d="M0 70 C 80 70 110 60 167 60 S 330 22 500 60 S 720 98 833 60 S 940 46 1000 52"/></svg>
-        <a href="?etapas=jauniklis#gyvenimo-linija" data-stage="jauniklis"><span class="sr-only">Priežiūra: </span>Jauniklis</a>
-        <a href="?etapas=suauges#gyvenimo-linija" data-stage="suauges"><span class="sr-only">Priežiūra: </span>Suaugęs</a>
-        <a href="?etapas=senjoras#gyvenimo-linija" data-stage="senjoras"><span class="sr-only">Priežiūra: </span>Senjoras</a>
-      </nav>
     </div>
-    <div class="hero__text">
-      <p class="hero__sub">Nuo pirmųjų skiepų iki senatvės – profilaktika, tyrimai, operacijos ir dantų priežiūra vienoje klinikoje Vilniuje.</p>
-      <div class="picker" role="group" aria-labelledby="picker-q">
-        <p class="picker__q" id="picker-q">Kas jūsų augintinis?</p>
-        <div class="picker__opts">
-          <a class="chip" href="?gyvunas=suo#gyvenimo-linija" data-animal="suo" data-testid="hero-pick">Šuo</a>
-          <a class="chip" href="?gyvunas=kate#gyvenimo-linija" data-animal="kate" data-testid="hero-pick">Katė</a>
-          <a class="chip" href="?gyvunas=triusis#gyvenimo-linija" data-animal="triusis" data-testid="hero-pick">Triušis ar graužikas</a>
-        </div>
-      </div>
-      <div class="hero__meta">
-        <a class="btn btn--primary" href="{{phoneHref}}">Skambinti {{phone}}</a>
-        <p class="status" data-open-status>I–V 8–20, VI 9–15 val.</p>
-      </div>
+    <div class="hero__meta">
+      <a class="btn btn--primary" href="{{phoneHref}}">Skambinti {{phone}}</a>
+      <p class="status" data-open-status>I–V 8–20, VI 9–15 val.</p>
     </div>
   </div>
 </section>

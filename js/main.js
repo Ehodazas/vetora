@@ -235,3 +235,19 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   const open = () => { const d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
   open(); addEventListener('hashchange', open);
 })();
+
+// Desktop-only: large photos open from a slightly cropped frame once, when first seen. Phones and reduced motion: static.
+(() => {
+  const els = $$('.reveal');
+  if (!els.length || reduceMotion.matches || !matchMedia('(min-width: 1024px)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('reveal-ready');
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target;
+    el.animate([{ clipPath: 'inset(7% 5% 7% 5%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 900, easing: EASE_OUT });
+    $('img', el)?.animate([{ transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 1100, easing: EASE_OUT });
+    el.classList.add('is-revealed');
+  }), { threshold: 0.2 });
+  els.forEach(el => io.observe(el));
+})();
