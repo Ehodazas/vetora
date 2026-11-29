@@ -594,14 +594,26 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
   .reveal-ready .reveal:not(.is-revealed) img { transform: scale(1.08); }
 }
 .reveal { overflow: hidden; }
-/* Desktop hero: sub-line beside the heading, picker + call under the photo */
+
+/* Hero v3: heading and call sit inside the photo on a cream fade (the page colour flowing into the picture,
+   not a dark scrim), so the photo, heading, call and life line share the first screen. */
+.hero { padding-top: 0; }
+.hero__visual { margin-top: 0; }
+.hero__overlay { position: absolute; inset: 0 0 auto; z-index: 2; padding: var(--space-5) max(var(--gutter), (100vw - var(--max)) / 2) 0; }
+.hero__overlay .hero__meta { display: none; }
+.hero__photo { aspect-ratio: auto; height: clamp(26rem, calc(100svh - 15rem), 40rem); } /* phone: heading, links and life line fit above the call bar */
+.hero__photo img { object-position: 46% 0%; }
+@media (min-width: 768px) { .hero__photo { height: clamp(32rem, 62svh, 42rem); } .hero__photo img { object-position: 45% 0%; } }
 @media (min-width: 1024px) {
-  .hero__text { display: contents; }
-  .hero__title { grid-row: 1; }
-  .hero__links { grid-row: 2; }
-  .hero__visual { grid-row: 3; }
-  .hero__sub, .hero__text .picker, .hero__meta { grid-column: 2; }
-  .hero__sub { grid-row: 1; justify-self: end; align-self: end; max-width: 23rem; margin: 0 0 0.6rem; }
-  .hero__text .picker { grid-row: 4; justify-self: start; margin-top: var(--space-6); }
-  .hero__meta { grid-row: 4; justify-self: end; align-self: end; margin-top: 0; }
+  .hero__overlay { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6); padding-top: var(--space-6); padding-bottom: 0; }
+  .hero__overlay .hero__meta { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-3); margin: 0 0 0.5rem; }
+  .hero__photo { height: clamp(34rem, calc(100svh - 9rem), 48rem); }
+  .hero__photo img { object-position: 50% 0%; }
+  .hero__text { display: grid; grid-template-columns: 6fr 5fr; gap: var(--space-7); align-items: end; margin-top: var(--space-6); }
+  .hero__sub { max-width: 34rem; margin: 0; }
+  .hero__text .picker { margin-top: 0; justify-self: end; }
 }
+/* Phone: hero links sit on the photo as small solid pills (same language as the stage pills) so they stay readable over fur */
+.hero__overlay .hero__links { gap: 0.5rem; margin-top: var(--space-4); }
+.hero__overlay .hero__links a { padding: 0 0.85rem; background: var(--cream); border: 1px solid var(--forest); border-radius: var(--radius); text-decoration: none; font-size: 0.9375rem; font-weight: 600; }
+@media (max-width: 400px) { .hero__overlay { padding-top: var(--space-4); } .hero__title { font-size: clamp(2.3rem, 10.6vw, 2.6rem); } }
