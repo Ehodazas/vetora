@@ -134,7 +134,7 @@ export const CARE = {
 };
 
 export const SERVICES = [
-  { id: 'profilaktika', name: 'Profilaktika ir vakcinacija', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'profilaktika', match: p => p.k === 'profilaktika' },
+  { id: 'profilaktika', name: 'Profilaktika ir vakcinacija', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'vakcinacija', match: p => p.k === 'profilaktika' },
   { id: 'diagnostika', name: 'Diagnostika', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', photo: 'ultragarsas', match: p => p.k === 'diagnostika' },
   { id: 'chirurgija', name: 'Chirurgija', short: 'Sterilizacija, minkštųjų audinių operacijos', photo: 'klinika-1', // neutral clinic photo until surgery photos exist
     match: p => p.k === 'chirurgija' },
@@ -152,31 +152,31 @@ export const PRICE_CATEGORIES = [
   { id: 'odontologija', label: 'Dantų priežiūra' },
 ];
 export const PRICES = [
-  { k: 'konsultacijos', n: 'Gydytojo konsultacija ir apžiūra', p: '35 €' },
-  { k: 'konsultacijos', n: 'Pakartotinė apžiūra (per 14 dienų)', p: '20 €' },
-  { k: 'konsultacijos', n: 'Triušio ar graužiko apžiūra', p: '30 €' },
+  { k: 'konsultacijos', n: 'Gydytojo konsultacija ir apžiūra', p: '35 €', prep: 'apziura' },
+  { k: 'konsultacijos', n: 'Pakartotinė apžiūra (per 14 dienų)', p: '20 €', prep: 'kontrole' },
+  { k: 'konsultacijos', n: 'Triušio ar graužiko apžiūra', p: '30 €', prep: 'apziura' },
   { k: 'konsultacijos', n: 'Mitybos konsultacija', p: '30 €' },
-  { k: 'konsultacijos', n: 'Siūlų išėmimas po operacijos', p: '10 €' },
-  { k: 'profilaktika', n: 'Šuns vakcinacija (kompleksinė vakcina)', p: 'nuo 40 €' },
-  { k: 'profilaktika', n: 'Katės vakcinacija', p: 'nuo 38 €' },
-  { k: 'profilaktika', n: 'Pasiutligės vakcina', p: '25 €' },
-  { k: 'profilaktika', n: 'Triušio vakcinacija (miksomatozė, RHD1/RHD2)', p: '35 €' },
+  { k: 'konsultacijos', n: 'Siūlų išėmimas po operacijos', p: '10 €', prep: 'kontrole' },
+  { k: 'profilaktika', n: 'Šuns vakcinacija (kompleksinė vakcina)', p: 'nuo 40 €', prep: 'apziura' },
+  { k: 'profilaktika', n: 'Katės vakcinacija', p: 'nuo 38 €', prep: 'apziura' },
+  { k: 'profilaktika', n: 'Pasiutligės vakcina', p: '25 €', prep: 'apziura' },
+  { k: 'profilaktika', n: 'Triušio vakcinacija (miksomatozė, RHD1/RHD2)', p: '35 €', prep: 'apziura' },
   { k: 'profilaktika', n: 'Ženklinimas mikroschema ir registracija', p: '30 €' },
   { k: 'profilaktika', n: 'Augintinio pasas', p: '15 €' },
   { k: 'profilaktika', n: 'Nagų kirpimas', p: '10 €' },
-  { k: 'diagnostika', n: 'Bendras kraujo tyrimas', p: '25 €' },
-  { k: 'diagnostika', n: 'Biocheminis kraujo tyrimas', p: 'nuo 40 €' },
-  { k: 'diagnostika', n: 'Šlapimo tyrimas', p: '20 €' },
+  { k: 'diagnostika', n: 'Bendras kraujo tyrimas', p: '25 €', prep: 'tyrimai' },
+  { k: 'diagnostika', n: 'Biocheminis kraujo tyrimas', p: 'nuo 40 €', prep: 'tyrimai' },
+  { k: 'diagnostika', n: 'Šlapimo tyrimas', p: '20 €', prep: 'tyrimai' },
   { k: 'diagnostika', n: 'Pilvo echoskopija', p: '55 €' },
   { k: 'diagnostika', n: 'Rentgeno nuotrauka', p: 'nuo 45 €' },
   { k: 'diagnostika', n: 'Kraujospūdžio matavimas', p: '15 €' },
-  { k: 'chirurgija', n: 'Katino kastracija', p: '90 €' },
-  { k: 'chirurgija', n: 'Katės sterilizacija', p: '140 €' },
-  { k: 'chirurgija', n: 'Šuns kastracija', p: 'nuo 160 €' },
-  { k: 'chirurgija', n: 'Kalės sterilizacija', p: 'nuo 220 €' },
-  { k: 'chirurgija', n: 'Triušio kastracija', p: '95 €' },
-  { k: 'odontologija', n: 'Dantų valymas ultragarsu (su anestezija)', p: 'nuo 120 €' },
-  { k: 'odontologija', n: 'Danties šalinimas', p: 'nuo 20 €' },
+  { k: 'chirurgija', n: 'Katino kastracija', p: '90 €', prep: 'operacija' },
+  { k: 'chirurgija', n: 'Katės sterilizacija', p: '140 €', prep: 'operacija' },
+  { k: 'chirurgija', n: 'Šuns kastracija', p: 'nuo 160 €', prep: 'operacija' },
+  { k: 'chirurgija', n: 'Kalės sterilizacija', p: 'nuo 220 €', prep: 'operacija' },
+  { k: 'chirurgija', n: 'Triušio kastracija', p: '95 €', prep: 'operacija' },
+  { k: 'odontologija', n: 'Dantų valymas ultragarsu (su anestezija)', p: 'nuo 120 €', prep: 'dantys' },
+  { k: 'odontologija', n: 'Danties šalinimas', p: 'nuo 20 €', prep: 'dantys' },
   { k: 'odontologija', n: 'Triušio ar graužiko dantų trumpinimas', p: 'nuo 35 €' },
 ];
 
@@ -232,6 +232,8 @@ export const PREP = [
 
 // Lowest listed price for a service = the advertised "nuo" price (kept in sync with the price list).
 export const priceValue = p => Number(p.p.replace(/[^\d,]/g, '').replace(',', '.'));
+// The cheapest row of a service, so a „nuo X €“ is always shown with the service it belongs to.
+export const cheapest = id => PRICES.filter(SERVICES.find(s => s.id === id).match).reduce((a, b) => (priceValue(b) < priceValue(a) ? b : a));
 export const priceFrom = id => Math.min(...PRICES.filter(SERVICES.find(s => s.id === id).match).map(priceValue));
 
 // Price search: normalised (no diacritics) stems → extra terms to look for. "k:<cat>" matches a whole category.

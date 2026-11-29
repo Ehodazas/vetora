@@ -317,6 +317,14 @@ test.describe('mobile menu and hero links @navigation', () => {
 });
 
 test.describe('price search synonyms @pricing', () => {
+  test('a price row leads to the matching visit preparation', async ({ page }) => {
+    await page.goto('kainos.html?q=dant%C5%B3%20valymas');
+    const row = page.locator('[data-testid="price-row"]:visible').filter({ hasText: 'Dantų valymas' });
+    await expect(row).toContainText('nuo 120 €');
+    await row.getByTestId('price-prep').click();
+    await expect(page).toHaveURL(/vizitas\.html\?tipas=dantys/);
+    await expect(page.locator('#t-dantys')).toBeChecked();
+  });
   const visible = page => page.locator('[data-testid="price-row"]:visible .price-row__name').allTextContents();
   const cases = [
     ['sterilizacija', /sterilizacija|kastracija/i], ['dantys', /dant/i], ['vakcina', /vakcin/i],
