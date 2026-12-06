@@ -699,3 +699,9 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
   .hero__overlay::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 92%; height: calc(100% + 1.5rem);
     background: radial-gradient(ellipse 75% 70% at 22% 40%, rgb(243 241 231 / .72), rgb(243 241 231 / 0) 72%); pointer-events: none; }
 }
+/* Short small phones (e.g. 360×640): the third heading line sits over fur – lift the glow under that line */
+@media (max-width: 400px) and (max-height: 760px) {
+  .hero__overlay::before { width: 100%; height: calc(100% + 5rem);
+    background: radial-gradient(ellipse 95% 40% at 26% 56%, rgb(243 241 231 / .9) 0%, rgb(243 241 231 / .72) 38%, rgb(243 241 231 / .3) 68%, rgb(243 241 231 / 0) 92%),
+                radial-gradient(ellipse 75% 70% at 22% 40%, rgb(243 241 231 / .72), rgb(243 241 231 / 0) 72%); }
+}
