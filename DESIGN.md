@@ -79,6 +79,7 @@ index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas
 1 urgent-care photo; interiors ×4, surgery, dental.
 
 ## Decisions log
+- 2026-12-06 – ≤400px: soft local cream glow under the hero heading (last line was over dark fur at 360×640); explorer copy grammar pass (puppy lead, sterilisation, senior dog, kitten vaccine, litter box, rabbit check-up).
 - 2026-12-06 – audit round: service cards show a named representative procedure (SERVICES.rep: vaccine, blood test, cat castration, dental cleaning, small-pet check) instead of the cheapest row; „čipas“ → „ženklinimas“; copy fixes (Daugumą … atliekame, rabbit fasting wording, after-hours sentence); explorer ends with next steps (prep, prices, call); narrow-phone pill spacing; short desktop screens show more of the dog's face.
 - 2026-11-29 – final touches: hero sub-line „Veterinarijos klinika Vilniuje. Profilaktika, tyrimai, operacijos ir dantų priežiūra.“; stage hints shortened (skiepai, čipas / apžiūra kasmet / kas pusmetį) so phone pills are two lines; „Klinikoje“ list sits under its heading in two columns on desktop.
 - 2026-11-29 – round 8: every „nuo X €“ names the service it belongs to (cheapest row, from the price list); price rows link to the matching visit preparation (?tipas=) with the duration only where the prep data fits; team photos = hands-only work frames tied to each specialty; services block photo = cat vaccination (shepherd stays only in the hero); phone stage hints wrap instead of shrinking.

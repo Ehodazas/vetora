@@ -38,12 +38,12 @@ export const CARE = {
   suo: {
     jauniklis: {
       age: 'Iki 1 metų',
-      lead: 'Pirmieji mėnesiai lemia, kaip šuniukas augs ir kaip jaus veterinarijos klinikoje visą gyvenimą.',
+      lead: 'Per pirmuosius vizitus šuniukas susipažįsta su klinika ir pamažu pripranta prie apžiūrų.',
       items: [
         { t: 'Vakcinacijos kursas', d: 'Pradedamas nuo 6–8 savaičių, kartojamas kas 2–4 savaites, kol šuniukui sukaks 16 savaičių ar daugiau. Tikslų planą sudarome per pirmą vizitą.', s: 'profilaktika' },
         { t: 'Ženklinimas ir registracija', d: 'Mikroschema ir įrašas augintinių registre Lietuvoje privalomi šunims, katėms ir šeškams.', s: 'profilaktika' },
         { t: 'Parazitų prevencija', d: 'Kirmėlių, erkių ir blusų prevencijos planas pagal amžių, svorį ir gyvenimo būdą.', s: 'profilaktika' },
-        { t: 'Sterilizacijos aptarimas', d: 'Kada ir ar verta – aptariame individualiai, atsižvelgdami į veislę ir dydį.', s: 'chirurgija' },
+        { t: 'Sterilizacijos aptarimas', d: 'Ar verta sterilizuoti ir kada – aptariame individualiai, atsižvelgdami į veislę ir dydį.', s: 'chirurgija' },
       ],
     },
     suauges: {
@@ -58,7 +58,7 @@ export const CARE = {
     },
     senjoras: {
       age: 'Nuo maždaug 7 metų, didelių veislių – anksčiau',
-      lead: 'Vyresniam šuniui apžiūros reikia dažniau: daug amžiaus pokyčių galima lengvinti, jei jie pastebimi laiku.',
+      lead: 'Vyresniam šuniui apžiūros reikia dažniau: daugelį amžiaus pokyčių galima palengvinti, jei jie pastebimi laiku.',
       items: [
         { t: 'Apžiūra kas 6 mėnesius', d: 'Du vizitai per metus leidžia palyginti svorį, judrumą ir elgesį.', s: 'profilaktika' },
         { t: 'Kraujo ir šlapimo tyrimai', d: 'Profilaktiniai tyrimai parodo inkstų, kepenų ir kitų organų būklę.', s: 'diagnostika' },
@@ -70,9 +70,9 @@ export const CARE = {
   kate: {
     jauniklis: {
       age: 'Iki 1 metų',
-      lead: 'Kačiukas greitai auga, o ramus pirmas vizitas padeda katei vėliau lengviau priimti apžiūras.',
+      lead: 'Kačiukas greitai auga, o ramus pirmasis vizitas padeda jam vėliau lengviau priimti apžiūras.',
       items: [
-        { t: 'Vakcinacijos kursas', d: 'Nuo 6–8 savaičių, kartojamas kas 2–4 savaites iki 16 savaičių ar vėliau.', s: 'profilaktika' },
+        { t: 'Vakcinacijos kursas', d: 'Pradedamas nuo 6–8 savaičių ir kartojamas kas 2–4 savaites, kol kačiukui sukaks 16 savaičių ar daugiau.', s: 'profilaktika' },
         { t: 'Ženklinimas ir registracija', d: 'Mikroschema ir registracija privalomos ir katėms, net jei jos gyvena tik namuose.', s: 'profilaktika' },
         { t: 'Parazitų prevencija', d: 'Planas priklauso nuo to, ar katė išeina į lauką.', s: 'profilaktika' },
         { t: 'Sterilizacija', d: 'Aptariame tinkamą laiką ir tai, kaip pasiruošti operacijai.', s: 'chirurgija' },
@@ -95,14 +95,14 @@ export const CARE = {
         { t: 'Apžiūra kas 6 mėnesius', d: 'Svorio ir apetito pokyčius lengviau pastebėti, kai turime ką palyginti.', s: 'profilaktika' },
         { t: 'Kraujospūdis ir tyrimai', d: 'Kraujospūdžio matavimas, kraujo ir šlapimo tyrimai – inkstų ir skydliaukės būklei įvertinti.', s: 'diagnostika' },
         { t: 'Dantys ir burna', d: 'Skausmingi dantys gali būti priežastis, kodėl katė ėda mažiau.', s: 'odontologija' },
-        { t: 'Patogumas namuose', d: 'Žemesnis kraikas, šiltos vietos ir lengvai pasiekiamas vanduo.', s: 'profilaktika' },
+        { t: 'Patogumas namuose', d: 'Žemesnio krašto kraiko dėžutė, šiltos vietos ir lengvai pasiekiamas vanduo.', s: 'profilaktika' },
       ],
     },
   },
   triusis: {
     jauniklis: {
       age: 'Pirmieji mėnesiai',
-      lead: 'Triušiams ir graužikams svarbiausia nuo pradžių tinkama mityba ir laikymo sąlygos.',
+      lead: 'Triušiams ir graužikams nuo pat pradžių svarbiausia tinkama mityba ir laikymo sąlygos.',
       items: [
         { t: 'Pirmoji apžiūra', d: 'Įvertiname dantis, kailį, svorį ir aptariame laikymo sąlygas.', s: 'mazieji' },
         { t: 'Triušių vakcinacija', d: 'Nuo miksomatozės ir hemoraginės ligos (RHD1 ir RHD2). Graužikams vakcinų nereikia.', s: 'mazieji' },
@@ -114,7 +114,7 @@ export const CARE = {
       age: 'Suaugęs gyvūnas',
       lead: 'Triušių ir graužikų dantys auga visą gyvenimą, todėl reguliari patikra yra pagrindinė profilaktika.',
       items: [
-        { t: 'Kasmetinė apžiūra', d: 'Triušiams kartu atliekama ir vakcinacija pagal planą.', s: 'mazieji' },
+        { t: 'Kasmetinė apžiūra', d: 'Triušius per šią apžiūrą kartu ir vakcinuojame pagal planą.', s: 'mazieji' },
         { t: 'Dantų patikra', d: 'Netaisyklingai dylantys dantys – dažna triušių ir graužikų problema.', s: 'odontologija' },
         { t: 'Nagai ir kailis', d: 'Nagų trumpinimas ir kailio priežiūra, ypač ilgaplaukiams.', s: 'mazieji' },
         { t: 'Svoris', d: 'Mažiems gyvūnams net nedidelis svorio pokytis yra svarbus ženklas.', s: 'mazieji' },
