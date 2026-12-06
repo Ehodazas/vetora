@@ -1,5 +1,5 @@
 // Pure HTML-string renderers shared by the browser and scripts/build.mjs (prerender = no layout shift, works without JS).
-import { CARE, SERVICES, PRICES, PRICE_CATEGORIES, PREP, HOURS, CLINIC, STAGES, priceFrom, cheapest } from './data.js';
+import { CARE, SERVICES, PRICES, PRICE_CATEGORIES, PREP, HOURS, CLINIC, STAGES, priceFrom, repRow } from './data.js';
 
 const svc = id => SERVICES.find(s => s.id === id);
 
@@ -17,7 +17,12 @@ export function explorerPanel(animal, stage) {
         <p class="ex-item__d">${i.d}</p>
         <a class="ex-item__link" href="paslaugos.html#${i.s}">${svc(i.s).name}</a>
       </li>`).join('')}
-    </ul>`;
+    </ul>
+    <div class="ex-next" data-testid="explorer-next">
+      <a href="vizitas.html?tipas=apziura">Kaip pasiruošti apžiūrai</a>
+      <a href="${animal === 'triusis' ? 'kainos.html?q=triu%C5%A1' : 'kainos.html?k=profilaktika'}">${animal === 'triusis' ? 'Triušių ir graužikų kainos' : 'Profilaktikos kainos'}</a>
+      <a class="btn btn--primary" href="${CLINIC.phoneHref}">Skambinti ir užsiregistruoti</a>
+    </div>`;
 }
 
 // Duration only where the visit-preparation data describes exactly this kind of visit; surgery has no fixed duration.
@@ -82,12 +87,12 @@ export function openStatus(now = new Date()) {
   return { open: false, text: 'Šiuo metu uždaryta' };
 }
 
-// Home service index + photo peek. Starting prices come from the price list (priceFrom).
+// Home service index + photo peek. Each card shows the price of its representative procedure (repRow), named.
 export function servicesIndex() {
   const photos = [...new Set(SERVICES.map(s => s.photo).filter(Boolean))]; // one image per distinct photo
   const rows = SERVICES.map(s => {
     const i = photos.indexOf(s.photo);
-    return `<li class="svc-row"><a href="paslaugos.html#${s.id}"${i >= 0 ? ` data-peek="${i}"` : ''}><span class="svc-row__name">${s.name}</span><span class="svc-row__short">${s.short}</span><span class="svc-row__from"><span data-testid="svc-from" data-service="${s.id}">nuo ${priceFrom(s.id)} €</span><span class="svc-row__what">${cheapest(s.id).n.replace(/ \(.*\)$/, '').replace(/^./, c => c.toLowerCase())}</span></span></a></li>`;
+    return `<li class="svc-row"><a href="paslaugos.html#${s.id}"${i >= 0 ? ` data-peek="${i}"` : ''}><span class="svc-row__name">${s.name}</span><span class="svc-row__short">${s.short}</span><span class="svc-row__from"><span data-testid="svc-from" data-service="${s.id}">${repRow(s.id).p}</span><span class="svc-row__what">${repRow(s.id).n.replace(/ \(.*\)$/, '').replace(/^./, c => c.toLowerCase())}</span></span></a></li>`;
   }).join('\n');
   const imgs = photos.map(p => `<img src="assets/img/${p}-800.webp" srcset="assets/img/${p}-800.webp 800w, assets/img/${p}-1200.webp 1200w" sizes="30vw" width="1200" height="800" alt="" loading="lazy">`).join('\n');
   return `<ul class="svc-index" role="list" data-svc-index>\n${rows}\n</ul>\n<div class="svc-peek" aria-hidden="true">\n${imgs}\n</div>`;

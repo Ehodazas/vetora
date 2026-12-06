@@ -51,7 +51,7 @@
     <div class="hero__photo photo"><img src="assets/img/hero-senjoras-1200.webp" srcset="assets/img/hero-senjoras-480.webp 480w, assets/img/hero-senjoras-800.webp 800w, assets/img/hero-senjoras-1200.webp 1200w, assets/img/hero-senjoras-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Senas vokiečių aviganis ramiai guli ant apžiūros stalo, gydytojo rankos laiko jo leteną" fetchpriority="high"></div>
     <nav class="hero-stages" aria-label="Priežiūra pagal gyvūno amžių" data-testid="hero-stages">
       <svg class="hero-stages__line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="halo" d="M0 70 C 80 70 110 60 167 60 S 330 22 500 60 S 720 98 833 60 S 940 46 1000 52"/><path class="line" d="M0 70 C 80 70 110 60 167 60 S 330 22 500 60 S 720 98 833 60 S 940 46 1000 52"/></svg>
-      <a href="?etapas=jauniklis#gyvenimo-linija" data-stage="jauniklis"><span class="sr-only">Priežiūra: </span><span class="hero-stages__name">Jauniklis</span><span class="hero-stages__hint">skiepai, čipas</span></a>
+      <a href="?etapas=jauniklis#gyvenimo-linija" data-stage="jauniklis"><span class="sr-only">Priežiūra: </span><span class="hero-stages__name">Jauniklis</span><span class="hero-stages__hint">skiepai, ženklinimas</span></a>
       <a href="?etapas=suauges#gyvenimo-linija" data-stage="suauges"><span class="sr-only">Priežiūra: </span><span class="hero-stages__name">Suaugęs</span><span class="hero-stages__hint">apžiūra kasmet</span></a>
       <a href="?etapas=senjoras#gyvenimo-linija" data-stage="senjoras"><span class="sr-only">Priežiūra: </span><span class="hero-stages__name">Senjoras</span><span class="hero-stages__hint">kas pusmetį</span></a>
     </nav>
@@ -93,12 +93,12 @@
       <div class="ex-panel" data-ex-panel data-testid="explorer-panel" aria-live="polite" data-animate><div class="ex-panel__head">
       <h3 class="ex-panel__title">Suaugęs</h3>
       <p class="ex-panel__age">Maždaug 1–7 metai</p>
-      <p class="ex-panel__lead">Suaugęs šuo dažnai atrodo sveikas, todėl kasmetinė apžiūra padeda pastebėti pokyčius anksčiau nei jie sukelia rūpesčių.</p>
+      <p class="ex-panel__lead">Suaugęs šuo dažnai atrodo sveikas, todėl kasmetinė apžiūra leidžia anksti pastebėti pokyčius.</p>
     </div>
     <ul class="ex-panel__list" role="list">
       <li class="ex-item">
         <h4 class="ex-item__t">Kasmetinė sveikatos apžiūra</h4>
-        <p class="ex-item__d">Širdis, oda, ausys, akys, sąnariai ir svorio pokyčiai per metus.</p>
+        <p class="ex-item__d">Patikriname širdį, odą, ausis, akis ir sąnarius, palyginame svorį su praėjusiais metais.</p>
         <a class="ex-item__link" href="paslaugos.html#profilaktika">Profilaktika ir vakcinacija</a>
       </li><li class="ex-item">
         <h4 class="ex-item__t">Vakcinų pakartojimas</h4>
@@ -110,10 +110,15 @@
         <a class="ex-item__link" href="paslaugos.html#odontologija">Dantų priežiūra</a>
       </li><li class="ex-item">
         <h4 class="ex-item__t">Svoris ir mityba</h4>
-        <p class="ex-item__d">Antsvoris trumpina gyvenimą, todėl kartu nustatome tinkamą racioną.</p>
+        <p class="ex-item__d">Antsvoris trumpina gyvenimą, todėl kartu parenkame tinkamą racioną.</p>
         <a class="ex-item__link" href="paslaugos.html#profilaktika">Profilaktika ir vakcinacija</a>
       </li>
-    </ul></div>
+    </ul>
+    <div class="ex-next" data-testid="explorer-next">
+      <a href="vizitas.html?tipas=apziura">Kaip pasiruošti apžiūrai</a>
+      <a href="kainos.html?k=profilaktika">Profilaktikos kainos</a>
+      <a class="btn btn--primary" href="tel:+37060000000">Skambinti ir užsiregistruoti</a>
+    </div></div>
     </div>
   </div>
 </section>
@@ -125,11 +130,11 @@
     </div>
     <div class="services-home">
       <ul class="svc-index" role="list" data-svc-index>
-<li class="svc-row"><a href="paslaugos.html#profilaktika" data-peek="0"><span class="svc-row__name">Profilaktika ir vakcinacija</span><span class="svc-row__short">Apžiūros, vakcinos, ženklinimas, parazitų prevencija</span><span class="svc-row__from"><span data-testid="svc-from" data-service="profilaktika">nuo 10 €</span><span class="svc-row__what">nagų kirpimas</span></span></a></li>
-<li class="svc-row"><a href="paslaugos.html#diagnostika" data-peek="1"><span class="svc-row__name">Diagnostika</span><span class="svc-row__short">Kraujo ir šlapimo tyrimai, echoskopija, rentgenas</span><span class="svc-row__from"><span data-testid="svc-from" data-service="diagnostika">nuo 15 €</span><span class="svc-row__what">kraujospūdžio matavimas</span></span></a></li>
-<li class="svc-row"><a href="paslaugos.html#chirurgija" data-peek="2"><span class="svc-row__name">Chirurgija</span><span class="svc-row__short">Sterilizacija, minkštųjų audinių operacijos</span><span class="svc-row__from"><span data-testid="svc-from" data-service="chirurgija">nuo 90 €</span><span class="svc-row__what">katino kastracija</span></span></a></li>
-<li class="svc-row"><a href="paslaugos.html#odontologija" data-peek="2"><span class="svc-row__name">Dantų priežiūra</span><span class="svc-row__short">Dantų valymas ultragarsu, šalinimas</span><span class="svc-row__from"><span data-testid="svc-from" data-service="odontologija">nuo 20 €</span><span class="svc-row__what">danties šalinimas</span></span></a></li>
-<li class="svc-row"><a href="paslaugos.html#mazieji" data-peek="3"><span class="svc-row__name">Triušiai ir graužikai</span><span class="svc-row__short">Apžiūros, vakcinacija, dantų trumpinimas</span><span class="svc-row__from"><span data-testid="svc-from" data-service="mazieji">nuo 30 €</span><span class="svc-row__what">triušio ar graužiko apžiūra</span></span></a></li>
+<li class="svc-row"><a href="paslaugos.html#profilaktika" data-peek="0"><span class="svc-row__name">Profilaktika ir vakcinacija</span><span class="svc-row__short">Apžiūros, vakcinos, ženklinimas, parazitų prevencija</span><span class="svc-row__from"><span data-testid="svc-from" data-service="profilaktika">25 €</span><span class="svc-row__what">pasiutligės vakcina</span></span></a></li>
+<li class="svc-row"><a href="paslaugos.html#diagnostika" data-peek="1"><span class="svc-row__name">Diagnostika</span><span class="svc-row__short">Kraujo ir šlapimo tyrimai, echoskopija, rentgenas</span><span class="svc-row__from"><span data-testid="svc-from" data-service="diagnostika">25 €</span><span class="svc-row__what">bendras kraujo tyrimas</span></span></a></li>
+<li class="svc-row"><a href="paslaugos.html#chirurgija" data-peek="2"><span class="svc-row__name">Chirurgija</span><span class="svc-row__short">Sterilizacija, minkštųjų audinių operacijos</span><span class="svc-row__from"><span data-testid="svc-from" data-service="chirurgija">90 €</span><span class="svc-row__what">katino kastracija</span></span></a></li>
+<li class="svc-row"><a href="paslaugos.html#odontologija" data-peek="2"><span class="svc-row__name">Dantų priežiūra</span><span class="svc-row__short">Dantų valymas ultragarsu, šalinimas</span><span class="svc-row__from"><span data-testid="svc-from" data-service="odontologija">nuo 120 €</span><span class="svc-row__what">dantų valymas ultragarsu</span></span></a></li>
+<li class="svc-row"><a href="paslaugos.html#mazieji" data-peek="3"><span class="svc-row__name">Triušiai ir graužikai</span><span class="svc-row__short">Apžiūros, vakcinacija, dantų trumpinimas</span><span class="svc-row__from"><span data-testid="svc-from" data-service="mazieji">30 €</span><span class="svc-row__what">triušio ar graužiko apžiūra</span></span></a></li>
 </ul>
 <div class="svc-peek" aria-hidden="true">
 <img src="assets/img/vakcinacija-800.webp" srcset="assets/img/vakcinacija-800.webp 800w, assets/img/vakcinacija-1200.webp 1200w" sizes="30vw" width="1200" height="800" alt="" loading="lazy">

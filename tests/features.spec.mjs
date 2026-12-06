@@ -62,6 +62,16 @@ test.describe('life-line explorer @explorer', () => {
     await expect(panel.getByRole('link').first()).toHaveAttribute('href', /paslaugos\.html#/);
   });
 
+  test('after choosing animal and age the next steps lead to prep, prices and a call', async ({ page }) => {
+    await page.goto('?gyvunas=triusis&etapas=senjoras');
+    const next = page.getByTestId('explorer-next');
+    await expect(next.getByRole('link', { name: 'Kaip pasiruošti apžiūrai' })).toHaveAttribute('href', 'vizitas.html?tipas=apziura');
+    await expect(next.getByRole('link', { name: 'Triušių ir graužikų kainos' })).toHaveAttribute('href', /kainos\.html\?q=/);
+    await expect(next.getByRole('link', { name: /Skambinti/ })).toHaveAttribute('href', /^tel:\+370/);
+    await next.getByRole('link', { name: 'Triušių ir graužikų kainos' }).click();
+    await expect(page.locator('[data-testid="price-row"]:visible').first()).toContainText(/Triuš/);
+  });
+
   test('URL preselects animal and stage', async ({ page }) => {
     await page.goto('?gyvunas=kate&etapas=jauniklis');
     await expect(page.locator('#s-jauniklis')).toBeChecked();
@@ -369,12 +379,15 @@ test.describe('call bar layout @urgent', () => {
 });
 
 test.describe('homepage content @services', () => {
-  test('advertised starting prices match the price list', async ({ page }) => {
+  test('each service card shows a named representative procedure with its price-list price', async ({ page }) => {
     await page.goto('./');
     for (const s of SERVICES) {
-      const min = Math.min(...PRICES.filter(s.match).map(priceValue));
-      expect(min).toBe(priceFrom(s.id));
-      await expect(page.locator(`[data-testid="svc-from"][data-service="${s.id}"]`)).toHaveText(`nuo ${min} €`);
+      const row = PRICES.find(p => p.n === s.rep);
+      expect(row, `rep for ${s.id} exists in the price list`).toBeTruthy();
+      expect(s.match(row), `rep for ${s.id} belongs to that service`).toBe(true);
+      const card = page.locator(`[data-testid="svc-from"][data-service="${s.id}"]`);
+      await expect(card).toHaveText(row.p);
+      await expect(card.locator('xpath=..')).toContainText(row.n.replace(/ \(.*\)$/, '').toLowerCase().slice(0, 12));
     }
   });
 
