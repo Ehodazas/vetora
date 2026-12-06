@@ -694,3 +694,8 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
   .hero__photo img { object-position: 50% 12%; }
   .hero-stages { bottom: 0.5rem; }
 }
+/* Small phones: a soft local cream glow under the heading only, so its last line stays legible over dark fur */
+@media (max-width: 400px) {
+  .hero__overlay::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 92%; height: calc(100% + 1.5rem);
+    background: radial-gradient(ellipse 75% 70% at 22% 40%, rgb(243 241 231 / .72), rgb(243 241 231 / 0) 72%); pointer-events: none; }
+}
