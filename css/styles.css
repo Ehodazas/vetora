@@ -677,3 +677,20 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
   .clinic-spaces .spaces { grid-template-columns: 1fr 1fr; column-gap: var(--space-7); border-top: 0; }
   .clinic-spaces .spaces > div { border-top: 2px solid var(--forest); border-bottom: 0; padding-block: var(--space-4) var(--space-5); }
 }
+
+/* Explorer: the next step after choosing animal and age – preparation, prices, call */
+.ex-next { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-5); }
+.ex-next a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+@media (max-width: 767px) { .ex-next .btn { width: 100%; justify-content: center; } }
+/* Narrow phones: keep a gap between the three stage pills */
+@media (max-width: 380px) {
+  .hero-stages { padding-inline: 0.5rem; }
+  .hero-stages a { padding-inline: 0.45rem; }
+  .hero-stages__name { font-size: 0.8125rem; }
+  .hero-stages__hint { font-size: 0.75rem; }
+}
+/* Short desktop screens: show more of the dog's face and keep the pills below its eyes */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hero__photo img { object-position: 50% 12%; }
+  .hero-stages { bottom: 0.5rem; }
+}

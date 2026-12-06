@@ -48,12 +48,12 @@ export const CARE = {
     },
     suauges: {
       age: 'Maždaug 1–7 metai',
-      lead: 'Suaugęs šuo dažnai atrodo sveikas, todėl kasmetinė apžiūra padeda pastebėti pokyčius anksčiau nei jie sukelia rūpesčių.',
+      lead: 'Suaugęs šuo dažnai atrodo sveikas, todėl kasmetinė apžiūra leidžia anksti pastebėti pokyčius.',
       items: [
-        { t: 'Kasmetinė sveikatos apžiūra', d: 'Širdis, oda, ausys, akys, sąnariai ir svorio pokyčiai per metus.', s: 'profilaktika' },
+        { t: 'Kasmetinė sveikatos apžiūra', d: 'Patikriname širdį, odą, ausis, akis ir sąnarius, palyginame svorį su praėjusiais metais.', s: 'profilaktika' },
         { t: 'Vakcinų pakartojimas', d: 'Pagal individualų planą: dalis vakcinų kartojama kasmet, kitos – rečiau. Pasiutligės vakcinacija – pagal teisės aktų reikalavimus ir kelionių planus.', s: 'profilaktika' },
         { t: 'Dantų patikra', d: 'Apnašos ir dantenų būklė įvertinamos per kiekvieną apžiūrą; prireikus planuojamas dantų valymas.', s: 'odontologija' },
-        { t: 'Svoris ir mityba', d: 'Antsvoris trumpina gyvenimą, todėl kartu nustatome tinkamą racioną.', s: 'profilaktika' },
+        { t: 'Svoris ir mityba', d: 'Antsvoris trumpina gyvenimą, todėl kartu parenkame tinkamą racioną.', s: 'profilaktika' },
       ],
     },
     senjoras: {
@@ -134,13 +134,13 @@ export const CARE = {
 };
 
 export const SERVICES = [
-  { id: 'profilaktika', name: 'Profilaktika ir vakcinacija', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'vakcinacija', match: p => p.k === 'profilaktika' },
-  { id: 'diagnostika', name: 'Diagnostika', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', photo: 'ultragarsas', match: p => p.k === 'diagnostika' },
-  { id: 'chirurgija', name: 'Chirurgija', short: 'Sterilizacija, minkštųjų audinių operacijos', photo: 'klinika-1', // neutral clinic photo until surgery photos exist
+  { id: 'profilaktika', name: 'Profilaktika ir vakcinacija', rep: 'Pasiutligės vakcina', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'vakcinacija', match: p => p.k === 'profilaktika' },
+  { id: 'diagnostika', name: 'Diagnostika', rep: 'Bendras kraujo tyrimas', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', photo: 'ultragarsas', match: p => p.k === 'diagnostika' },
+  { id: 'chirurgija', name: 'Chirurgija', rep: 'Katino kastracija', short: 'Sterilizacija, minkštųjų audinių operacijos', photo: 'klinika-1', // neutral clinic photo until surgery photos exist
     match: p => p.k === 'chirurgija' },
-  { id: 'odontologija', name: 'Dantų priežiūra', short: 'Dantų valymas ultragarsu, šalinimas', photo: 'klinika-1', // neutral clinic photo until dental photos exist
+  { id: 'odontologija', name: 'Dantų priežiūra', rep: 'Dantų valymas ultragarsu (su anestezija)', short: 'Dantų valymas ultragarsu, šalinimas', photo: 'klinika-1', // neutral clinic photo until dental photos exist
     match: p => p.k === 'odontologija' },
-  { id: 'mazieji', name: 'Triušiai ir graužikai', short: 'Apžiūros, vakcinacija, dantų trumpinimas', photo: 'triusis', match: p => /triuš|graužik/i.test(p.n) },
+  { id: 'mazieji', name: 'Triušiai ir graužikai', rep: 'Triušio ar graužiko apžiūra', short: 'Apžiūros, vakcinacija, dantų trumpinimas', photo: 'triusis', match: p => /triuš|graužik/i.test(p.n) },
 ];
 
 // [DEMO] All prices fictional. Category ids match SERVICES where possible.
@@ -232,8 +232,8 @@ export const PREP = [
 
 // Lowest listed price for a service = the advertised "nuo" price (kept in sync with the price list).
 export const priceValue = p => Number(p.p.replace(/[^\d,]/g, '').replace(',', '.'));
-// The cheapest row of a service, so a „nuo X €“ is always shown with the service it belongs to.
-export const cheapest = id => PRICES.filter(SERVICES.find(s => s.id === id).match).reduce((a, b) => (priceValue(b) < priceValue(a) ? b : a));
+// The price row that represents a service on cards (e.g. a vaccine for prevention, not nail trimming).
+export const repRow = id => PRICES.find(p => p.n === SERVICES.find(s => s.id === id).rep);
 export const priceFrom = id => Math.min(...PRICES.filter(SERVICES.find(s => s.id === id).match).map(priceValue));
 
 // Price search: normalised (no diacritics) stems → extra terms to look for. "k:<cat>" matches a whole category.
