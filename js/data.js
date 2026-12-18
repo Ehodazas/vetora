@@ -133,10 +133,10 @@ export const CARE = {
   },
 };
 
-// visit = PREP type the service registers for; cta = its registration button; visitNote replaces the type's duration when that covers only part of the service.
+// visit = PREP type the service registers for; cta = its registration button.
 export const SERVICES = [
   { id: 'profilaktika', visit: 'apziura', cta: 'Registruotis apžiūrai', name: 'Profilaktika ir vakcinacija', rep: 'Pasiutligės vakcina', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'vakcinacija', match: p => p.k === 'profilaktika' },
-  { id: 'diagnostika', visit: 'tyrimai', cta: 'Registruotis tyrimams', visitNote: 'Kraujo ar šlapimo tyrimams – apie 20 minučių; kitų tyrimų trukmę pasakysime registruodami', name: 'Diagnostika', rep: 'Bendras kraujo tyrimas', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', photo: 'ultragarsas', match: p => p.k === 'diagnostika' },
+  { id: 'diagnostika', visit: 'tyrimai', cta: 'Registruotis tyrimams', name: 'Diagnostika', rep: 'Bendras kraujo tyrimas', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', photo: 'ultragarsas', match: p => p.k === 'diagnostika' },
   { id: 'chirurgija', visit: 'operacija', cta: 'Registruotis dėl operacijos', name: 'Chirurgija', rep: 'Katino kastracija', short: 'Sterilizacija, minkštųjų audinių operacijos', photo: 'klinika-1', // neutral clinic photo until surgery photos exist
     match: p => p.k === 'chirurgija' },
   { id: 'odontologija', visit: 'dantys', cta: 'Registruotis dantų priežiūrai', name: 'Dantų priežiūra', rep: 'Dantų valymas ultragarsu (su anestezija)', short: 'Dantų valymas ultragarsu, šalinimas', photo: 'klinika-1', // neutral clinic photo until dental photos exist
@@ -213,7 +213,8 @@ export const PREP = [
     ],
   },
   {
-    id: 'tyrimai', label: 'Kraujo ar šlapimo tyrimai', duration: 'Apie 20 minučių',
+    id: 'tyrimai', label: 'Kraujo, šlapimo tyrimai, echoskopija ar rentgenas', duration: 'Kraujo ar šlapimo tyrimams – apie 20 minučių; kitų tyrimų trukmę pasakysime registruodami',
+    rowDuration: 'Apie 20 minučių', // price rows linked here are blood and urine tests only
     steps: [
       'Paklauskite registratūroje, ar prieš tyrimą gyvūnas turi būti nevalgęs: kai kuriems tyrimams tai svarbu, kitiems – ne.',
       'Šlapimo mėginį surinkite į švarų indelį; kaip tai padaryti, paaiškinsime telefonu.',

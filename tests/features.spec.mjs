@@ -286,7 +286,7 @@ test.describe('visit preparation marker @prep', () => {
     const docTop = () => panel.evaluate(e => e.getBoundingClientRect().top + scrollY);
     const before = await docTop();
     await page.locator('label[for="t-tyrimai"]').click();
-    await expect(panel).toContainText('Kraujo ar šlapimo tyrimai', { timeout: 150 });
+    await expect(panel).toContainText('Kraujo, šlapimo tyrimai, echoskopija ar rentgenas', { timeout: 150 });
     expect(await panel.evaluate(e => getComputedStyle(e).opacity)).toBe('1');
     expect(Math.abs((await docTop()) - before)).toBeLessThan(2);
     await expect.poll(async () => {
@@ -528,6 +528,39 @@ test.describe('registration CTA @cta', () => {
       expect(btn.y + btn.height).toBeLessThanOrEqual(limit);
     });
   }
+});
+
+test.describe('diagnostics path @services', () => {
+  for (const [w, h] of [[360, 640], [375, 812], [390, 844], [1366, 768], [1440, 900]]) {
+    test(`sub-navigation shows the Diagnostika heading and registration without more scrolling at ${w}×${h}`, async ({ page, isMobile }) => {
+      test.skip(isMobile !== (w < 1024), 'matching project');
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('paslaugos.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('.subnav a[href="#diagnostika"]').click();
+      const box = s => page.locator(s).boundingBox();
+      let last; // smooth scroll finished: two equal positions in a row
+      await expect.poll(async () => { const y = await page.evaluate(() => scrollY); const same = y > 0 && y === last; last = y; return same; }).toBe(true);
+      const nav = await box('.subnav'), title = await box('#h-diagnostika'), cta = await box('#diagnostika [data-testid="svc-register"]');
+      const limit = w < 1024 ? (await box('.callbar')).y : h;
+      expect(title.y).toBeGreaterThanOrEqual(nav.y + nav.height);
+      expect(cta.y + cta.height).toBeLessThanOrEqual(limit);
+    });
+  }
+
+  test('the visit name covers all tests in the list, the sheet and the e-mail', async ({ page }) => {
+    await page.goto('paslaugos.html');
+    await page.locator('#diagnostika').getByTestId('svc-register').click();
+    const label = 'Kraujo, šlapimo tyrimai, echoskopija ar rentgenas';
+    await expect(page.locator('label[for="t-tyrimai"]')).toHaveText(label);
+    await expect(page.locator('.prep-panel__title')).toHaveText(label);
+    await expect(page.locator('.prep-panel__dur')).toContainText('kitų tyrimų trukmę pasakysime registruodami');
+    const mail = decodeURIComponent(await page.getByTestId('prep-mail').getAttribute('href'));
+    expect(mail).toContain(`Vizitas: Diagnostika (${label.toLowerCase()})`);
+    expect(mail).toContain('Paslauga: Diagnostika');
+    await page.goto('kainos.html?q=kraujo');
+    await expect(page.locator('[data-testid="price-row"]:visible').filter({ hasText: 'Bendras kraujo tyrimas' })).toContainText('Apie 20 minučių');
+  });
 });
 
 test('services sub-navigation follows the section and resets at the top @services', async ({ page, isMobile }) => {
