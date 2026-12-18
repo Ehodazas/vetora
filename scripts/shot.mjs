@@ -34,6 +34,7 @@ const views = has('--final') ? [...base, ...extra] : base;
 async function load(page) {
   // 'load' + short best-effort network idle: avoids hanging on analytics, chat widgets, websockets.
   await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+  await page.addStyleTag({ content: '*{content-visibility:visible!important}' }); // deferred sections would be blank in full-page shots
   await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
   await page.evaluate(() => document.fonts?.ready).catch(() => {});
 }

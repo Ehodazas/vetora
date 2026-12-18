@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pasiruošimas vizitui veterinarijos klinikoje | VETORA</title>
-<meta name="description" content="Ką atsivežti ir kaip pasiruošti apžiūrai, vakcinacijai, operacijai, dantų valymui ar tyrimams. Su šaltiniais.">
+<title>Vizito registracija ir pasiruošimas | VETORA</title>
+<meta name="description" content="Registracija telefonu arba el. paštu. Ką atsivežti ir kaip pasiruošti apžiūrai, vakcinacijai, operacijai, dantų valymui ar tyrimams. Su šaltiniais.">
 <meta name="theme-color" content="#1E3A2F">
-<meta property="og:title" content="Pasiruošimas vizitui veterinarijos klinikoje | VETORA">
-<meta property="og:description" content="Ką atsivežti ir kaip pasiruošti apžiūrai, vakcinacijai, operacijai, dantų valymui ar tyrimams. Su šaltiniais.">
+<meta property="og:title" content="Vizito registracija ir pasiruošimas | VETORA">
+<meta property="og:description" content="Registracija telefonu arba el. paštu. Ką atsivežti ir kaip pasiruošti apžiūrai, vakcinacijai, operacijai, dantų valymui ar tyrimams. Su šaltiniais.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="lt_LT">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 
 </head>
@@ -43,12 +45,12 @@
 </header>
 <main id="turinys" tabindex="-1">
 <header class="page-head wrap">
-  <h1 class="page-head__title">Pasiruošimas vizitui</h1>
-  <p class="page-head__intro">Pasirinkite, kodėl atvykstate. Pamatysite, ką atsivežti, kiek laiko užtruks ir kaip užsiregistruoti. Tai bendri patarimai – gydytojas gali nurodyti kitaip.</p>
+  <h1 class="page-head__title">Registracija ir pasiruošimas vizitui</h1>
+  <p class="page-head__intro">Pasirinkite, kodėl atvykstate, tada paskambinkite arba parašykite. Čia pat rasite, ką atsivežti ir kaip pasiruošti. Tai bendri patarimai – gydytojas gali nurodyti kitaip.</p>
 </header>
 
 <section class="wrap prep" data-prep data-testid="prep" aria-label="Pasiruošimo vizitui pagalbininkas">
-  <fieldset class="prep-types">
+  <fieldset class="prep-types" id="vizito-tipas">
     <legend>Kodėl atvykstate?</legend>
     <div class="seg">
       <input type="radio" name="tipas" id="t-apziura" value="apziura" checked><label for="t-apziura">Profilaktinė apžiūra ar vakcinacija</label>
@@ -59,13 +61,17 @@
       <input type="radio" name="tipas" id="t-skubu" value="skubu"><label for="t-skubu">Skubi situacija</label>
     </div>
   </fieldset>
-  <div class="prep-panel" data-prep-panel data-testid="prep-panel" aria-live="polite" data-animate><h2 class="prep-panel__title">Profilaktinė apžiūra ar vakcinacija</h2>
+  <div class="prep-panel" id="registracija" data-prep-panel data-testid="prep-panel" aria-live="polite" data-animate><h2 class="prep-panel__title">Profilaktinė apžiūra ar vakcinacija</h2>
+    
     <p class="prep-panel__dur">Apie 30 minučių</p>
-    <ol class="prep-steps"><li>Pasiimkite augintinio pasą ar ankstesnių vizitų dokumentus.</li><li>Užsirašykite, kokius vaistus ar papildus augintinis vartoja.</li><li>Užsirašykite klausimus ir tai, ką pastebėjote namuose: apetito, elgesio, tuštinimosi pokyčius.</li><li>Katę, triušį ar graužiką atvežkite uždaroje transportavimo dėžėje, šunį – su pavadžiu.</li><li>Kelias dienas prieš vizitą palikite dėžę atvirą namuose, kad gyvūnas prie jos priprastų.</li></ol>
     <div class="prep-actions">
       <a class="btn btn--primary" href="tel:+37060000000" data-testid="prep-call">Skambinti</a>
       <a class="btn btn--quiet" href="mailto:registratura@vetora.example?subject=Vizitas%3A%20Profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija&amp;body=Laba%20diena%2C%0A%0Anor%C4%97%C4%8Diau%20u%C5%BEsiregistruoti%20vizitui%3A%20profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija.%0AGyv%C5%ABnas%20(r%C5%AB%C5%A1is%2C%20am%C5%BEius)%3A%0ATinkamos%20dienos%20ir%20laikas%3A%0ATelefonas%3A%0A%0AA%C4%8Di%C5%AB" data-testid="prep-mail">Rašyti el. laišką</a>
-    </div></div>
+    </div>
+    <p class="cta-how">Vizito laiką suderinsite su registratūra.</p>
+    <h3 class="prep-panel__sub" id="pasiruosimas">Kaip pasiruošti</h3>
+    <ol class="prep-steps"><li>Pasiimkite augintinio pasą ar ankstesnių vizitų dokumentus.</li><li>Užsirašykite, kokius vaistus ar papildus augintinis vartoja.</li><li>Užsirašykite klausimus ir tai, ką pastebėjote namuose: apetito, elgesio, tuštinimosi pokyčius.</li><li>Katę, triušį ar graužiką atvežkite uždaroje transportavimo dėžėje, šunį – su pavadžiu.</li><li>Kelias dienas prieš vizitą palikite dėžę atvirą namuose, kad gyvūnas prie jos priprastų.</li></ol>
+    <p class="prep-change"><a href="#vizito-tipas">Keisti vizito tipą</a></p></div>
 </section>
 
 <section class="section" id="saltiniai" aria-labelledby="src-title">
@@ -109,7 +115,7 @@
 </footer>
 <nav class="callbar" aria-label="Greiti veiksmai">
   <a class="callbar__call" href="tel:+37060000000" data-testid="callbar-call">Skambinti</a>
-  <a class="callbar__prep" href="vizitas.html">Pasiruošti vizitui</a>
+  <a class="callbar__prep" href="mailto:registratura@vetora.example?subject=Vizitas%3A%20Profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija&amp;body=Laba%20diena%2C%0A%0Anor%C4%97%C4%8Diau%20u%C5%BEsiregistruoti%20vizitui%3A%20profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija.%0AGyv%C5%ABnas%20(r%C5%AB%C5%A1is%2C%20am%C5%BEius)%3A%0ATinkamos%20dienos%20ir%20laikas%3A%0ATelefonas%3A%0A%0AA%C4%8Di%C5%AB" data-testid="callbar-mail">Rašyti el. laišką</a>
 </nav>
 <script type="module" src="js/main.js"></script>
 </body>

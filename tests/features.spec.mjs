@@ -283,11 +283,12 @@ test.describe('visit preparation marker @prep', () => {
     const marker = page.locator('.prep-marker');
     await expect.poll(() => marker.evaluate(e => getComputedStyle(e).transitionDuration)).toContain('0.18s');
     const panel = page.getByTestId('prep-panel');
-    const box = await panel.boundingBox();
+    const docTop = () => panel.evaluate(e => e.getBoundingClientRect().top + scrollY);
+    const before = await docTop();
     await page.locator('label[for="t-tyrimai"]').click();
     await expect(panel).toContainText('Kraujo ar šlapimo tyrimai', { timeout: 150 });
     expect(await panel.evaluate(e => getComputedStyle(e).opacity)).toBe('1');
-    expect(Math.abs((await panel.boundingBox()).y - box.y)).toBeLessThan(2);
+    expect(Math.abs((await docTop()) - before)).toBeLessThan(2);
     await expect.poll(async () => {
       const [m, l] = await Promise.all([marker.boundingBox(), page.locator('label[for="t-tyrimai"]').boundingBox()]);
       return Math.abs(m.y - l.y);
@@ -493,5 +494,107 @@ test.describe('hero life line @explorer', () => {
     // the line runs across the lowest quarter of the photo, below the dog's head
     expect(nav.y).toBeGreaterThanOrEqual(photo.y + photo.height * 0.7);
     expect(nav.y + nav.height).toBeLessThanOrEqual(photo.y + photo.height + 1);
+  });
+});
+
+// ---------- Planned-visit path: hero CTA, service buttons, wizard ----------
+test.describe('registration CTA @cta', () => {
+  for (const [w, h] of [[375, 812], [390, 844], [1440, 900]]) {
+    test(`heading, registration CTA and life-line stages share the first screen at ${w}×${h}`, async ({ page, isMobile }) => {
+      test.skip(isMobile !== (w < 1024), 'matching project');
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('./');
+      const cta = page.getByTestId(w < 1024 ? 'callbar-register' : 'hero-cta');
+      await expect(page.locator('#hero-title')).toBeInViewport({ ratio: 1 });
+      await expect(page.getByTestId('hero-stages')).toBeInViewport({ ratio: 1 });
+      await expect(cta).toBeInViewport({ ratio: 1 });
+      await expect(cta).toHaveText('Registruotis vizitui');
+      expect((await cta.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      if (w < 1024) await expect(page.locator('.hero .btn:visible')).toHaveCount(0); // no extra button over the photo on phones
+      await cta.click();
+      await expect(page).toHaveURL(/vizitas\.html$/);
+      await expect(page.getByTestId('prep')).toContainText('Kodėl atvykstate?');
+    });
+
+    test(`services: sub-navigation and first registration button in the first screen at ${w}×${h}`, async ({ page, isMobile }) => {
+      test.skip(isMobile !== (w < 1024), 'matching project');
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('paslaugos.html');
+      await page.evaluate(() => document.fonts.ready);
+      const nav = await page.locator('.subnav').boundingBox();
+      expect(nav.y + nav.height).toBeLessThanOrEqual(450);
+      const btn = await page.locator('#profilaktika').getByTestId('svc-register').boundingBox();
+      const limit = w < 1024 ? (await page.locator('.callbar').boundingBox()).y : h;
+      expect(btn.y + btn.height).toBeLessThanOrEqual(limit);
+    });
+  }
+});
+
+test('services sub-navigation follows the section and resets at the top @services', async ({ page, isMobile }) => {
+  await page.goto('paslaugos.html');
+  const last = page.locator('.subnav a[href="#mazieji"]');
+  await page.locator('#mazieji h2').evaluate(e => scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight * 0.3, behavior: 'instant' }));
+  await expect(last).toHaveAttribute('aria-current', 'true');
+  if (isMobile) await expect(last).toBeInViewport();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(last).not.toHaveAttribute('aria-current', 'true');
+  await expect.poll(() => page.locator('.subnav ul').evaluate(e => e.scrollLeft)).toBe(0);
+});
+
+test.describe('registration from a service @prep', () => {
+  for (const s of SERVICES) {
+    test(`${s.id}: opens on the result and keeps the service in the sheet and e-mail`, async ({ page, isMobile }) => {
+      await page.goto('paslaugos.html');
+      await page.locator(`#${s.id}`).getByTestId('svc-register').click();
+      await expect(page.locator(`#t-${s.visit}`)).toBeChecked();
+      await expect(page.getByTestId('prep-service')).toContainText(s.name);
+      await expect(page.getByTestId('prep-call')).toBeInViewport({ ratio: 1 });
+      await expect(page.getByTestId('prep-mail')).toBeInViewport({ ratio: 1 });
+      const href = await page.getByTestId('prep-mail').getAttribute('href');
+      expect(decodeURIComponent(href)).toContain(`Vizitas: ${s.name}`);
+      expect(decodeURIComponent(href)).toContain(`Paslauga: ${s.name}`);
+      if (isMobile) await expect(page.getByTestId('callbar-mail')).toHaveAttribute('href', href);
+    });
+  }
+
+  test('choosing another type by hand drops the old service', async ({ page }) => {
+    await page.goto('vizitas.html?tipas=dantys&paslauga=odontologija');
+    await expect(page.getByTestId('prep-service')).toContainText('Dantų priežiūra');
+    await page.locator('label[for="t-tyrimai"]').click();
+    await expect(page.getByTestId('prep-service')).toHaveCount(0);
+    expect(decodeURIComponent(await page.getByTestId('prep-mail').getAttribute('href'))).not.toContain('Paslauga:');
+    await expect(page).toHaveURL(/\?tipas=tyrimai$/);
+  });
+
+  test('a service that does not belong to the visit type, or an unknown one, is ignored', async ({ page }) => {
+    for (const q of ['tipas=dantys&paslauga=chirurgija', 'tipas=dantys&paslauga=%3Cb%3Ex']) {
+      await page.goto(`vizitas.html?${q}`);
+      await expect(page.getByTestId('prep-panel')).toContainText('Dantų valymas ar šalinimas');
+      await expect(page.getByTestId('prep-service')).toHaveCount(0);
+    }
+  });
+
+  test('phone: a tapped type brings its result into view', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'mobile only');
+    await page.goto('vizitas.html');
+    await page.locator('label[for="t-operacija"]').click();
+    await expect(page.locator('.prep-panel__title')).toHaveText('Operacija ar procedūra su anestezija');
+    await expect(page.locator('.prep-panel__title')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId('prep-call')).toBeInViewport({ ratio: 1 });
+    await page.getByRole('link', { name: 'Keisti vizito tipą' }).click();
+    await expect(page.locator('label[for="t-apziura"]')).toBeInViewport();
+  });
+});
+
+test.describe('urgent path stays separate from registration @urgent', () => {
+  test('urgent choice offers the phone only, also in the call bar', async ({ page }) => {
+    await page.goto('vizitas.html?tipas=skubu&paslauga=mazieji');
+    await expect(page.getByTestId('prep-urgent')).toBeVisible();
+    await expect(page.locator('a[href^="mailto:"]:visible').and(page.locator('main a, .callbar a'))).toHaveCount(0);
+  });
+
+  test('the urgent page carries no registration CTA', async ({ page }) => {
+    await page.goto('skubi-pagalba.html');
+    await expect(page.locator('main, .callbar').getByRole('link', { name: /Registruotis/ })).toHaveCount(0);
   });
 });

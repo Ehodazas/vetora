@@ -42,24 +42,53 @@ export function priceRows() {
   </section>`).join('');
 }
 
-export function prepPanel(id) {
+// The service a visitor came from; ignored unless it belongs to the chosen visit type.
+export const visitService = (id, serviceId) => SERVICES.find(s => s.id === serviceId && s.visit === id);
+
+// Pre-filled e-mail: an enquiry the visitor sends, not a booking. Urgent visits have none (phone only).
+export function prepMail(id, serviceId) {
   const v = PREP.find(p => p.id === id);
+  if (!v || v.urgent) return '';
+  const svcFor = visitService(id, serviceId);
+  const subject = svcFor ? `Vizitas: ${svcFor.name} (${v.label.toLowerCase()})` : `Vizitas: ${v.label}`;
+  const body = `Laba diena,\n\nnorėčiau užsiregistruoti vizitui: ${v.label.toLowerCase()}.\n${svcFor ? `Paslauga: ${svcFor.name}\n` : ''}Gyvūnas (rūšis, amžius):\nTinkamos dienos ir laikas:\nTelefonas:\n\nAčiū`;
+  return `mailto:${CLINIC.email}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}`;
+}
+
+// Registration button of a service section: opens the wizard on its result, with the service kept.
+export function serviceActions(id) {
+  const s = SERVICES.find(x => x.id === id);
+  const prices = id === 'mazieji' ? ['kainos.html?q=triu', 'Triušių ir graužikų kainos'] : [`kainos.html?k=${id}`, { profilaktika: 'Profilaktikos kainos', diagnostika: 'Diagnostikos kainos', chirurgija: 'Chirurgijos kainos', odontologija: 'Dantų priežiūros kainos' }[id]];
+  const to = `vizitas.html?tipas=${s.visit}&amp;paslauga=${s.id}`;
+  return `<div class="svc__more">
+        <p class="svc__register"><a class="btn btn--primary" href="${to}#registracija" data-testid="svc-register">${s.cta}</a><span class="cta-how">Telefonu arba el. paštu</span></p>
+        <p class="svc__links"><a href="${prices[0]}">${prices[1]}</a><a href="${to}#pasiruosimas">Kaip pasiruošti</a></p>
+      </div>`;
+}
+
+export function prepPanel(id, serviceId) {
+  const v = PREP.find(p => p.id === id);
+  const change = '<p class="prep-change"><a href="#vizito-tipas">Keisti vizito tipą</a></p>';
   if (v.urgent) {
     return `<div class="prep-urgent" data-testid="prep-urgent">
       <h2 class="prep-panel__title">Skubiu atveju nesiruoškite – skambinkite</h2>
       <p>Paskambinkite prieš atvykdami, kad gydytojas galėtų jūsų laukti. Darbo valandomis: <a class="prep-urgent__tel" href="${CLINIC.phoneHref}">${CLINIC.phone}</a> <span class="demo-tag">demonstracinis numeris, neveikia</span></p>
       <p><a href="skubi-pagalba.html">Kada skambinti nedelsiant ir ką daryti pakeliui</a></p>
+      ${change}
     </div>`;
   }
-  const subject = encodeURIComponent(`Vizitas: ${v.label}`);
-  const body = encodeURIComponent(`Laba diena,\n\nnorėčiau užsiregistruoti vizitui: ${v.label.toLowerCase()}.\nGyvūnas (rūšis, amžius):\nTinkamos dienos ir laikas:\nTelefonas:\n\nAčiū`);
+  const svcFor = visitService(id, serviceId);
   return `<h2 class="prep-panel__title">${v.label}</h2>
-    <p class="prep-panel__dur">${v.duration}</p>
-    <ol class="prep-steps">${v.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    ${svcFor ? `<p class="prep-panel__svc" data-testid="prep-service">Paslauga: <strong>${svcFor.name}</strong></p>` : ''}
+    <p class="prep-panel__dur">${svcFor?.visitNote || v.duration}</p>
     <div class="prep-actions">
       <a class="btn btn--primary" href="${CLINIC.phoneHref}" data-testid="prep-call">Skambinti</a>
-      <a class="btn btn--quiet" href="mailto:${CLINIC.email}?subject=${subject}&amp;body=${body}" data-testid="prep-mail">Rašyti el. laišką</a>
-    </div>`;
+      <a class="btn btn--quiet" href="${prepMail(id, serviceId)}" data-testid="prep-mail">Rašyti el. laišką</a>
+    </div>
+    <p class="cta-how">Vizito laiką suderinsite su registratūra.</p>
+    <h3 class="prep-panel__sub" id="pasiruosimas">Kaip pasiruošti</h3>
+    <ol class="prep-steps">${v.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    ${change}`;
 }
 
 export function hoursTable() {

@@ -1,9 +1,9 @@
 // Static build: src/pages/*.html + src/layout.html → *.html in the project root (GitHub Pages serves the root).
 // Page files start with a JSON comment: <!--{"title":"…","description":"…","nav":"kainos"}-->
-// Markers: <!--@explorer:animal:stage-->  <!--@prices-->  <!--@prep:id-->  <!--@hours-->  and {{phone}} {{phoneHref}} {{email}} {{address}} {{mapHref}}
+// Markers: <!--@explorer:animal:stage-->  <!--@prices-->  <!--@prep:id-->  <!--@hours-->  <!--@actions:service-->  and {{phone}} {{phoneHref}} {{email}} {{address}} {{mapHref}}
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { CLINIC } from '../js/data.js';
-import { explorerPanel, priceRows, prepPanel, hoursTable, servicesIndex } from '../js/render.js';
+import { explorerPanel, priceRows, prepPanel, hoursTable, servicesIndex, prepMail, serviceActions } from '../js/render.js';
 
 const layout = readFileSync('src/layout.html', 'utf8');
 const NAV = [
@@ -18,9 +18,15 @@ const fill = s => s
   .replace(/<!--@explorer:(\w+):(\w+)-->/g, (_, a, st) => explorerPanel(a, st))
   .replace(/<!--@prices-->/g, () => priceRows())
   .replace(/<!--@prep:(\w+)-->/g, (_, id) => prepPanel(id))
+  .replace(/<!--@actions:(\w+)-->/g, (_, id) => serviceActions(id))
   .replace(/<!--@hours-->/g, () => hoursTable())
   .replace(/<!--@services-index-->/g, () => servicesIndex())
   .replace(/\{\{(phone|phoneHref|email|address|mapHref)\}\}/g, (_, k) => CLINIC[k]);
+
+// Second call-bar action: planned visits register; the urgent page keeps its own wording; in the wizard it e-mails the chosen type.
+const barAction = f => f === 'vizitas.html' ? `<a class="callbar__prep" href="${prepMail('apziura')}" data-testid="callbar-mail">Rašyti el. laišką</a>`
+  : f === 'skubi-pagalba.html' ? '<a class="callbar__prep" href="vizitas.html">Pasiruošti vizitui</a>'
+  : '<a class="callbar__prep" href="vizitas.html" data-testid="callbar-register">Registruotis vizitui</a>';
 
 let count = 0;
 for (const f of readdirSync('src/pages').filter(n => n.endsWith('.html'))) {
@@ -34,6 +40,7 @@ for (const f of readdirSync('src/pages').filter(n => n.endsWith('.html'))) {
     .replace(/\{\{title\}\}/g, meta.title)
     .replace(/\{\{description\}\}/g, meta.description)
     .replace(/\{\{page\}\}/g, meta.nav || f.replace('.html', ''))
+    .replace('{{barAction}}', () => barAction(f))
     .replace('{{head}}', meta.head || '')
     .replace('{{content}}', raw.slice(m[0].length)));
   writeFileSync(f, html);

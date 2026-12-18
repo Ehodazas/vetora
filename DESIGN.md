@@ -4,7 +4,7 @@
 
 ## Business
 - Offer: independent small-animal clinic (dogs, cats, rabbits, rodents). City, address, phone, hours, prices, team = [DEMO] (hidden markers in source).
-- Goal: calls and visit enquiries. Primary CTA „Skambinti“ (phone-first, sticky on mobile); secondary „Pasiruošti vizitui“.
+- Goal: calls and visit enquiries. Primary CTA „Registruotis vizitui“ (planned visit → wizard → phone or e-mail enquiry; no online booking), „Skambinti“ always beside it (header / phone call bar). Urgent = phone only.
 - Audience: pet owners 25–60, mostly mobile, often anxious: is it urgent, what will it cost, who treats my pet, how to prepare.
 - Demo honesty: one visible notice on every page (clinic, phone, address and team are fictional). Urgent page and urgent strip say the number is not real and send real emergencies to a working local clinic. Team names are invented and never presented as real people.
 
@@ -15,9 +15,9 @@
 | Urgent care | strip on every page → skubi-pagalba.html: when to call immediately (general public guidance, no diagnosis), what to do on the way | static | @urgent |
 | Open-now status | „Atidaryta iki 20:00“ / „Uždaryta – atidarysime pirmadienį 8:00“ in Europe/Vilnius time | hours in js/data.js | @hours |
 | Life-line explorer (signature) | selection persisted in URL (?gyvunas=&etapas=); animal (šuo, katė, triušis ar graužikas) × stage (jauniklis, suaugęs, senjoras) → what preventive care that stage needs + links to paslaugos anchors | js/data.js, general guidance per WSAVA/AAHA, no symptoms | @explorer |
-| Services | one page, anchor nav (sticky on scroll), 5 sections | – | @services |
+| Services | one page, sticky sub-nav (edge fade while items remain; current item kept in view), 5 sections; each has „Registruotis …“ right after the lead → wizard result with the service kept, prices and „Kaip pasiruošti“ as text links | SERVICES.visit / cta in js/data.js | @services @cta |
 | Pricing | diacritic-insensitive search with Lithuanian stems + synonyms (skiepai→vakcina, čipas→mikroschema, operacija→chirurgija, kraujas, ultragarsas…), category chips, URL state (?q=&k=), empty state with phone; home „nuo“ prices computed from the list | js/data.js [DEMO] | @pricing |
-| Visit preparation | choose visit type → what to bring, how to prepare, how long; „Skambinti“ + „Rašyti“ (mailto with reason prefilled); urgent → phone only. No universal fasting rule: anaesthesia prep = „klinika nurodys individualiai“; rabbits/rodents flagged as not fasted unless told | js/data.js; sources listed on page | @prep |
+| Visit registration + preparation | choose visit type → „Skambinti“ / „Rašyti“ (mailto with type and service prefilled) above how long + what to bring. `?tipas=&paslauga=` opens on the result (`#registracija`, `#pasiruosimas`; phones always); service shown in sheet and e-mail, dropped when the type is changed by hand or does not match. Phones: a tapped type scrolls its result into view; call bar = Skambinti + e-mail for the chosen type. Urgent → phone only, also in the bar. No universal fasting rule: anaesthesia prep = „klinika nurodys individualiai“; rabbits/rodents not fasted unless told | js/data.js; sources listed on page | @prep |
 | FAQ | native details/summary, deep links | – | @faq |
 | Reduced motion | gate requires it | – | @reduced-motion |
 Removed by decision: vet filtering, lightbox gallery, printable checklists, map embed (→ „Atidaryti žemėlapyje“ link), booking.
@@ -31,6 +31,8 @@ Removed by decision: vet filtering, lightbox gallery, printable checklists, map 
 - [x] Demo notice visible on every page; urgent number clearly non-functional.
 - [x] No diagnosis wording; prep advice general and sourced.
 - [x] Works under a GitHub Pages sub-path (relative URLs only).
+- [x] 375×812, 390×844, 1440×900: H1, registration CTA and all stages in the first screen; services sub-nav ends ≤450px with the first registration button visible (@cta).
+- [x] Every service keeps its context to the sheet and e-mail, actions visible without scrolling (@prep).
 
 ## Brand
 - Attentive, calm, warm-hearted (never cute). Voice: „jūs“, plain, concrete; no slogans, no exclamation marks.
@@ -38,10 +40,10 @@ Removed by decision: vet filtering, lightbox gallery, printable checklists, map 
 ## Concept (original to this project)
 - Care almanac: the clinic follows an animal's whole life; the site is organised around that life line.
 - Signature: life-line explorer – one organic drawn line; stages sit on it and open the care for that stage. Service discovery starts from „who is your animal and how old“.
-- Hero: light; very large display H1 (cols 1–8), tall portrait photo on a sage field bleeding off the right edge, overlapping the H1's last line; species picker under the H1 starts the explorer; open-now status + phone beside it.
-- Home: hero (+ mobile links Paslaugos/Kainos; life line with Jauniklis/Suaugęs/Senjoras links straddles the photo bottom edge – signature visible in the first screen) → explorer → services index (prices from the list) → urgent block (dark forest, poster-style signs, persimmon phone) → team feature (statement + monogram trio) → preparation entry. Contacts live in top bar + footer only.
+- Hero: light; full-bleed photo (senior shepherd, hands only), very large H1 on its light wall, life line with three stage links across the lower part. Desktop: sub-line + „Registruotis vizitui“ at the right. Phones: no button on the photo – the call bar directly under it carries „Skambinti“ + „Registruotis vizitui“.
+- Home: hero → explorer → services index (named representative prices) → urgent block (dark forest, poster-style signs, persimmon phone) → team feature (work photos) → preparation entry. Contacts live in top bar + footer only.
 - Clinic page: large consultation photo + short intro → 4 visit steps → team profiles → clinic spaces (text list until interior photos).
-- Services: diagnostics uses a two-photo composition (ultragarsas + tyrimai); surgery and dental use a text-only layout until photos arrive.
+- Services: compact head (two-line H1, intro beside it) so sub-nav and the first registration button are in the first screen; diagnostics uses a two-photo composition (ultragarsas + tyrimai); surgery and dental use a text-only layout until photos arrive.
 - Registry: no dark full-bleed hero, no numbered chapters, no Manrope/Inter/serif pair. Deliberate overlap: cream + forest (brief); sage is the dominant field, cream cooler than past papers.
 
 ## Art direction
@@ -79,6 +81,7 @@ index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas
 1 urgent-care photo; interiors ×4, surgery, dental.
 
 ## Decisions log
+- 2026-12-18 – registration path: hero CTA (desktop) / relabelled call bar (phones), five service buttons, wizard actions moved above the steps, service context in URL + e-mail, urgent kept separate; services page head compacted. Lighthouse targets 90/95, median of 3 (scripts/lh.mjs). The local server now gzips text like GitHub Pages; the gate waits for a quiet CPU instead of a fixed pause. Home scored 88–89 because latin-ext fonts (ąčęėįšųūž) were not preloaded and text was laid out twice; fixed by preloading them and deferring layout of the lower home sections on phones (content-visibility, forced visible in shot.mjs) → gate median 96 (98/95/96), paslaugos 100.
 - 2026-12-06 – ≤400px: soft local cream glow under the hero heading (last line was over dark fur at 360×640); explorer copy grammar pass (puppy lead, sterilisation, senior dog, kitten vaccine, litter box, rabbit check-up).
 - 2026-12-06 – audit round: service cards show a named representative procedure (SERVICES.rep: vaccine, blood test, cat castration, dental cleaning, small-pet check) instead of the cheapest row; „čipas“ → „ženklinimas“; copy fixes (Daugumą … atliekame, rabbit fasting wording, after-hours sentence); explorer ends with next steps (prep, prices, call); narrow-phone pill spacing; short desktop screens show more of the dog's face.
 - 2026-11-29 – final touches: hero sub-line „Veterinarijos klinika Vilniuje. Profilaktika, tyrimai, operacijos ir dantų priežiūra.“; stage hints shortened (skiepai, čipas / apžiūra kasmet / kas pusmetį) so phone pills are two lines; „Klinikoje“ list sits under its heading in two columns on desktop.
@@ -95,5 +98,3 @@ index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas
 - 2026-11-28 – hero H1 includes rodents; mobile hero uses landscape photo (picture), desktop portrait with owner present.
 - 2026-11-28 – Pexels selection: 8 of 24 candidates used; rejected B&W, duplicates, mismatched look and identifiable people that would read as fictional staff. Unused converted files in _archive/ (ignored by GitHub Pages/Jekyll).
 - 2026-11-28 – 404 uses <base href="/vetora/">: assumes the GitHub repo is named vetora.
-- 2026-11-28 – scope simplified to 7 pages + 4 interactive features – quality over quantity.
-- 2026-11-28 – photos supplied by client later; placeholders until then.

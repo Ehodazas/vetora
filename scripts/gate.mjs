@@ -6,6 +6,7 @@
 import { spawnSync, spawn } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { cpus } from 'node:os';
 
 const final = process.argv.includes('--final');
 const cfg = JSON.parse(readFileSync('qa.config.json', 'utf8'));
@@ -71,6 +72,19 @@ function runTests(baseURL, extraEnv) {
   console.log(`Tests${baseURL ? ` (${baseURL})` : ''}: ${tests.filter(t => t.status === 'expected').length} passed, ${failed.length} failed, ${tests.filter(t => t.status === 'skipped').length} skipped`);
 }
 
+// Resolves once the CPU has been under 30 % for three one-second samples; gives up (and says so) after 60 s.
+async function cpuQuiet() {
+  const snap = () => cpus().reduce((s, c) => { const t = Object.values(c.times).reduce((x, y) => x + y, 0); return { idle: s.idle + c.times.idle, total: s.total + t }; }, { idle: 0, total: 0 });
+  let prev = snap(), quiet = 0, busy = 0;
+  for (let i = 0; i < 60 && quiet < 3; i++) {
+    await new Promise(r => setTimeout(r, 1000));
+    const now = snap();
+    busy = Math.round(100 * (1 - (now.idle - prev.idle) / (now.total - prev.total)));
+    prev = now; quiet = busy < 30 ? quiet + 1 : 0;
+  }
+  if (quiet < 3) console.log(`Note: CPU still ${busy} % busy before Lighthouse; performance may read low.`);
+}
+
 function checkTestEmail() {
   const email = process.env.QA_TEST_EMAIL || '';
   const i = cfg.integration || {};
@@ -120,8 +134,7 @@ if (!final) {
         runTests(home, integrationOk ? { INTEGRATION: '1' } : {});
         const pages = client ? cfg.pages : cfg.pages.slice(0, 1);
         const urls = pages.map(p => urlFor(cfg.preview.url, p));
-        // Let the test browsers shut down first: measuring on a still-busy CPU inflates Total Blocking Time.
-        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 8000);
+        await cpuQuiet(); // measuring on a CPU still busy with test browsers inflates Total Blocking Time
         const lh = sh(`node scripts/lh.mjs ${urls.map(u => `"${u}"`).join(' ')}`); process.stdout.write(lh.stdout);
         if (lh.status !== 0) blockers.push('Lighthouse (mobile, production) below thresholds or failed');
         if (client) {
