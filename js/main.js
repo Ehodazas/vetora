@@ -1,6 +1,6 @@
 // VETORA site behaviour. Each feature initialises only when its markup exists.
 import { CARE, PRICES, PRICE_SYNONYMS } from './data.js';
-import { explorerPanel, prepPanel, openStatus } from './render.js';
+import { explorerPanel, prepPanel, prepMail, visitService, openStatus } from './render.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -149,11 +149,23 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 (() => {
   const links = $$('.subnav a');
   if (!links.length || !('IntersectionObserver' in window)) return;
+  const list = $('.subnav ul');
+  const cue = () => list.classList.toggle('has-more', list.scrollLeft + list.clientWidth < list.scrollWidth - 4); // edge fade while items remain
+  list.addEventListener('scroll', cue, { passive: true }); addEventListener('resize', cue); document.fonts?.ready.then(cue); cue();
   const byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
   const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { links.forEach(l => l.removeAttribute('aria-current')); byId[e.target.id]?.setAttribute('aria-current', 'true'); }
+    if (!e.isIntersecting) return;
+    links.forEach(l => l.removeAttribute('aria-current'));
+    const cur = byId[e.target.id];
+    cur?.setAttribute('aria-current', 'true');
+    if (cur && list.scrollWidth > list.clientWidth) list.scrollTo({ left: cur.offsetLeft - 48, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
   }), { rootMargin: '-40% 0px -55% 0px' });
   $$('.svc[id]').forEach(s => io.observe(s));
+  // Back at the top no section is in view: clear the mark and return the list to its start.
+  addEventListener('scroll', () => {
+    if (scrollY > 40 || !$('.subnav a[aria-current]')) return;
+    links.forEach(l => l.removeAttribute('aria-current')); list.scrollTo({ left: 0 });
+  }, { passive: true });
 })();
 
 // Pricing: diacritic-insensitive search with Lithuanian stems and synonyms + category filter, state in the URL
@@ -220,13 +232,41 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
     marker.style.height = `${label.offsetHeight}px`;
     marker.classList.toggle('is-urgent', input.value === 'skubu');
   };
-  const render = () => { panel.innerHTML = prepPanel($('input[name="tipas"]:checked', root).value); place(); };
+  const type = () => $('input[name="tipas"]:checked', root).value;
+  let service = params.get('paslauga'); // where the visitor came from; kept only while it matches the visit type
+  const barMail = $('[data-testid="callbar-mail"]');
+  const phone = matchMedia('(max-width: 1023px)');
+  const render = () => {
+    const id = type();
+    if (!visitService(id, service)) service = null;
+    panel.innerHTML = prepPanel(id, service);
+    if (barMail) { // call bar: same e-mail as the sheet; urgent = phone only
+      const mail = prepMail(id, service).replace(/&amp;/g, '&');
+      barMail.hidden = !mail;
+      if (mail) barMail.href = mail;
+    }
+    place();
+  };
   root.addEventListener('change', () => {
+    service = null; // a type chosen by hand replaces the service context
     render();
-    history.replaceState(null, '', `?tipas=${$('input[name="tipas"]:checked', root).value}`);
+    history.replaceState(null, '', `?tipas=${type()}`);
+  });
+  // Phones: the sheet sits below the list, so a tapped choice (not arrow keys) brings it into view.
+  $('.prep-types', root).addEventListener('click', e => {
+    if (!phone.matches || !e.target.closest('label')) return;
+    requestAnimationFrame(() => panel.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
   });
   addEventListener('resize', place);
   if (pick) render(); else place();
+  // Links that arrive with a chosen type open on the result (#registracija / #pasiruosimas; phones always).
+  const anchor = location.hash && document.getElementById(location.hash.slice(1));
+  const target = anchor && root.contains(anchor) ? anchor : pick && phone.matches ? panel : null;
+  if (target && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    const land = () => target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    land();
+    document.fonts?.ready.then(() => { if (scrollY) land(); }); // font swap may move the sheet
+  }
   requestAnimationFrame(() => marker.classList.add('is-ready')); // no slide on first paint
 })();
 

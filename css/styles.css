@@ -705,3 +705,51 @@ mark { background: var(--sage); color: inherit; padding: 0 0.1em; }
     background: radial-gradient(ellipse 95% 40% at 26% 56%, rgb(243 241 231 / .9) 0%, rgb(243 241 231 / .72) 38%, rgb(243 241 231 / .3) 68%, rgb(243 241 231 / 0) 92%),
                 radial-gradient(ellipse 75% 70% at 22% 40%, rgb(243 241 231 / .72), rgb(243 241 231 / 0) 72%); }
 }
+
+/* ===== Registration path (2026-12-18) ===== */
+.cta-how { font-size: var(--step--1); color: var(--forest-2); }
+/* Hero: planned-visit CTA beside the heading on desktop; phones use the call bar, the photo stays clear */
+.hero__cta { display: none; }
+@media (min-width: 1024px) {
+  .hero__cta { display: grid; justify-items: start; gap: var(--space-2); margin-top: var(--space-4); }
+  .hero__cta .cta-how { color: var(--forest); }
+}
+/* Services: registration right after the lead, prices and preparation as text links */
+.svc__more { display: grid; gap: var(--space-2); justify-items: start; }
+.svc__register { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.svc__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.svc__links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+/* Services page head: two-line heading, intro beside it, sub-navigation and first service in the first screen */
+.page-head--svc { padding-block: var(--space-5) var(--space-3); }
+.page-head--svc .page-head__title { max-width: 22ch; font-size: clamp(2.25rem, 1.3rem + 4vw, 4.6rem); }
+.page-head--svc .page-head__intro { margin-top: var(--space-3); }
+.subnav + .svc { padding-top: var(--space-6); }
+.subnav ul { position: relative; }
+.subnav ul.has-more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent); }
+@media (min-width: 1024px) {
+  .page-head--svc { display: grid; grid-template-columns: 8fr 4fr; column-gap: var(--space-7); align-items: end; padding-block: var(--space-7) var(--space-5); }
+  .page-head--svc .page-head__title { font-size: clamp(2.9rem, 4.6vw, 4.25rem); }
+  .page-head--svc .page-head__intro { margin: 0 0 0.4rem; }
+  .subnav + .svc { padding-top: var(--space-7); }
+}
+/* Wizard sheet: actions before the steps */
+.prep-panel { scroll-margin-top: 0.5rem; }
+.prep-types { scroll-margin-top: 0.5rem; }
+.prep-panel__svc { margin-top: var(--space-3); }
+.prep-actions { margin-top: var(--space-5); }
+.prep-panel .cta-how { margin-top: var(--space-3); }
+.prep-panel__sub { margin-top: var(--space-6); font-size: var(--step-1); scroll-margin-top: 0.5rem; }
+.prep-panel__sub + .prep-steps { margin-top: var(--space-4); }
+.prep-change { margin-top: var(--space-5); }
+.prep-change a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+@media (min-width: 1024px) { .prep-change { display: none; } }
+.callbar__prep[hidden] { display: none; }
+.callbar:has(.callbar__prep[hidden]) { grid-template-columns: 1fr; }
+/* Small desktops: shorter sub-line block, so the CTA note stays on the wall, not on the glove */
+@media (min-width: 1024px) and (max-width: 1199px) { .hero__sub { font-size: var(--step-0); } .hero__cta { gap: var(--space-1); margin-top: var(--space-3); } }
+/* Text on the hero photo: darkest forest, so it holds 4.5:1 over the cabinet's shadow too */
+@media (min-width: 1024px) { .hero__sub, .hero__cta .cta-how { color: #142a21; } }
+/* Narrow phones: both wizard actions stay on one row */
+@media (max-width: 389px) { .prep-actions { gap: var(--space-2); } .prep-actions .btn { padding-inline: 1rem; } }
+/* Speed on phones: home sections after the explorer are laid out when they approach the viewport (shot.mjs forces them visible) */
+@media (max-width: 1023px) { main > .explorer ~ section { content-visibility: auto; contain-intrinsic-size: auto 900px; } }

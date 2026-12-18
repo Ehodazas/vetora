@@ -13,6 +13,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="preload" as="image" href="assets/img/hero-senjoras-800.webp" imagesrcset="assets/img/hero-senjoras-480.webp 480w, assets/img/hero-senjoras-800.webp 800w, assets/img/hero-senjoras-1200.webp 1200w, assets/img/hero-senjoras-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 </head>
@@ -58,6 +60,7 @@
   </div>
   <div class="hero__text">
     <p class="hero__sub">Veterinarijos klinika Vilniuje. Profilaktika, tyrimai, operacijos ir dantų priežiūra.</p>
+    <p class="hero__cta"><a class="btn btn--primary" href="vizitas.html" data-testid="hero-cta">Registruotis vizitui</a><span class="cta-how">Telefonu arba el. paštu</span></p>
   </div>
 </section>
 
@@ -228,7 +231,7 @@
 </footer>
 <nav class="callbar" aria-label="Greiti veiksmai">
   <a class="callbar__call" href="tel:+37060000000" data-testid="callbar-call">Skambinti</a>
-  <a class="callbar__prep" href="vizitas.html">Pasiruošti vizitui</a>
+  <a class="callbar__prep" href="vizitas.html" data-testid="callbar-register">Registruotis vizitui</a>
 </nav>
 <script type="module" src="js/main.js"></script>
 </body>
