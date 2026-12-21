@@ -5,16 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paslaugos – profilaktika, tyrimai, chirurgija | VETORA</title>
 <meta name="description" content="Profilaktika ir vakcinacija, diagnostika, chirurgija, dantų priežiūra ir triušių bei graužikų gydymas: kas vyksta per vizitą ir kiek tai kainuoja.">
-<meta name="theme-color" content="#1E3A2F">
+<meta name="theme-color" content="#243B53">
 <meta property="og:title" content="Paslaugos – profilaktika, tyrimai, chirurgija | VETORA">
 <meta property="og:description" content="Profilaktika ir vakcinacija, diagnostika, chirurgija, dantų priežiūra ir triušių bei graužikų gydymas: kas vyksta per vizitą ir kiek tai kainuoja.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="lt_LT">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/bricolage-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/atkinson-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 
 </head>
@@ -38,9 +36,9 @@
       <span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__label">Meniu</span>
     </button>
     <nav class="nav" id="meniu" aria-label="Pagrindinis meniu" data-testid="nav-menu">
-      <ul class="nav__list" role="list"><li><a href="paslaugos.html" aria-current="page">Paslaugos</a></li><li><a href="kainos.html">Kainos</a></li><li><a href="vizitas.html">Pasiruošimas vizitui</a></li><li><a href="klinika.html">Klinika ir komanda</a></li><li><a href="kontaktai.html">Kontaktai</a></li></ul>
+      <ul class="nav__list" role="list"><li><a href="paslaugos.html" aria-current="page">Paslaugos</a></li><li><a href="kainos.html">Kainos</a></li><li><a href="klinika.html">Apie kliniką</a></li><li><a href="vizitas.html">Registracija</a></li><li><a href="kontaktai.html">Kontaktai</a></li></ul>
     </nav>
-    <a class="btn btn--primary site-header__call" href="tel:+37060000000">Skambinti</a>
+    <a class="btn btn--primary site-header__call" href="kontaktai.html">Susisiekti</a>
   </div>
 </header>
 <main id="turinys" tabindex="-1">
@@ -49,7 +47,7 @@
   <p class="page-head__intro">Jei nežinote, kurios paslaugos reikia, paskambinkite – patarsime.</p>
 </header>
 
-<nav class="subnav" aria-label="Paslaugų sąrašas">
+<nav class="subnav scroll-cue" aria-label="Paslaugų sąrašas">
   <ul class="wrap" role="list">
     <li><a href="#profilaktika">Profilaktika</a></li>
     <li><a href="#diagnostika">Diagnostika</a></li>
@@ -84,7 +82,7 @@
     <div class="diag-text">
       <div>
         <h2 class="svc__title" id="h-diagnostika">Diagnostika</h2>
-        <p class="lead svc__lead">Kai apžiūros nepakanka, tyrimai parodo, kas vyksta organizme. Daugumą jų atliekame klinikoje.</p>
+        <p class="lead svc__lead">Kai diagnozei nustatyti apžiūros nepakanka, skiriame tyrimus. Daugumą jų atliekame klinikoje.</p>
       <div class="svc__more">
         <p class="svc__register"><a class="btn btn--primary" href="vizitas.html?tipas=tyrimai&amp;paslauga=diagnostika#registracija" data-testid="svc-register">Registruotis tyrimams</a><span class="cta-how">Telefonu arba el. paštu</span></p>
         <p class="svc__links"><a href="kainos.html?k=diagnostika">Diagnostikos kainos</a><a href="vizitas.html?tipas=tyrimai&amp;paslauga=diagnostika#pasiruosimas">Kaip pasiruošti</a></p>
@@ -107,7 +105,7 @@
   <div class="wrap svc__grid">
     <div>
       <h2 class="svc__title" id="h-chirurgija">Chirurgija</h2>
-      <p class="lead svc__lead">Planines operacijas atliekame suderinę laiką iš anksto, kad galėtumėte ramiai pasiruošti.</p>
+      <p class="lead svc__lead">Planines operacijas atliekame iš anksto suderintu laiku.</p>
       <div class="svc__more">
         <p class="svc__register"><a class="btn btn--primary" href="vizitas.html?tipas=operacija&amp;paslauga=chirurgija#registracija" data-testid="svc-register">Registruotis dėl operacijos</a><span class="cta-how">Telefonu arba el. paštu</span></p>
         <p class="svc__links"><a href="kainos.html?k=chirurgija">Chirurgijos kainos</a><a href="vizitas.html?tipas=operacija&amp;paslauga=chirurgija#pasiruosimas">Kaip pasiruošti</a></p>
@@ -143,7 +141,7 @@
   <div class="wrap svc__grid">
     <div>
       <h2 class="svc__title" id="h-mazieji">Triušiai ir graužikai</h2>
-      <p class="lead svc__lead">Triušiai, jūrų kiaulytės, žiurkėnai ir šinšilos turi savitų poreikių: jų dantys auga visą gyvenimą, o virškinimas jautrus mitybos pokyčiams.</p>
+      <p class="lead svc__lead">Triušių, jūrų kiaulyčių, žiurkėnų ir šinšilų dantys auga visą gyvenimą, o virškinimas jautrus mitybos pokyčiams.</p>
       <div class="svc__more">
         <p class="svc__register"><a class="btn btn--primary" href="vizitas.html?tipas=apziura&amp;paslauga=mazieji#registracija" data-testid="svc-register">Registruotis su triušiu ar graužiku</a><span class="cta-how">Telefonu arba el. paštu</span></p>
         <p class="svc__links"><a href="kainos.html?q=triu">Triušių ir graužikų kainos</a><a href="vizitas.html?tipas=apziura&amp;paslauga=mazieji#pasiruosimas">Kaip pasiruošti</a></p>

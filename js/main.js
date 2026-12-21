@@ -1,6 +1,6 @@
 // VETORA site behaviour. Each feature initialises only when its markup exists.
 import { CARE, PRICES, PRICE_SYNONYMS } from './data.js';
-import { explorerPanel, prepPanel, prepMail, visitService, openStatus } from './render.js';
+import { explorerPanel, prepPanel, regCard, prepMail, visitService, openStatus } from './render.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -150,8 +150,6 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   const links = $$('.subnav a');
   if (!links.length || !('IntersectionObserver' in window)) return;
   const list = $('.subnav ul');
-  const cue = () => list.classList.toggle('has-more', list.scrollLeft + list.clientWidth < list.scrollWidth - 4); // edge fade while items remain
-  list.addEventListener('scroll', cue, { passive: true }); addEventListener('resize', cue); document.fonts?.ready.then(cue); cue();
   const byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
@@ -219,12 +217,13 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   const root = $('[data-prep]');
   if (!root) return;
   const panel = $('[data-prep-panel]', root);
+  const card = $('[data-reg-card]', root);
   const seg = $('.prep-types .seg', root);
   const marker = document.createElement('span');
   marker.className = 'prep-marker'; marker.setAttribute('aria-hidden', 'true');
   seg.prepend(marker); seg.classList.add('has-marker');
   const pick = params.get('tipas');
-  if (pick && $(`#t-${pick}`, root)) $(`#t-${pick}`, root).checked = true;
+  if (pick && $(`#t-${CSS.escape(pick)}`, root)) $(`#t-${CSS.escape(pick)}`, root).checked = true;
   const place = () => {
     const input = $('input[name="tipas"]:checked', root);
     const label = $(`label[for="${input.id}"]`, root);
@@ -239,8 +238,9 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   const render = () => {
     const id = type();
     if (!visitService(id, service)) service = null;
-    panel.innerHTML = prepPanel(id, service);
-    if (barMail) { // call bar: same e-mail as the sheet; urgent = phone only
+    card.innerHTML = regCard(id, service);
+    panel.innerHTML = prepPanel(id);
+    if (barMail) { // call bar: same e-mail as the card; urgent = phone only
       const mail = prepMail(id, service).replace(/&amp;/g, '&');
       barMail.hidden = !mail;
       if (mail) barMail.href = mail;
@@ -252,16 +252,16 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
     render();
     history.replaceState(null, '', `?tipas=${type()}`);
   });
-  // Phones: the sheet sits below the list, so a tapped choice (not arrow keys) brings it into view.
+  // Phones: preparation sits below the list, so a tapped choice (not arrow keys) brings it into view; the call bar then carries both actions.
   $('.prep-types', root).addEventListener('click', e => {
     if (!phone.matches || !e.target.closest('label')) return;
     requestAnimationFrame(() => panel.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
   });
   addEventListener('resize', place);
   if (pick) render(); else place();
-  // Links that arrive with a chosen type open on the result (#registracija / #pasiruosimas; phones always).
+  // #registracija opens on the card, #pasiruosimas on the preparation (their content is rendered here, so land again after it).
   const anchor = location.hash && document.getElementById(location.hash.slice(1));
-  const target = anchor && root.contains(anchor) ? anchor : pick && phone.matches ? panel : null;
+  const target = anchor && root.contains(anchor) ? anchor : null;
   if (target && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
     const land = () => target.scrollIntoView({ block: 'start', behavior: 'instant' });
     land();
@@ -291,3 +291,17 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   }), { threshold: 0.2 });
   els.forEach(el => io.observe(el));
 })();
+
+// Call bar (phones) steps aside while the page's own registration buttons are on screen.
+(() => {
+  const bar = $('.callbar'), own = $('[data-own-actions]');
+  if (!bar || !own || !('IntersectionObserver' in window)) return;
+  const state = own.dataset.ownActions === 'register' ? 'is-call' : 'is-away'; // hero without a phone button keeps the call in the bar
+  new IntersectionObserver(([e]) => bar.classList.toggle(state, e.isIntersecting), { rootMargin: '-64px 0px 0px 0px' }).observe(own);
+})();
+
+// Lists that scroll sideways on phones: while items remain, fade the edge and show a chevron (CSS .has-more).
+$$('.scroll-cue > :first-child').forEach(list => {
+  const cue = () => list.classList.toggle('has-more', list.scrollLeft + list.clientWidth < list.scrollWidth - 4);
+  list.addEventListener('scroll', cue, { passive: true }); addEventListener('resize', cue); document.fonts?.ready.then(cue); cue();
+});
