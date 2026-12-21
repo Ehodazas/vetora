@@ -2,6 +2,11 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- [DEMO] fictional clinic: open by direct link, kept out of search results; remove both for a real clinic -->
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Klinika ir gydytojai | VETORA</title>
 <meta name="description" content="Susipažinkite su VETORA gydytojais ir klinika: kas gydys jūsų augintinį, kokiose srityse jie dirba ir kaip vyksta vizitas.">
@@ -133,7 +138,7 @@
     <div>
       <h2 class="site-footer__h">Kontaktai</h2>
       <!-- [DEMO] contacts -->
-      <p><a href="tel:+37060000000">+370 600 00000</a><br><a href="mailto:registratura@vetora.example">registratura@vetora.example</a><br>Pavyzdinė g. 12, Vilnius</p>
+      <p><a href="#demo-skambutis">+370 000 00000</a><br><a href="mailto:registratura@vetora.example">registratura@vetora.example</a><br>Pavyzdinė g. 12, Vilnius</p>
     </div>
     <div>
       <h2 class="site-footer__h">Darbo laikas</h2>
@@ -146,9 +151,17 @@
   <p class="wrap site-footer__demo">Demonstracinė svetainė. Tikru skubiu atveju kreipkitės į artimiausią veikiančią veterinarijos kliniką.</p>
 </footer>
 <nav class="callbar" aria-label="Greiti veiksmai">
-  <a class="callbar__call" href="tel:+37060000000" data-testid="callbar-call">Skambinti</a>
+  <a class="callbar__call" href="#demo-skambutis" data-testid="callbar-call">Skambinti</a>
   <a class="callbar__prep" href="vizitas.html" data-testid="callbar-register">Registruotis vizitui</a>
 </nav>
+<dialog class="demo-call" id="demo-skambutis" aria-labelledby="demo-call-title">
+  <form method="dialog">
+    <h2 class="demo-call__title" id="demo-call-title">Skambutis neatliekamas</h2>
+    <p>VETORA – demonstracinė klinika, jos telefono numeris išgalvotas.</p>
+    <p><strong>Jei gyvūnui reikia pagalbos dabar,</strong> skambinkite savo veterinarijos klinikai arba artimiausiai budinčiai klinikai.</p>
+    <button class="btn btn--primary" type="submit" autofocus>Supratau</button>
+  </form>
+</dialog>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

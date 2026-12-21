@@ -1,10 +1,13 @@
 // VETORA site behaviour. Each feature initialises only when its markup exists.
-import { CARE, PRICES, PRICE_SYNONYMS } from './data.js';
+import { CARE, HOURS, PREP, SERVICES, PRICES, PRICE_SYNONYMS } from './data.js';
 import { explorerPanel, prepPanel, regCard, prepMail, visitService, openStatus, hoursText, upcomingExceptions } from './render.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const params = new URLSearchParams(location.search);
+// URL input is never trusted: a parameter counts only if it is on the list; a broken #fragment is simply no fragment.
+const allowed = (name, list) => { const v = params.get(name); return list.includes(v) ? v : null; };
+const hashTarget = () => { try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return null; } };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
@@ -21,19 +24,27 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
 // Open-now status + today's row
 (() => {
+  const set = (el, text) => { if (el.textContent !== text) el.textContent = text; };
   const show = () => {
     const s = openStatus();
-    $$('[data-open-status]').forEach(el => { el.textContent = s.text; el.dataset.state = s.open ? 'open' : 'closed'; el.classList.add('status'); });
+    $$('[data-open-status]').forEach(el => { set(el, s.text); el.dataset.state = s.open ? 'open' : 'closed'; el.classList.add('status'); });
     $$('.hours tr').forEach(tr => {
       const now = tr.dataset.day === String(s.today.day);
       tr.classList.toggle('is-today', now);
-      if (now && s.today.exception) $('td', tr).textContent = hoursText(s.today);
+      set($('td', tr), hoursText(now ? s.today : HOURS.find(h => String(h.day) === tr.dataset.day))); // back to the usual hours once the holiday is over
     });
     const soon = upcomingExceptions();
-    $$('[data-holiday-hours]').forEach(el => { el.hidden = !soon.length; if (soon.length) el.textContent = `Pakeistas darbo laikas: ${soon.map(t => t[0].toLowerCase() + t.slice(1)).join('; ')}.`; });
+    $$('[data-holiday-hours]').forEach(el => { el.hidden = !soon.length; if (soon.length) set(el, `Pakeistas darbo laikas: ${soon.map(t => t[0].toLowerCase() + t.slice(1)).join('; ')}.`); });
   };
-  show();
+  (function tick() { show(); setTimeout(tick, 60000 - Date.now() % 60000); })(); // on every full minute
   document.addEventListener('visibilitychange', () => { if (!document.hidden) show(); }); // a tab left open overnight
+})();
+
+// [DEMO] Call links open the notice instead of the dialler; closing it returns the focus to the link.
+(() => {
+  const box = $('#demo-skambutis');
+  if (!box?.showModal) return;
+  document.addEventListener('click', e => { if (e.target.closest('a[href="#demo-skambutis"]')) { e.preventDefault(); box.showModal(); } });
 })();
 
 // Life-line explorer – signature interaction.
@@ -108,11 +119,11 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   };
   const persist = () => { const { a, s } = state(); history.replaceState(null, '', `?gyvunas=${a}&etapas=${s}${location.hash}`); };
   const choose = (animal, stage) => {
-    if (animal && CARE[animal]) $(`#a-${animal}`, root).checked = true;
-    if (stage && CARE.suo[stage]) $(`#s-${stage}`, root).checked = true;
+    if (animal) $(`#a-${animal}`, root).checked = true;
+    if (stage) $(`#s-${stage}`, root).checked = true;
   };
   root.addEventListener('change', () => { render(); persist(); });
-  choose(params.get('gyvunas'), params.get('etapas'));
+  choose(allowed('gyvunas', Object.keys(CARE)), allowed('etapas', Object.keys(CARE.suo)));
   render(false);
   $$('a[data-animal], a[data-stage]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
@@ -195,7 +206,7 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
     return [...out];
   };
   rows.forEach(r => { r.dataset.search = norm($('.price-row__name', r).textContent); }); // name only: the prep link text must not match searches
-  let cat = buttons.some(b => b.dataset.cat === params.get('k')) ? params.get('k') : 'visos';
+  let cat = allowed('k', buttons.map(b => b.dataset.cat)) || 'visos';
   const matches = (r, words) => words.every(w => alternatives(w).some(x => x.startsWith('k:') ? r.dataset.cat === x.slice(2) : r.dataset.search.includes(x)));
   const apply = () => {
     const words = norm(input.value.trim()).split(/[\s,]+/).filter(Boolean);
@@ -213,7 +224,7 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
     if (cat !== 'visos') u.set('k', cat);
     history.replaceState(null, '', u.toString() ? `?${u}` : location.pathname);
   };
-  input.value = params.get('q') || '';
+  input.value = (params.get('q') || '').slice(0, 80);
   input.addEventListener('input', apply);
   buttons.forEach(b => b.addEventListener('click', () => { cat = b.dataset.cat; apply(); }));
   root.addEventListener('submit', e => e.preventDefault());
@@ -231,8 +242,8 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   const marker = document.createElement('span');
   marker.className = 'prep-marker'; marker.setAttribute('aria-hidden', 'true');
   seg.prepend(marker); seg.classList.add('has-marker');
-  const pick = params.get('tipas');
-  if (pick && $(`#t-${CSS.escape(pick)}`, root)) $(`#t-${CSS.escape(pick)}`, root).checked = true;
+  const pick = allowed('tipas', PREP.map(p => p.id));
+  if (pick) $(`#t-${pick}`, root).checked = true;
   const place = () => {
     const input = $('input[name="tipas"]:checked', root);
     const label = $(`label[for="${input.id}"]`, root);
@@ -241,7 +252,7 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
     marker.classList.toggle('is-urgent', input.value === 'skubu');
   };
   const type = () => $('input[name="tipas"]:checked', root).value;
-  let service = params.get('paslauga'); // where the visitor came from; kept only while it matches the visit type
+  let service = allowed('paslauga', SERVICES.map(s => s.id)); // where the visitor came from; kept only while it matches the visit type
   const barMail = $('[data-testid="callbar-mail"]');
   const phone = matchMedia('(max-width: 1023px)');
   const render = () => {
@@ -269,7 +280,7 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   addEventListener('resize', place);
   if (pick) render(); else place();
   // #registracija opens on the card, #pasiruosimas on the preparation (their content is rendered here, so land again after it).
-  const anchor = location.hash && document.getElementById(location.hash.slice(1));
+  const anchor = hashTarget();
   const target = anchor && root.contains(anchor) ? anchor : null;
   if (target && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
     const land = () => target.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -281,7 +292,7 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
 // FAQ: open the answer named in the URL hash
 (() => {
-  const open = () => { const d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
+  const open = () => { const d = hashTarget(); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
   open(); addEventListener('hashchange', open);
 })();
 

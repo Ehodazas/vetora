@@ -181,7 +181,16 @@ body { min-height: 100svh; display: flex; flex-direction: column; } main { flex:
 .svc-row__name { font: 700 var(--step-3)/1.08 var(--font-display); }
 .svc-row__short { color: var(--navy-2); }
 .svc-row__from { font-weight: 700; }
-.svc-row a:hover .svc-row__name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+/* Hover and keyboard focus: a copper line draws along the row and the name moves 6 px, 200 ms */
+.svc-row a { position: relative; }
+.svc-row a::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--copper); transform: scaleX(0); transform-origin: left; }
+.svc-row a:focus-visible::after { transform: none; }
+@media (hover: hover) { .svc-row a:hover::after { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .svc-row a::after, .svc-row__name { transition: transform .2s var(--ease-out); }
+  .svc-row a:focus-visible .svc-row__name { transform: translateX(6px); }
+  @media (hover: hover) { .svc-row a:hover .svc-row__name { transform: translateX(6px); } }
+}
 .svc-peek { display: none; }
 @media (min-width: 1024px) {
   .services-home { display: grid; grid-template-columns: 8fr 4fr; gap: var(--space-6); align-items: start; }
@@ -684,3 +693,17 @@ div.scroll-cue { position: relative; min-width: 0; }
 .svc__photo, .diag-photos__main, .diag-photos__side { position: relative; }
 .svc-peek .photo-tag { z-index: 9999; } /* above the previews, which stack upwards as they change */
 @media (max-width: 767px) { .photo-tag__more { display: none; } }
+
+/* Preview crops (kept here: the content security policy allows no inline styles) */
+.svc-peek img[src*="kates-apziura"] { object-position: 56% 50%; }
+.svc-peek img[src*="echoskopija"] { object-position: 65% 50%; }
+.svc-peek img[src*="operacine"] { object-position: 33% 50%; }
+.svc-peek img[src*="dantu-apziura"] { object-position: 40% 50%; }
+.svc-peek img[src*="triusio-patikra"] { object-position: 42% 50%; }
+/* [DEMO] Notice instead of a phone call */
+.demo-call { width: min(100% - 2rem, 28rem); padding: var(--space-5); border: 0; border-radius: var(--radius); background: var(--white); color: var(--navy); }
+.demo-call::backdrop { background: rgb(36 59 83 / .6); }
+.demo-call:target:not([open]) { display: block; position: fixed; inset: 0; margin: auto; height: fit-content; z-index: 60; }
+.demo-call__title { font-size: var(--step-3); }
+.demo-call p { margin-top: var(--space-3); }
+.demo-call .btn { margin-top: var(--space-5); width: 100%; }

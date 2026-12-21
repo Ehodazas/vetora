@@ -173,6 +173,6 @@ export function servicesIndex() {
     const i = photos.indexOf(s.photo);
     return `<li class="svc-row"><a href="paslaugos.html#${s.id}"${i >= 0 ? ` data-peek="${i}"` : ''}><span class="svc-row__name">${s.name}</span><span class="svc-row__short">${s.short}</span><span class="svc-row__from"><span data-testid="svc-from" data-service="${s.id}">${repRow(s.id).p}</span><span class="svc-row__what">${repRow(s.id).n.replace(/ \(.*\)$/, '').replace(/^./, c => c.toLowerCase())}</span></span></a></li>`;
   }).join('\n');
-  const imgs = photos.map(p => `<img src="assets/img/${p}-800.webp"${(pos => pos ? ` style="object-position: ${pos}"` : '')(SERVICES.find(s => s.photo === p).photoPos)} width="1200" height="800" alt="" loading="lazy">`).join('\n');
+  const imgs = photos.map(p => `<img src="assets/img/${p}-800.webp" width="1200" height="800" alt="" loading="lazy">`).join('\n');
   return `<ul class="svc-index" role="list" data-svc-index>\n${rows}\n</ul>\n<div class="svc-peek" aria-hidden="true">\n${imgs}\n<span class="photo-tag">Iliustracinė nuotrauka</span>\n</div>`;
 }

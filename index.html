@@ -2,6 +2,11 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- [DEMO] fictional clinic: open by direct link, kept out of search results; remove both for a real clinic -->
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VETORA – veterinarijos klinika Vilniuje</title>
 <meta name="description" content="Profilaktika, tyrimai, operacijos ir dantų priežiūra šunims, katėms, triušiams ir graužikams. Sužinokite, ko augintiniui reikia jo amžiuje.">
@@ -66,11 +71,11 @@
 <li class="svc-row"><a href="paslaugos.html#mazieji" data-peek="4"><span class="svc-row__name">Triušiai ir graužikai</span><span class="svc-row__short">Apžiūros, vakcinacija, dantų trumpinimas</span><span class="svc-row__from"><span data-testid="svc-from" data-service="mazieji">30 €</span><span class="svc-row__what">triušio ar graužiko apžiūra</span></span></a></li>
 </ul>
 <div class="svc-peek" aria-hidden="true">
-<img src="assets/img/kates-apziura-800.webp" style="object-position: 56% 50%" width="1200" height="800" alt="" loading="lazy">
-<img src="assets/img/echoskopija-800.webp" style="object-position: 65% 50%" width="1200" height="800" alt="" loading="lazy">
-<img src="assets/img/operacine-800.webp" style="object-position: 33% 50%" width="1200" height="800" alt="" loading="lazy">
-<img src="assets/img/dantu-apziura-800.webp" style="object-position: 40% 50%" width="1200" height="800" alt="" loading="lazy">
-<img src="assets/img/triusio-patikra-800.webp" style="object-position: 42% 50%" width="1200" height="800" alt="" loading="lazy">
+<img src="assets/img/kates-apziura-800.webp" width="1200" height="800" alt="" loading="lazy">
+<img src="assets/img/echoskopija-800.webp" width="1200" height="800" alt="" loading="lazy">
+<img src="assets/img/operacine-800.webp" width="1200" height="800" alt="" loading="lazy">
+<img src="assets/img/dantu-apziura-800.webp" width="1200" height="800" alt="" loading="lazy">
+<img src="assets/img/triusio-patikra-800.webp" width="1200" height="800" alt="" loading="lazy">
 <span class="photo-tag">Iliustracinė nuotrauka</span>
 </div>
     </div>
@@ -84,7 +89,7 @@
       <h2 class="urgent-band__title" id="urg-title">Kada skambinti nedelsiant</h2>
       <div class="urgent-band__call">
         <p>Darbo valandomis paskambinkite prieš atvykdami&nbsp;– gydytojas pasiruoš jus priimti.</p>
-        <a class="urgent-band__phone" href="tel:+37060000000"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>+370 600 00000</a>
+        <a class="urgent-band__phone" href="#demo-skambutis"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>+370 000 00000</a>
         <p class="demo-tag">Demonstracinis numeris, neveikia.</p>
         <a href="skubi-pagalba.html">Ką daryti pakeliui ir po darbo valandų</a>
       </div>
@@ -141,7 +146,7 @@
     </div>
     <div class="lifeline" data-testid="lifeline">
       <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="lifeline__base" d="M0 72 C 60 72 80 60 120 60 S 300 18 500 60 S 760 102 880 60 S 960 44 1000 50" vector-effect="non-scaling-stroke"/></svg>
-      <svg class="lifeline__progress" data-animate viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" style="--x:50%"><path d="M0 72 C 60 72 80 60 120 60 S 300 18 500 60 S 760 102 880 60 S 960 44 1000 50" vector-effect="non-scaling-stroke"/></svg>
+      <svg class="lifeline__progress" data-animate viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 72 C 60 72 80 60 120 60 S 300 18 500 60 S 760 102 880 60 S 960 44 1000 50" vector-effect="non-scaling-stroke"/></svg>
       <fieldset class="ex-stages">
         <legend>Gyvenimo etapas</legend>
         <div class="stage"><input type="radio" name="etapas" id="s-jauniklis" value="jauniklis"><label for="s-jauniklis"><span class="stage__dot"></span><span class="stage__name">Jauniklis</span></label></div>
@@ -179,7 +184,7 @@
     <div class="ex-next" data-testid="explorer-next">
       <a href="vizitas.html?tipas=apziura#pasiruosimas">Kaip pasiruošti apžiūrai</a>
       <a href="kainos.html?k=profilaktika">Profilaktikos kainos</a>
-      <a class="btn btn--primary" href="tel:+37060000000">Skambinti ir užsiregistruoti</a>
+      <a class="btn btn--primary" href="#demo-skambutis">Skambinti ir užsiregistruoti</a>
     </div></div>
     </div>
   </div>
@@ -213,7 +218,7 @@
     <div>
       <h2 class="site-footer__h">Kontaktai</h2>
       <!-- [DEMO] contacts -->
-      <p><a href="tel:+37060000000">+370 600 00000</a><br><a href="mailto:registratura@vetora.example">registratura@vetora.example</a><br>Pavyzdinė g. 12, Vilnius</p>
+      <p><a href="#demo-skambutis">+370 000 00000</a><br><a href="mailto:registratura@vetora.example">registratura@vetora.example</a><br>Pavyzdinė g. 12, Vilnius</p>
     </div>
     <div>
       <h2 class="site-footer__h">Darbo laikas</h2>
@@ -226,9 +231,17 @@
   <p class="wrap site-footer__demo">Demonstracinė svetainė. Tikru skubiu atveju kreipkitės į artimiausią veikiančią veterinarijos kliniką.</p>
 </footer>
 <nav class="callbar is-call" aria-label="Greiti veiksmai">
-  <a class="callbar__call" href="tel:+37060000000" data-testid="callbar-call">Skambinti</a>
+  <a class="callbar__call" href="#demo-skambutis" data-testid="callbar-call">Skambinti</a>
   <a class="callbar__prep" href="vizitas.html" data-testid="callbar-register">Registruotis vizitui</a>
 </nav>
+<dialog class="demo-call" id="demo-skambutis" aria-labelledby="demo-call-title">
+  <form method="dialog">
+    <h2 class="demo-call__title" id="demo-call-title">Skambutis neatliekamas</h2>
+    <p>VETORA – demonstracinė klinika, jos telefono numeris išgalvotas.</p>
+    <p><strong>Jei gyvūnui reikia pagalbos dabar,</strong> skambinkite savo veterinarijos klinikai arba artimiausiai budinčiai klinikai.</p>
+    <button class="btn btn--primary" type="submit" autofocus>Supratau</button>
+  </form>
+</dialog>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
