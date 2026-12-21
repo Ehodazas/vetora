@@ -415,7 +415,8 @@ mark { background: var(--haze); color: inherit; padding: 0 0.1em; }
 .spaces dd { margin: var(--space-2) 0 0; color: var(--navy-2); }
 /* Services: diagnostics photo composition */
 .diag-photos { display: grid; grid-template-columns: 1fr 0.55fr; gap: var(--space-3); align-items: start; margin-top: var(--space-6); }
-.diag-photos__main { aspect-ratio: 3 / 2; overflow: hidden; }
+.diag-photos__main { aspect-ratio: 5 / 4; overflow: hidden; }
+.diag-photos__main img { object-position: 50% 80%; }
 .diag-photos__side { aspect-ratio: 3 / 4; overflow: hidden; margin-top: var(--space-7); }
 .diag-photos__side img { object-position: 50% 40%; }
 .diag-text { display: grid; gap: var(--space-5); }
@@ -426,18 +427,11 @@ mark { background: var(--haze); color: inherit; padding: 0 0.1em; }
   .diag-text { grid-template-columns: 5fr 7fr; column-gap: var(--space-7); }
   .diag-facts { grid-template-columns: repeat(3, 1fr); column-gap: var(--space-5); margin-top: 0; }
 }
-/* Services without photos yet: intentional text layout */
-.svc--text { background: var(--mist); }
-@media (min-width: 1024px) {
-  .svc--text .svc__grid { grid-template-columns: 1fr; }
-  .svc--text .svc__grid > div { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--space-7); align-items: start; }
-  .svc--text .svc__title, .svc--text .svc__lead, .svc--text .svc__more { grid-column: 1; }
-  .svc--text .svc__facts { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; border-top: 2px solid var(--navy); padding-top: var(--space-4); }
-}
+/* Surgery and dental: mist background */
+.svc--mist { background: var(--mist); }
 .clinic-lead__photo img { object-position: 50% 18%; }
 @media (min-width: 1024px) {
   .clinic-lead__photo { aspect-ratio: 2 / 1; }
-  .svc.svc--text:nth-of-type(n) .svc__grid { grid-template-columns: 1fr; }
 }
 .team-feature__grid { display: grid; gap: var(--space-6); }
 .team-feature__more { margin-top: var(--space-5); font-weight: 700; }
