@@ -4,3 +4,9 @@ _archive/
 tests/_*.spec.mjs
 dist/
 share/
+# hero variants from the 2026-12-21 review, not used any more
+/src/heroes/
+/hero-a.html
+/hero-b.html
+/palyginimas.html
+/test-results/

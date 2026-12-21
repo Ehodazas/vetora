@@ -3,18 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vizito registracija ir pasiruošimas | VETORA</title>
+<title>Registracija vizitui veterinarijos klinikoje | VETORA</title>
 <meta name="description" content="Registracija telefonu arba el. paštu. Ką atsivežti ir kaip pasiruošti apžiūrai, vakcinacijai, operacijai, dantų valymui ar tyrimams. Su šaltiniais.">
-<meta name="theme-color" content="#1E3A2F">
-<meta property="og:title" content="Vizito registracija ir pasiruošimas | VETORA">
+<meta name="theme-color" content="#243B53">
+<meta property="og:title" content="Registracija vizitui veterinarijos klinikoje | VETORA">
 <meta property="og:description" content="Registracija telefonu arba el. paštu. Ką atsivežti ir kaip pasiruošti apžiūrai, vakcinacijai, operacijai, dantų valymui ar tyrimams. Su šaltiniais.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="lt_LT">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/bricolage-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/atkinson-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 
 </head>
@@ -38,20 +36,27 @@
       <span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__label">Meniu</span>
     </button>
     <nav class="nav" id="meniu" aria-label="Pagrindinis meniu" data-testid="nav-menu">
-      <ul class="nav__list" role="list"><li><a href="paslaugos.html">Paslaugos</a></li><li><a href="kainos.html">Kainos</a></li><li><a href="vizitas.html" aria-current="page">Pasiruošimas vizitui</a></li><li><a href="klinika.html">Klinika ir komanda</a></li><li><a href="kontaktai.html">Kontaktai</a></li></ul>
+      <ul class="nav__list" role="list"><li><a href="paslaugos.html">Paslaugos</a></li><li><a href="kainos.html">Kainos</a></li><li><a href="klinika.html">Apie kliniką</a></li><li><a href="vizitas.html" aria-current="page">Registracija</a></li><li><a href="kontaktai.html">Kontaktai</a></li></ul>
     </nav>
-    <a class="btn btn--primary site-header__call" href="tel:+37060000000">Skambinti</a>
+    <a class="btn btn--primary site-header__call" href="kontaktai.html">Susisiekti</a>
   </div>
 </header>
 <main id="turinys" tabindex="-1">
 <header class="page-head wrap">
-  <h1 class="page-head__title">Registracija ir pasiruošimas vizitui</h1>
-  <p class="page-head__intro">Pasirinkite, kodėl atvykstate, tada paskambinkite arba parašykite. Čia pat rasite, ką atsivežti ir kaip pasiruošti. Tai bendri patarimai – gydytojas gali nurodyti kitaip.</p>
+  <h1 class="page-head__title">Registracija vizitui</h1>
+  <p class="page-head__intro">Paskambinkite arba parašykite. Pasirinkus vizito tipą, jis bus įrašytas į laišką, o žemiau matysite, kaip pasiruošti.</p>
 </header>
 
-<section class="wrap prep" data-prep data-testid="prep" aria-label="Pasiruošimo vizitui pagalbininkas">
+<section class="wrap prep" data-prep data-testid="prep" aria-label="Registracija ir pasiruošimas vizitui">
+  <div class="reg-card" id="registracija" data-reg-card data-own-actions data-testid="reg-card" aria-live="polite"><h2 class="reg-card__title">Registruokitės telefonu arba el. paštu</h2>
+    <p class="reg-card__meta">Vizitas: <strong data-testid="reg-type">Profilaktinė apžiūra ar vakcinacija</strong></p>
+    <div class="prep-actions">
+      <a class="btn btn--primary" href="tel:+37060000000" data-testid="prep-call">Skambinti</a>
+      <a class="btn btn--quiet" href="mailto:registratura@vetora.example?subject=Vizitas%3A%20Profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija&amp;body=Laba%20diena%2C%0A%0Anor%C4%97%C4%8Diau%20u%C5%BEsiregistruoti%20vizitui%3A%20profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija.%0AGyv%C5%ABnas%20(r%C5%AB%C5%A1is%2C%20am%C5%BEius)%3A%0ATinkamos%20dienos%20ir%20laikas%3A%0ATelefonas%3A%0A%0AA%C4%8Di%C5%AB" data-testid="prep-mail">Rašyti el. laišką</a>
+    </div>
+    <p class="reg-card__note">Registratūra dirba I–V 8–20, VI 9–15 val. Vizito laiką suderinsite su registratūra.</p></div>
   <fieldset class="prep-types" id="vizito-tipas">
-    <legend>Kodėl atvykstate?</legend>
+    <legend>Vizito tipas</legend>
     <div class="seg">
       <input type="radio" name="tipas" id="t-apziura" value="apziura" checked><label for="t-apziura">Profilaktinė apžiūra ar vakcinacija</label>
       <input type="radio" name="tipas" id="t-operacija" value="operacija"><label for="t-operacija">Operacija ar procedūra su anestezija</label>
@@ -61,23 +66,15 @@
       <input type="radio" name="tipas" id="t-skubu" value="skubu"><label for="t-skubu">Skubi situacija</label>
     </div>
   </fieldset>
-  <div class="prep-panel" id="registracija" data-prep-panel data-testid="prep-panel" aria-live="polite" data-animate><h2 class="prep-panel__title">Profilaktinė apžiūra ar vakcinacija</h2>
-    
+  <div class="prep-panel" id="pasiruosimas" data-prep-panel data-testid="prep-panel" aria-live="polite" data-animate><h2 class="prep-panel__head">Kaip pasiruošti <span class="prep-panel__title">Profilaktinė apžiūra ar vakcinacija</span></h2>
     <p class="prep-panel__dur">Apie 30 minučių</p>
-    <div class="prep-actions">
-      <a class="btn btn--primary" href="tel:+37060000000" data-testid="prep-call">Skambinti</a>
-      <a class="btn btn--quiet" href="mailto:registratura@vetora.example?subject=Vizitas%3A%20Profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija&amp;body=Laba%20diena%2C%0A%0Anor%C4%97%C4%8Diau%20u%C5%BEsiregistruoti%20vizitui%3A%20profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija.%0AGyv%C5%ABnas%20(r%C5%AB%C5%A1is%2C%20am%C5%BEius)%3A%0ATinkamos%20dienos%20ir%20laikas%3A%0ATelefonas%3A%0A%0AA%C4%8Di%C5%AB" data-testid="prep-mail">Rašyti el. laišką</a>
-    </div>
-    <p class="cta-how">Vizito laiką suderinsite su registratūra.</p>
-    <h3 class="prep-panel__sub" id="pasiruosimas">Kaip pasiruošti</h3>
-    <ol class="prep-steps"><li>Pasiimkite augintinio pasą ar ankstesnių vizitų dokumentus.</li><li>Užsirašykite, kokius vaistus ar papildus augintinis vartoja.</li><li>Užsirašykite klausimus ir tai, ką pastebėjote namuose: apetito, elgesio, tuštinimosi pokyčius.</li><li>Katę, triušį ar graužiką atvežkite uždaroje transportavimo dėžėje, šunį – su pavadžiu.</li><li>Kelias dienas prieš vizitą palikite dėžę atvirą namuose, kad gyvūnas prie jos priprastų.</li></ol>
-    <p class="prep-change"><a href="#vizito-tipas">Keisti vizito tipą</a></p></div>
+    <ol class="prep-steps"><li>Pasiimkite augintinio pasą ar ankstesnių vizitų dokumentus.</li><li>Užsirašykite, kokius vaistus ar papildus augintinis vartoja.</li><li>Užsirašykite klausimus ir tai, ką pastebėjote namuose: apetito, elgesio, tuštinimosi pokyčius.</li><li>Katę, triušį ar graužiką atvežkite uždaroje transportavimo dėžėje, šunį – su pavadžiu.</li><li>Kelias dienas prieš vizitą palikite dėžę atvirą namuose, kad gyvūnas prie jos priprastų.</li></ol></div>
 </section>
 
 <section class="section" id="saltiniai" aria-labelledby="src-title">
   <div class="wrap prose">
     <h2 class="section__title" id="src-title">Kuo remiamės</h2>
-    <p>Patarimai šioje svetainėje parengti pagal tarptautines veterinarijos organizacijų rekomendacijas. Jie nepakeičia gydytojo apžiūros.</p>
+    <p>Bendri patarimai parengti pagal tarptautinių veterinarijos organizacijų rekomendacijas. Jie nepakeičia gydytojo apžiūros, o gydytojas gali nurodyti kitaip.</p>
     <ul class="sources">
       <li>WSAVA – Pasaulinės smulkiųjų gyvūnų veterinarijos asociacijos vakcinacijos gairės (2024): <a href="https://wsava.org/" rel="noopener">wsava.org</a></li>
       <li>AAHA – anestezijos ir stebėsenos gairės (2020), šunų gyvenimo etapų gairės: <a href="https://www.aaha.org/" rel="noopener">aaha.org</a></li>
@@ -113,7 +110,7 @@
   </div>
   <p class="wrap site-footer__demo">Demonstracinė svetainė. Tikru skubiu atveju kreipkitės į artimiausią veikiančią veterinarijos kliniką.</p>
 </footer>
-<nav class="callbar" aria-label="Greiti veiksmai">
+<nav class="callbar is-away" aria-label="Greiti veiksmai">
   <a class="callbar__call" href="tel:+37060000000" data-testid="callbar-call">Skambinti</a>
   <a class="callbar__prep" href="mailto:registratura@vetora.example?subject=Vizitas%3A%20Profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija&amp;body=Laba%20diena%2C%0A%0Anor%C4%97%C4%8Diau%20u%C5%BEsiregistruoti%20vizitui%3A%20profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija.%0AGyv%C5%ABnas%20(r%C5%AB%C5%A1is%2C%20am%C5%BEius)%3A%0ATinkamos%20dienos%20ir%20laikas%3A%0ATelefonas%3A%0A%0AA%C4%8Di%C5%AB" data-testid="callbar-mail">Rašyti el. laišką</a>
 </nav>

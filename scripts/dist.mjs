@@ -9,7 +9,7 @@ execSync('node scripts/build.mjs', { stdio: 'inherit' });
 rmSync('dist', { recursive: true, force: true });
 const copy = f => { mkdirSync(dirname(join('dist', f)), { recursive: true }); copyFileSync(f, join('dist', f)); };
 
-const pages = readdirSync('.').filter(f => f.endsWith('.html'));
+const pages = readdirSync('src/pages').filter(f => f.endsWith('.html')) /* only built pages, never drafts in the root */;
 const code = [...pages, 'css/styles.css', 'js/main.js', 'js/data.js', 'js/render.js'];
 code.forEach(copy);
 ['favicon.svg', 'robots.txt'].forEach(copy);

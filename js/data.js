@@ -137,9 +137,9 @@ export const CARE = {
 export const SERVICES = [
   { id: 'profilaktika', visit: 'apziura', cta: 'Registruotis apžiūrai', name: 'Profilaktika ir vakcinacija', rep: 'Pasiutligės vakcina', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'vakcinacija', match: p => p.k === 'profilaktika' },
   { id: 'diagnostika', visit: 'tyrimai', cta: 'Registruotis tyrimams', name: 'Diagnostika', rep: 'Bendras kraujo tyrimas', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', photo: 'ultragarsas', match: p => p.k === 'diagnostika' },
-  { id: 'chirurgija', visit: 'operacija', cta: 'Registruotis dėl operacijos', name: 'Chirurgija', rep: 'Katino kastracija', short: 'Sterilizacija, minkštųjų audinių operacijos', photo: 'klinika-1', // neutral clinic photo until surgery photos exist
+  { id: 'chirurgija', visit: 'operacija', cta: 'Registruotis dėl operacijos', name: 'Chirurgija', rep: 'Katino kastracija', short: 'Sterilizacija ir kastracija, minkštųjų audinių operacijos', photo: 'team-1', // surgical instruments
     match: p => p.k === 'chirurgija' },
-  { id: 'odontologija', visit: 'dantys', cta: 'Registruotis dantų priežiūrai', name: 'Dantų priežiūra', rep: 'Dantų valymas ultragarsu (su anestezija)', short: 'Dantų valymas ultragarsu, šalinimas', photo: 'klinika-1', // neutral clinic photo until dental photos exist
+  { id: 'odontologija', visit: 'dantys', cta: 'Registruotis dantų priežiūrai', name: 'Dantų priežiūra', rep: 'Dantų valymas ultragarsu (su anestezija)', short: 'Burnos apžiūra, dantų valymas ultragarsu, šalinimas', photo: 'team-2', // dog's teeth being cleaned
     match: p => p.k === 'odontologija' },
   { id: 'mazieji', visit: 'apziura', cta: 'Registruotis su triušiu ar graužiku', name: 'Triušiai ir graužikai', rep: 'Triušio ar graužiko apžiūra', short: 'Apžiūros, vakcinacija, dantų trumpinimas', photo: 'triusis', match: p => /triuš|graužik/i.test(p.n) },
 ];

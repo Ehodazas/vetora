@@ -1,12 +1,13 @@
-<!--{"title":"Vizito registracija ir pasiruošimas | VETORA","description":"Registracija telefonu arba el. paštu. Ką atsivežti ir kaip pasiruošti apžiūrai, vakcinacijai, operacijai, dantų valymui ar tyrimams. Su šaltiniais.","nav":"vizitas"}-->
+<!--{"title":"Registracija vizitui veterinarijos klinikoje | VETORA","description":"Registracija telefonu arba el. paštu. Ką atsivežti ir kaip pasiruošti apžiūrai, vakcinacijai, operacijai, dantų valymui ar tyrimams. Su šaltiniais.","nav":"vizitas"}-->
 <header class="page-head wrap">
-  <h1 class="page-head__title">Registracija ir pasiruošimas vizitui</h1>
-  <p class="page-head__intro">Pasirinkite, kodėl atvykstate, tada paskambinkite arba parašykite. Čia pat rasite, ką atsivežti ir kaip pasiruošti. Tai bendri patarimai – gydytojas gali nurodyti kitaip.</p>
+  <h1 class="page-head__title">Registracija vizitui</h1>
+  <p class="page-head__intro">Paskambinkite arba parašykite. Pasirinkus vizito tipą, jis bus įrašytas į laišką, o žemiau matysite, kaip pasiruošti.</p>
 </header>
 
-<section class="wrap prep" data-prep data-testid="prep" aria-label="Pasiruošimo vizitui pagalbininkas">
+<section class="wrap prep" data-prep data-testid="prep" aria-label="Registracija ir pasiruošimas vizitui">
+  <div class="reg-card" id="registracija" data-reg-card data-own-actions data-testid="reg-card" aria-live="polite"><!--@reg:apziura--></div>
   <fieldset class="prep-types" id="vizito-tipas">
-    <legend>Kodėl atvykstate?</legend>
+    <legend>Vizito tipas</legend>
     <div class="seg">
       <input type="radio" name="tipas" id="t-apziura" value="apziura" checked><label for="t-apziura">Profilaktinė apžiūra ar vakcinacija</label>
       <input type="radio" name="tipas" id="t-operacija" value="operacija"><label for="t-operacija">Operacija ar procedūra su anestezija</label>
@@ -16,13 +17,13 @@
       <input type="radio" name="tipas" id="t-skubu" value="skubu"><label for="t-skubu">Skubi situacija</label>
     </div>
   </fieldset>
-  <div class="prep-panel" id="registracija" data-prep-panel data-testid="prep-panel" aria-live="polite" data-animate><!--@prep:apziura--></div>
+  <div class="prep-panel" id="pasiruosimas" data-prep-panel data-testid="prep-panel" aria-live="polite" data-animate><!--@prep:apziura--></div>
 </section>
 
 <section class="section" id="saltiniai" aria-labelledby="src-title">
   <div class="wrap prose">
     <h2 class="section__title" id="src-title">Kuo remiamės</h2>
-    <p>Patarimai šioje svetainėje parengti pagal tarptautines veterinarijos organizacijų rekomendacijas. Jie nepakeičia gydytojo apžiūros.</p>
+    <p>Bendri patarimai parengti pagal tarptautinių veterinarijos organizacijų rekomendacijas. Jie nepakeičia gydytojo apžiūros, o gydytojas gali nurodyti kitaip.</p>
     <ul class="sources">
       <li>WSAVA – Pasaulinės smulkiųjų gyvūnų veterinarijos asociacijos vakcinacijos gairės (2024): <a href="https://wsava.org/" rel="noopener">wsava.org</a></li>
       <li>AAHA – anestezijos ir stebėsenos gairės (2020), šunų gyvenimo etapų gairės: <a href="https://www.aaha.org/" rel="noopener">aaha.org</a></li>

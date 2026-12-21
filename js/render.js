@@ -19,7 +19,7 @@ export function explorerPanel(animal, stage) {
       </li>`).join('')}
     </ul>
     <div class="ex-next" data-testid="explorer-next">
-      <a href="vizitas.html?tipas=apziura">Kaip pasiruošti apžiūrai</a>
+      <a href="vizitas.html?tipas=apziura#pasiruosimas">Kaip pasiruošti apžiūrai</a>
       <a href="${animal === 'triusis' ? 'kainos.html?q=triu%C5%A1' : 'kainos.html?k=profilaktika'}">${animal === 'triusis' ? 'Triušių ir graužikų kainos' : 'Profilaktikos kainos'}</a>
       <a class="btn btn--primary" href="${CLINIC.phoneHref}">Skambinti ir užsiregistruoti</a>
     </div>`;
@@ -30,7 +30,7 @@ const prepMeta = p => {
   const v = p.prep && PREP.find(x => x.id === p.prep);
   if (!v) return '';
   const dur = v.id !== 'operacija' && v.duration ? `<span class="price-row__dur">${v.rowDuration || v.duration}</span>` : '';
-  return `<span class="price-row__meta">${dur}<a href="vizitas.html?tipas=${v.id}" data-testid="price-prep">Kaip pasiruošti</a></span>`;
+  return `<span class="price-row__meta">${dur}<a href="vizitas.html?tipas=${v.id}#pasiruosimas" data-testid="price-prep">Kaip pasiruošti</a></span>`;
 };
 
 export function priceRows() {
@@ -66,29 +66,34 @@ export function serviceActions(id) {
       </div>`;
 }
 
-export function prepPanel(id, serviceId) {
+// Registration card: what the visit is and how to register. Urgent: phone only.
+export function regCard(id, serviceId) {
   const v = PREP.find(p => p.id === id);
-  const change = '<p class="prep-change"><a href="#vizito-tipas">Keisti vizito tipą</a></p>';
   if (v.urgent) {
-    return `<div class="prep-urgent" data-testid="prep-urgent">
-      <h2 class="prep-panel__title">Skubiu atveju nesiruoškite – skambinkite</h2>
-      <p>Paskambinkite prieš atvykdami, kad gydytojas galėtų jūsų laukti. Darbo valandomis: <a class="prep-urgent__tel" href="${CLINIC.phoneHref}">${CLINIC.phone}</a> <span class="demo-tag">demonstracinis numeris, neveikia</span></p>
-      <p><a href="skubi-pagalba.html">Kada skambinti nedelsiant ir ką daryti pakeliui</a></p>
-      ${change}
+    return `<div data-testid="prep-urgent">
+      <h2 class="reg-card__title">Skubiu atveju skambinkite</h2>
+      <p class="reg-card__meta">Paskambinkite prieš atvykdami, kad gydytojas galėtų jūsų laukti.</p>
+      <div class="prep-actions"><a class="btn btn--primary" href="${CLINIC.phoneHref}" data-testid="prep-call">Skambinti ${CLINIC.phone}</a></div>
+      <p class="reg-card__note">Demonstracinis numeris, neveikia. <a href="skubi-pagalba.html">Kada skambinti nedelsiant ir ką daryti pakeliui</a></p>
     </div>`;
   }
   const svcFor = visitService(id, serviceId);
-  return `<h2 class="prep-panel__title">${v.label}</h2>
-    ${svcFor ? `<p class="prep-panel__svc" data-testid="prep-service">Paslauga: <strong>${svcFor.name}</strong></p>` : ''}
-    <p class="prep-panel__dur">${v.duration}</p>
+  return `<h2 class="reg-card__title">Registruokitės telefonu arba el. paštu</h2>
+    <p class="reg-card__meta">Vizitas: <strong data-testid="reg-type">${v.label}</strong>${svcFor ? `<br><span data-testid="prep-service">Paslauga: <strong>${svcFor.name}</strong></span>` : ''}</p>
     <div class="prep-actions">
       <a class="btn btn--primary" href="${CLINIC.phoneHref}" data-testid="prep-call">Skambinti</a>
       <a class="btn btn--quiet" href="${prepMail(id, serviceId)}" data-testid="prep-mail">Rašyti el. laišką</a>
     </div>
-    <p class="cta-how">Vizito laiką suderinsite su registratūra.</p>
-    <h3 class="prep-panel__sub" id="pasiruosimas">Kaip pasiruošti</h3>
-    <ol class="prep-steps">${v.steps.map(s => `<li>${s}</li>`).join('')}</ol>
-    ${change}`;
+    <p class="reg-card__note">Registratūra dirba I–V 8–20, VI 9–15 val. Vizito laiką suderinsite su registratūra.</p>`;
+}
+
+// Preparation for the chosen visit type; follows the registration card.
+export function prepPanel(id) {
+  const v = PREP.find(p => p.id === id);
+  if (v.urgent) return `<h2 class="prep-panel__head">Skubiam vizitui nesiruoškite</h2><p class="prep-panel__title">Pirmiausia paskambinkite. <a href="skubi-pagalba.html">Ką daryti pakeliui į kliniką</a></p>`;
+  return `<h2 class="prep-panel__head">Kaip pasiruošti <span class="prep-panel__title">${v.label}</span></h2>
+    <p class="prep-panel__dur">${v.duration}</p>
+    <ol class="prep-steps">${v.steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
 }
 
 export function hoursTable() {

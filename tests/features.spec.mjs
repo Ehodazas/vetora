@@ -65,7 +65,7 @@ test.describe('life-line explorer @explorer', () => {
   test('after choosing animal and age the next steps lead to prep, prices and a call', async ({ page }) => {
     await page.goto('?gyvunas=triusis&etapas=senjoras');
     const next = page.getByTestId('explorer-next');
-    await expect(next.getByRole('link', { name: 'Kaip pasiruošti apžiūrai' })).toHaveAttribute('href', 'vizitas.html?tipas=apziura');
+    await expect(next.getByRole('link', { name: 'Kaip pasiruošti apžiūrai' })).toHaveAttribute('href', 'vizitas.html?tipas=apziura#pasiruosimas');
     await expect(next.getByRole('link', { name: 'Triušių ir graužikų kainos' })).toHaveAttribute('href', /kainos\.html\?q=/);
     await expect(next.getByRole('link', { name: /Skambinti/ })).toHaveAttribute('href', /^tel:\+370/);
     await next.getByRole('link', { name: 'Triušių ir graužikų kainos' }).click();
@@ -273,7 +273,7 @@ test.describe('service photo peek @services', () => {
     }
     await page.waitForTimeout(300);
     const top = await page.$$eval('.svc-peek img', imgs => imgs.reduce((a, b) => (+b.style.zIndex > +a.style.zIndex ? b : a)).getAttribute('src'));
-    expect(top).toContain('klinika-1');
+    expect(top).toContain('team-1');
   });
 });
 
@@ -321,9 +321,11 @@ test.describe('mobile menu and hero links @navigation', () => {
     await expect(menu).toBeHidden();
   });
 
-  test('hero carries no extra page links (menu covers them)', async ({ page }) => {
+  test('hero: registration and prices only', async ({ page }) => {
     await page.goto('./');
-    await expect(page.locator('.hero a[href="paslaugos.html"], .hero a[href="kainos.html"], .hero a[href="kontaktai.html"]')).toHaveCount(0);
+    await expect(page.locator('.hero a')).toHaveText(['Registruotis vizitui', 'Paslaugų kainos']);
+    await page.getByTestId('hero-prices').click();
+    await expect(page).toHaveURL(/kainos\.html$/);
   });
 });
 
@@ -422,15 +424,17 @@ test.describe('clinic page layout @navigation', () => {
 });
 
 test.describe('audit follow-up @services', () => {
-  test('surgery and dental previews show the neutral clinic photo, never the previous service', async ({ page, isMobile }) => {
+  test('every service preview shows its own photo, never the one of the previous service', async ({ page, isMobile }) => {
     test.skip(isMobile, 'desktop hover');
     await page.goto('./');
     const top = () => page.$$eval('.svc-peek img', imgs => imgs.reduce((a, b) => (+b.style.zIndex > +a.style.zIndex ? b : a)).getAttribute('src'));
-    for (const [from, to] of [['diagnostika', 'chirurgija'], ['profilaktika', 'odontologija'], ['mazieji', 'odontologija']]) {
+    for (const [from, to, photo] of [['diagnostika', 'chirurgija', 'team-1'], ['chirurgija', 'odontologija', 'team-2'], ['odontologija', 'chirurgija', 'team-1'], ['mazieji', 'odontologija', 'team-2']]) {
       await page.locator(`.svc-index a[href$="#${from}"]`).hover();
       await page.locator(`.svc-index a[href$="#${to}"]`).hover();
-      await expect.poll(top).toContain('klinika-1');
+      await expect.poll(top).toContain(photo);
     }
+    const srcs = await page.$$eval('.svc-peek img', i => i.map(x => x.getAttribute('src')));
+    expect(new Set(srcs).size).toBe(await page.locator('.svc-index a').count());
   });
 
   test('clinic page keeps the fictional-team disclosure without the portrait note', async ({ page }) => {
@@ -441,18 +445,6 @@ test.describe('audit follow-up @services', () => {
   });
 });
 
-test.describe('mobile hero first screen @navigation', () => {
-  for (const [w, h] of [[360, 740], [390, 844]]) {
-    test(`heading and life line fit above the call bar at ${w}×${h}`, async ({ page, isMobile }) => {
-      test.skip(!isMobile, 'mobile only');
-      await page.setViewportSize({ width: w, height: h });
-      await page.goto('./');
-      const [stages, bar] = await Promise.all(['[data-testid="hero-stages"]', '.callbar'].map(s => page.locator(s).boundingBox()));
-      await expect(page.locator('#hero-title')).toBeInViewport({ ratio: 1 });
-      expect(stages.y + stages.height).toBeLessThanOrEqual(bar.y);
-    });
-  }
-});
 
 test('peek photos load once the pointer enters the service list @services', async ({ page, isMobile }) => {
   test.skip(isMobile, 'desktop hover');
@@ -462,60 +454,37 @@ test('peek photos load once the pointer enters the service list @services', asyn
   await expect.poll(() => page.$$eval('.svc-peek img', i => i.every(x => x.complete && x.naturalWidth > 0)), { timeout: 5000 }).toBe(true);
 });
 
-test.describe('hero life line @explorer', () => {
-  for (const [w, h] of [[360, 740], [390, 844], [1440, 900]]) {
-    test(`stage links are fully visible in the first screen at ${w}×${h}`, async ({ page, isMobile }) => {
-      test.skip(isMobile !== (w < 1024), 'matching project');
-      await page.setViewportSize({ width: w, height: h });
-      await page.goto('./');
-      const bar = w < 1024 ? (await page.locator('.callbar').boundingBox()).y : h;
-      for (const a of await page.getByTestId('hero-stages').getByRole('link').all()) {
-        await expect(a).toBeInViewport({ ratio: 1 });
-        const b = await a.boundingBox();
-        expect(b.y + b.height).toBeLessThanOrEqual(bar);
-        expect(b.height).toBeGreaterThanOrEqual(44);
-      }
-    });
-  }
-
-  test('a hero stage opens the explorer on that stage and keeps it in the URL', async ({ page }) => {
-    await page.goto('./');
-    await page.getByTestId('hero-stages').getByRole('link', { name: /Senjoras/ }).click();
-    await expect(page.locator('#s-senjoras')).toBeChecked();
-    await expect(page.getByTestId('explorer-panel').locator('.ex-panel__title')).toHaveText('Senjoras');
-    await expect(page).toHaveURL(/etapas=senjoras/);
-    await expect(page.getByTestId('lifeline')).toBeInViewport();
-  });
-
-  test('the hero line does not cover the photo subject on mobile', async ({ page, isMobile }) => {
-    test.skip(!isMobile, 'mobile only');
-    await page.goto('./');
-    const [photo, nav] = await Promise.all([page.locator('.hero__photo').boundingBox(), page.getByTestId('hero-stages').boundingBox()]);
-    // the line runs across the lowest quarter of the photo, below the dog's head
-    expect(nav.y).toBeGreaterThanOrEqual(photo.y + photo.height * 0.7);
-    expect(nav.y + nav.height).toBeLessThanOrEqual(photo.y + photo.height + 1);
-  });
-});
 
 // ---------- Planned-visit path: hero CTA, service buttons, wizard ----------
 test.describe('registration CTA @cta', () => {
-  for (const [w, h] of [[375, 812], [390, 844], [1440, 900]]) {
-    test(`heading, registration CTA and life-line stages share the first screen at ${w}×${h}`, async ({ page, isMobile }) => {
+  for (const [w, h] of [[375, 667], [375, 812], [390, 844], [1440, 900]]) {
+    test(`heading, introduction and registration share the first screen at ${w}×${h}`, async ({ page, isMobile }) => {
       test.skip(isMobile !== (w < 1024), 'matching project');
       await page.setViewportSize({ width: w, height: h });
       await page.goto('./');
-      const cta = page.getByTestId(w < 1024 ? 'callbar-register' : 'hero-cta');
+      const cta = page.getByTestId('hero-cta');
       await expect(page.locator('#hero-title')).toBeInViewport({ ratio: 1 });
-      await expect(page.getByTestId('hero-stages')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('#hero-title')).toHaveText('Veterinarijos klinika Vilniuje');
+      await expect(page.locator('.hero__sub')).toBeInViewport({ ratio: 1 });
       await expect(cta).toBeInViewport({ ratio: 1 });
       await expect(cta).toHaveText('Registruotis vizitui');
       expect((await cta.boundingBox()).height).toBeGreaterThanOrEqual(44);
-      if (w < 1024) await expect(page.locator('.hero .btn:visible')).toHaveCount(0); // no extra button over the photo on phones
+      if (w < 1024) { // registration in the hero, so the bar keeps only the call until it scrolls away
+        await expect(page.getByTestId('hero-prices')).toBeInViewport({ ratio: 1 });
+        await expect(page.getByTestId('callbar-call')).toBeInViewport({ ratio: 1 });
+        await expect(page.getByTestId('callbar-register')).toBeHidden();
+        await page.evaluate(() => scrollTo({ top: 1500, behavior: 'instant' }));
+        await expect(page.getByTestId('callbar-call')).toBeInViewport();
+        await expect(page.getByTestId('callbar-register')).toBeInViewport();
+        await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      }
       await cta.click();
       await expect(page).toHaveURL(/vizitas\.html$/);
-      await expect(page.getByTestId('prep')).toContainText('Kodėl atvykstate?');
+      await expect(page.getByTestId('prep-call')).toBeInViewport({ ratio: 1 });
+      await expect(page.getByTestId('prep-mail')).toBeInViewport({ ratio: 1 });
     });
 
+    if (h !== 667) // agreed for 375×812 and up; on 667 px high phones the button is just below the fold
     test(`services: sub-navigation and first registration button in the first screen at ${w}×${h}`, async ({ page, isMobile }) => {
       test.skip(isMobile !== (w < 1024), 'matching project');
       await page.setViewportSize({ width: w, height: h });
@@ -574,6 +543,17 @@ test('services sub-navigation follows the section and resets at the top @service
   await expect.poll(() => page.locator('.subnav ul').evaluate(e => e.scrollLeft)).toBe(0);
 });
 
+test('phone: price search fits the screen and sideways lists show that more items follow @pricing', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'mobile only');
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('kainos.html');
+  const box = await page.getByTestId('price-search').boundingBox();
+  expect(box.x + box.width).toBeLessThanOrEqual(375);
+  await expect(page.locator('.price-cats')).toHaveClass(/has-more/);
+  await page.locator('.price-cats').evaluate(e => { e.scrollLeft = e.scrollWidth; });
+  await expect(page.locator('.price-cats')).not.toHaveClass(/has-more/);
+});
+
 test.describe('registration from a service @prep', () => {
   for (const s of SERVICES) {
     test(`${s.id}: opens on the result and keeps the service in the sheet and e-mail`, async ({ page, isMobile }) => {
@@ -607,15 +587,22 @@ test.describe('registration from a service @prep', () => {
     }
   });
 
-  test('phone: a tapped type brings its result into view', async ({ page, isMobile }) => {
+  test('registration comes before the visit types and the preparation', async ({ page }) => {
+    await page.goto('vizitas.html');
+    const y = sel => page.locator(sel).evaluate(e => e.getBoundingClientRect().top + scrollY);
+    const [card, types, prep] = [await y('#registracija'), await y('#vizito-tipas'), await y('#pasiruosimas')];
+    expect(card).toBeLessThan(types);
+    expect(card).toBeLessThanOrEqual(prep);
+  });
+
+  test('phone: a tapped type shows its preparation and keeps both actions at hand', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile only');
     await page.goto('vizitas.html');
     await page.locator('label[for="t-operacija"]').click();
-    await expect(page.locator('.prep-panel__title')).toHaveText('Operacija ar procedūra su anestezija');
-    await expect(page.locator('.prep-panel__title')).toBeInViewport({ ratio: 1 });
-    await expect(page.getByTestId('prep-call')).toBeInViewport({ ratio: 1 });
-    await page.getByRole('link', { name: 'Keisti vizito tipą' }).click();
-    await expect(page.locator('label[for="t-apziura"]')).toBeInViewport();
+    await expect(page.getByTestId('reg-type')).toHaveText('Operacija ar procedūra su anestezija');
+    await expect(page.locator('.prep-panel__head')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId('callbar-call')).toBeInViewport({ ratio: 1 });
+    expect(decodeURIComponent(await page.getByTestId('callbar-mail').getAttribute('href'))).toContain('operacija ar procedūra su anestezija');
   });
 });
 
@@ -623,7 +610,7 @@ test.describe('urgent path stays separate from registration @urgent', () => {
   test('urgent choice offers the phone only, also in the call bar', async ({ page }) => {
     await page.goto('vizitas.html?tipas=skubu&paslauga=mazieji');
     await expect(page.getByTestId('prep-urgent')).toBeVisible();
-    await expect(page.locator('a[href^="mailto:"]:visible').and(page.locator('main a, .callbar a'))).toHaveCount(0);
+    await expect(page.locator('main a[href^="mailto:"]:visible, .callbar a[href^="mailto:"]:visible')).toHaveCount(0);
   });
 
   test('the urgent page carries no registration CTA', async ({ page }) => {
