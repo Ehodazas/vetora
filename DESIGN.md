@@ -1,6 +1,6 @@
 # DESIGN.md – VETORA (demo veterinary clinic)
 
-> Single source of truth. Keep ≤100 lines. Status: initial working version 2026-11-28 (demo gate PASS) – not complete: photos missing, see Art direction.
+> Single source of truth. Keep ≤100 lines. Status: finished and closed 2026-12-21 (v2.2). Reopen only for a real client or a reported fault.
 
 ## Business
 - Offer: independent small-animal clinic (dogs, cats, rabbits, rodents). City, address, phone, hours, prices, team = [DEMO] (hidden markers in source).
@@ -13,7 +13,7 @@
 |---|---|---|---|
 | Navigation | desktop menu, mobile menu, skip link, aria-current | – | @navigation |
 | Urgent care | strip on every page → skubi-pagalba.html: when to call immediately (general public guidance, no diagnosis), what to do on the way | static | @urgent |
-| Open-now status | „Atidaryta iki 20:00“ / „Uždaryta – atidarysime pirmadienį 8:00“ in Europe/Vilnius time | hours in js/data.js | @hours |
+| Open-now status | „Atidaryta iki 20:00“ / „Uždaryta – atidarysime pirmadienį 8:00“ in Europe/Vilnius time | HOURS + HOURS_EXCEPTIONS in js/data.js (public holidays, Easter computed, shorter days, one-off dates); contact page shows the exceptions of the next 30 days | @hours |
 | Life-line explorer (signature) | selection persisted in URL (?gyvunas=&etapas=); animal (šuo, katė, triušis ar graužikas) × stage (jauniklis, suaugęs, senjoras) → what preventive care that stage needs + links to paslaugos anchors | js/data.js, general guidance per WSAVA/AAHA, no symptoms | @explorer |
 | Services | one page, sticky sub-nav (edge fade while items remain; current item kept in view), 5 sections; each has „Registruotis …“ right after the lead → wizard result with the service kept, prices and „Kaip pasiruošti“ as text links | SERVICES.visit / cta in js/data.js | @services @cta |
 | Pricing | diacritic-insensitive search with Lithuanian stems + synonyms (skiepai→vakcina, čipas→mikroschema, operacija→chirurgija, kraujas, ultragarsas…), category chips, URL state (?q=&k=), empty state with phone; home „nuo“ prices computed from the list | js/data.js [DEMO] | @pricing |
@@ -40,6 +40,8 @@ Opened homepages at 390 and 1440 px, plus registration, services and price pages
 - Registration: drvet.lt and vetmed.lt open with the choice of method (internet / phone), dzovet.lt with a short form (name, e-mail, message) → actions first on our page; a form waits for a real clinic.
 - Terms used: „Registracija vizitui“, „ženklinimas“ / „čipavimas“, „laboratoriniai tyrimai“, „echoskopija“, „rentgenas“, „sterilizacija, kastracija“, „odontologija“, „Apie kliniką / Apie mus“, „Kainoraštis“.
 - Gaps we use: named prices beside each service, preparation per visit type, care by age. On drvet.lt and dzovet.lt a price page exists, but no amounts were found in its text (images or scripts not checked).
+- Second pass 2026-12-21 (home + inner pages, 1440/390, functions tried, nothing submitted): drvet.lt, vetmed.lt, 8drambliai.lt, vetfauna.lt, bondvet.com, smalldoorvet.com, modernanimal.com. Registration: internet + phone choice (drvet, vetmed), clinic → service → calendar (8drambliai), surgery by phone only there. Prices: public list by group (8drambliai, vetmed), phone only (drvet), upfront plans (US). Holiday hours shown on drvet and vetmed. Doctors: portrait + „Veterinarijos gydytoja“ + „Specializacija“ (drvet), full CV pages (vetmed).
+- Terms counted: „veterinarijos gydytojas“ and „specializacija“ everywhere, 0 in ours; „registracija“, never „rezervacija“. → Done 2026-12-21: holiday hours, professional title + related services + registration in profiles (no invented qualifications), registration under the price list. Not verified: competitors’ animations in detail, form errors, final booking steps.
 
 ## Brand
 - Attentive, calm, warm-hearted (never cute). Voice: „jūs“, plain, concrete; no slogans, no exclamation marks.
@@ -54,7 +56,7 @@ Opened homepages at 390 and 1440 px, plus registration, services and price pages
 - Registry: Manrope and the photo with a side fade repeat patterns from „Patterns to avoid“. Deliberate: the owner approved this mockup. Kept apart by the light fade, navy + copper on cool mist and the life line.
 
 ## Art direction
-- Photos: illustrative Pexels photos (pexels.com/license), WebP 480–1600w via scripts/images.mjs; never presented as staff. Owner’s photos: echoskopija (diagnostics), pokalbis (clinic page), operacine (surgery), dantu-apziura (dental); every service has its own home preview, none repeated. Interiors stay a text list.
+- Photos: illustrative Pexels photos (pexels.com/license), WebP 480–1600w via scripts/images.mjs; never presented as staff. Owner’s photos, all labelled „Iliustracinė nuotrauka“: kates-apziura (prevention), triusio-patikra (rabbits), kraujospudis and echoskopija (diagnostics), pokalbis (clinic page), operacine (surgery), dantu-apziura (dental); every service has its own home preview, none repeated. Interiors stay a text list.
 - Hero photo: generated for this demo (supplied by the owner, 1536×1024, assets/img/hero-aviganis-*); disclosed on the privacy page, never presented as staff. Doctors: three generated 4:5 portraits from the owner (portretas-1…3, 1122×1402), each labelled „Iliustracinis portretas“ (phones: 80 px thumbnails cropped closer, one note under the list); never a real person’s photo with an invented name. Missing photos (name – ratio – min px): clinic-reception, clinic-consult 4:5 1000×1250 · clinic-lab, clinic-recovery 3:2 1200×800. Real interiors/portraits only.
 - Composition: 12-col, left-aligned; ivory and mist sections alternate, navy for urgent block, registration card and footer; copper rule above every H1; square photos, 6px radius on controls only.
 - Breakpoints: 390 base, 768, 1024, 1440.
@@ -87,13 +89,11 @@ index, paslaugos, skubi-pagalba, kainos, klinika (team + clinic photos), vizitas
 1 urgent-care photo; interiors ×4.
 
 ## Decisions log
+- 2026-12-21 – v2.2, project closed: last three service photos from the hero’s series replace the cat, rabbit and thermometer frames.
 - 2026-12-21 – four owner photos placed (diagnostics, clinic page, surgery, dental), saturation eased towards the hero, garbled print removed from one uniform. The owner confirmed the right to use the surgery photo.
 - 2026-12-21 – home urgent block: six signs in 2 × 3 (one column on phones) with inline Lucide icons (1.94.0, ISC, coral #FF998B, only here and on the call button), key words bold, 18→21 px text; title dot with halo removed, block 512 → about 395 px high. Wording and links unchanged.
 - 2026-12-21 – refinements: closer phone hero crop; 14 older photos evened out in light and colour temperature with scripts/balance.mjs (always starts from the originals in 8370084, never stacks). Hero text over the photo ≥7.4:1, buttons ≥6.8:1 at 1024–2560 px (worst pixel). Doctors’ hands/animal photos replaced with the owner’s portrait series.
 - 2026-12-21 – navy direction (owner approved the ChatGPT mockup „A“) applied to every page: palette, Manrope, hero, header button „Susisiekti“, copper life line. Kept from before: wave mark (now copper; it is the life line), section order, all functions, red for emergencies only. Published as v2.0 on 2026-12-21: gate PASS, 178 tests, Lighthouse phone home 98, other pages 99–100, accessibility 100.
 - 2026-12-21 – UX round: one smaller type scale, services before tools, „Apie VETORA“, registration page reordered, plain clinic wording, navigation „Apie kliniką“ / „Registracija“, urgent number looks like a button, 17px navigation, fade + chevron on lists that scroll sideways. Hero scroll drift, hero life line and content-visibility removed (the last moved the explorer while sections above were laid out).
-- 2026-12-18 – final corrections: visit type „Kraujo, šlapimo tyrimai, echoskopija ar rentgenas“ (list, sheet, e-mail; 20 min stated for blood/urine only); diagnostics text and CTA moved above its unchanged photo pair, so the sub-nav lands on them; surgery and dental reviewed at 390/1440 and kept text-only: no own photos exist, and the instrument/dental frames already belong to the team.
 - 2026-12-18 – registration path: hero CTA (desktop) / relabelled call bar (phones), five service buttons, wizard actions moved above the steps, service context in URL + e-mail, urgent kept separate; services page head compacted. Lighthouse targets 90/95, median of 3 (scripts/lh.mjs). The local server now gzips text like GitHub Pages; the gate waits for a quiet CPU instead of a fixed pause. Home scored 88–89 because latin-ext fonts (ąčęėįšųūž) were not preloaded and text was laid out twice; fixed by preloading them and deferring layout of the lower home sections on phones (content-visibility, forced visible in shot.mjs) → gate median 96 (98/95/96), paslaugos 100.
-- 2026-12-06 – ≤400px: soft local cream glow under the hero heading (last line was over dark fur at 360×640); explorer copy grammar pass (puppy lead, sterilisation, senior dog, kitten vaccine, litter box, rabbit check-up).
-- 2026-12-06 – audit round: service cards show a named representative procedure (SERVICES.rep: vaccine, blood test, cat castration, dental cleaning, small-pet check) instead of the cheapest row; „čipas“ → „ženklinimas“; copy fixes (Daugumą … atliekame, rabbit fasting wording, after-hours sentence); explorer ends with next steps (prep, prices, call); narrow-phone pill spacing; short desktop screens show more of the dog's face.
-- 2026-11-28…29 – rounds 1–8 (photo selection and colour grade, explorer photos, urgent block, price naming, dist fixes): see git history.
+- 2026-11-28…12-06 – rounds 1–8, audit round and the ≤400 px hero fix: see git history.

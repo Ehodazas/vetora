@@ -668,3 +668,19 @@ div.scroll-cue { position: relative; min-width: 0; }
 .signs--icons li:last-child { border-bottom: 0; }
 @media (min-width: 768px) { .signs--icons { grid-template-columns: 1fr 1fr; column-gap: 2rem; } .signs--icons li:nth-child(2) { border-top: 1px solid rgb(211 223 231 / .22); } .signs--icons li:nth-last-child(2) { border-bottom: 0; } }
 @media (min-width: 1024px) { .urgent-band .urgent-band__grid { column-gap: 2.5rem; } .signs--icons li { padding: 1.15rem 0; } .signs--icons .ico { width: 1.75rem; height: 1.75rem; } }
+
+/* Holiday hours, doctor profile actions, registration under the price list */
+.holiday-note { margin-top: var(--space-4); max-width: 34rem; font-weight: 700; }
+.profile { display: flex; flex-direction: column; }
+.person__title { display: block; font-weight: 400; color: var(--navy); }
+.profile__services { margin-top: var(--space-4); }
+.profile__services h4 { font-size: var(--step--1); letter-spacing: 0; line-height: 1.5; }
+.profile__services p { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.profile__services a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.profile__register { margin-top: auto; padding-top: var(--space-3); }
+.price-register { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-5); }
+
+/* Service photos: the same illustrative label as the portraits */
+.svc__photo, .diag-photos__main, .diag-photos__side { position: relative; }
+.svc-peek .photo-tag { z-index: 9999; } /* above the previews, which stack upwards as they change */
+@media (max-width: 767px) { .photo-tag__more { display: none; } }

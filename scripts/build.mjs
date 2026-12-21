@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
 import { CLINIC } from '../js/data.js';
-import { explorerPanel, priceRows, prepPanel, hoursTable, servicesIndex, prepMail, regCard, serviceActions } from '../js/render.js';
+import { explorerPanel, priceRows, prepPanel, hoursTable, servicesIndex, prepMail, regCard, serviceActions, doctorActions } from '../js/render.js';
 
 const layout = readFileSync('src/layout.html', 'utf8');
 const NAV = [
@@ -20,6 +20,7 @@ const fill = s => s
   .replace(/<!--@prices-->/g, () => priceRows())
   .replace(/<!--@prep:(\w+)-->/g, (_, id) => prepPanel(id))
   .replace(/<!--@actions:(\w+)-->/g, (_, id) => serviceActions(id))
+  .replace(/<!--@doctor:([\w,]+)-->/g, (_, ids) => doctorActions(ids.split(',')))
   .replace(/<!--@reg:(\w+)-->/g, (_, id) => regCard(id))
   .replace(/<!--@hours-->/g, () => hoursTable())
   .replace(/<!--@services-index-->/g, () => servicesIndex())

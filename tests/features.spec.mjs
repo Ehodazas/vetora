@@ -31,6 +31,13 @@ test.describe('opening hours @hours', () => {
     ['2026-12-01T07:15:00+02:00', /uždaryta, atidarysime 8:00/], // Tuesday before opening
     ['2026-12-05T16:00:00+02:00', /atidarysime pirmadienį 8:00/], // Saturday after closing
     ['2026-12-06T12:00:00+02:00', /atidarysime rytoj 8:00/], // Sunday
+    ['2026-12-23T21:00:00+02:00', /uždaryta, atidarysime pirmadienį 8:00/], // evening before Christmas: 24–26 closed, 27 is a Sunday
+    ['2026-12-25T12:00:00+02:00', /Šiandien nedirbame \(Kalėdos\), atidarysime pirmadienį 8:00/], // Friday
+    ['2026-12-31T14:59:00+02:00', /Dabar atidaryta, iki 15:00/], // shorter day
+    ['2026-12-31T15:00:00+02:00', /uždaryta, atidarysime šeštadienį 9:00/], // 1 January closed
+    ['2027-03-29T10:00:00+03:00', /Šiandien nedirbame \(Velykos\), atidarysime rytoj 8:00/], // Easter Monday, day after the clock change
+    ['2027-06-24T10:00:00+03:00', /Šiandien nedirbame \(Joninės\), atidarysime rytoj 8:00/], // summer time
+    ['2026-12-24T22:30:00Z', /Šiandien nedirbame \(Kalėdos\)/], // already 25 December in Lithuania
   ];
   for (const [time, text] of cases) {
     test(`status at ${time}`, async ({ page }) => {
@@ -39,6 +46,19 @@ test.describe('opening hours @hours', () => {
       await expect(page.locator('.page-head__intro[data-open-status]')).toHaveText(text);
     });
   }
+  test('holidays: notice, table row and Lithuanian time for a visitor abroad', async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ baseURL, timezoneId: 'America/New_York' });
+    const page = await ctx.newPage();
+    await page.clock.setFixedTime(new Date('2026-12-24T22:30:00Z')); // 24 December in New York, 25 December in Vilnius
+    await page.goto('kontaktai.html');
+    await expect(page.locator('.page-head__intro[data-open-status]')).toHaveText(/Kalėdos.*pirmadienį 8:00/);
+    await expect(page.getByTestId('hours-table').locator('tr.is-today')).toHaveText(/Penktadienis.*Nedirbame/);
+    await expect(page.getByTestId('holiday-hours')).toHaveText('Pakeistas darbo laikas: gruodžio 25–26 d. nedirbame; gruodžio 31 d. dirbame 8:00–15:00; sausio 1 d. nedirbame.');
+    await page.clock.setFixedTime(new Date('2027-09-15T10:00:00Z'));
+    await page.reload();
+    await expect(page.getByTestId('holiday-hours')).toBeHidden();
+    await ctx.close();
+  });
   test('today is highlighted in the hours table', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-12-02T12:00:00+02:00')); // Wednesday
     await page.goto('kontaktai.html');
@@ -616,5 +636,23 @@ test.describe('urgent path stays separate from registration @urgent', () => {
   test('the urgent page carries no registration CTA', async ({ page }) => {
     await page.goto('skubi-pagalba.html');
     await expect(page.locator('main, .callbar').getByRole('link', { name: /Registruotis/ })).toHaveCount(0);
+  });
+});
+
+// ---------- Doctor profiles and price list lead to registration ----------
+test.describe('registration from profiles and prices @cta', () => {
+  test('each doctor has a title, related services and a registration that keeps the service', async ({ page }) => {
+    await page.goto('klinika.html');
+    const people = page.getByTestId('person');
+    await expect(people.locator('.person__title')).toHaveText(['Veterinarijos gydytoja', 'Veterinarijos gydytojas', 'Veterinarijos gydytoja']);
+    await expect(people.nth(1).locator('.profile__services a')).toHaveText(['Dantų priežiūra', 'Diagnostika']);
+    await people.nth(1).getByTestId('doctor-register').click();
+    await expect(page).toHaveURL(/tipas=dantys&paslauga=odontologija/);
+    await expect(page.locator('#t-dantys')).toBeChecked();
+  });
+  test('the price list ends with registration', async ({ page }) => {
+    await page.goto('kainos.html');
+    await page.getByTestId('price-register').click();
+    await expect(page).toHaveURL(/vizitas\.html$/);
   });
 });

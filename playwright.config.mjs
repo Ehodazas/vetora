@@ -9,6 +9,7 @@ const baseURL = process.env.BASE_URL || new URL(cfg.basePath || '/', `http://127
 
 export default defineConfig({
   testDir: './tests',
+  testIgnore: process.env.CAPTURE ? [] : '**/_*.spec.mjs', // local capture scripts (screenshots, video): no assertions, run with CAPTURE=1
   timeout: 30_000,
   retries: 0,
   forbidOnly: true,

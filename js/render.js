@@ -1,5 +1,5 @@
 // Pure HTML-string renderers shared by the browser and scripts/build.mjs (prerender = no layout shift, works without JS).
-import { CARE, SERVICES, PRICES, PRICE_CATEGORIES, PREP, HOURS, CLINIC, STAGES, priceFrom, repRow } from './data.js';
+import { CARE, SERVICES, PRICES, PRICE_CATEGORIES, PREP, HOURS, HOURS_EXCEPTIONS, CLINIC, STAGES, priceFrom, repRow } from './data.js';
 
 const svc = id => SERVICES.find(s => s.id === id);
 
@@ -84,7 +84,7 @@ export function regCard(id, serviceId) {
       <a class="btn btn--primary" href="${CLINIC.phoneHref}" data-testid="prep-call">Skambinti</a>
       <a class="btn btn--quiet" href="${prepMail(id, serviceId)}" data-testid="prep-mail">Rašyti el. laišką</a>
     </div>
-    <p class="reg-card__note">Registratūra dirba I–V 8–20, VI 9–15 val. Vizito laiką suderinsite su registratūra.</p>`;
+    <p class="reg-card__note">Registratūra dirba I–V 8–20, VI 9–15 val., per šventes nedirba. Vizito laiką suderinsite su registratūra.</p>`;
 }
 
 // Preparation for the chosen visit type; follows the registration card.
@@ -99,26 +99,71 @@ export function prepPanel(id) {
 export function hoursTable() {
   return `<table class="hours" data-testid="hours-table">
     <caption class="sr-only">Darbo laikas</caption>
-    <tbody>${HOURS.map(h => `<tr data-day="${h.day}"><th scope="row">${h.label}</th><td>${h.open ? `${h.open.replace(/^0/, '')}–${h.close}` : 'Nedirbame'}</td></tr>`).join('')}</tbody>
+    <tbody>${HOURS.map(h => `<tr data-day="${h.day}"><th scope="row">${h.label}</th><td>${hoursText(h)}</td></tr>`).join('')}</tbody>
   </table>`;
 }
 
 // Open-now status for a given Date (evaluated in Europe/Vilnius).
+// Calendar date and clock in Lithuania, whatever the visitor's time zone (summer time included).
+function vilniusNow(now) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Vilnius', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(now).map(x => [x.type, x.value]));
+  return { date: new Date(Date.UTC(+p.year, p.month - 1, +p.day)), mins: Number(p.hour) * 60 + Number(p.minute) };
+}
+const addDays = (d, n) => new Date(d.getTime() + n * 864e5); // dates are UTC midnights: no clock changes involved
+function easterSunday(y) { // Gregorian computus
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  return new Date(Date.UTC(y, Math.floor(n / 31) - 1, (n % 31) + 1));
+}
+// Hours of one calendar day (UTC midnight) with the exception that applies to it, if any.
+export function hoursOn(date) {
+  const iso = date.toISOString().slice(0, 10), week = HOURS.find(h => h.day === date.getUTCDay()), y = date.getUTCFullYear();
+  const x = HOURS_EXCEPTIONS.find(e => e.date === iso) || HOURS_EXCEPTIONS.find(e => e.date === iso.slice(5) || ('easter' in e && +addDays(easterSunday(y), e.easter) === +date));
+  if (!x) return week;
+  if (x.open) return { ...week, open: x.open, close: x.close, exception: x.label };
+  if (!week.open) return week; // a day off stays a day off
+  if (x.close) return { ...week, close: x.close < week.close ? x.close : week.close, exception: x.label };
+  return { ...week, open: null, close: null, exception: x.label };
+}
+const MONTHS = ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'];
+const clock = t => t.replace(/^0/, '');
+export const hoursText = h => h.open ? `${clock(h.open)}–${h.close}` : 'Nedirbame';
+
 export function openStatus(now = new Date()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Vilnius', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-    .formatToParts(now).map(p => [p.type, p.value]));
-  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
-  const mins = Number(parts.hour) * 60 + Number(parts.minute);
+  const { date, mins } = vilniusNow(now);
   const toMin = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
-  const fmt = t => t.replace(/^0/, '');
-  const today = HOURS.find(h => h.day === day);
-  if (today.open && mins >= toMin(today.open) && mins < toMin(today.close)) return { open: true, text: `Dabar atidaryta, iki ${fmt(today.close)}` };
-  if (today.open && mins < toMin(today.open)) return { open: false, text: `Šiuo metu uždaryta, atidarysime ${fmt(today.open)}` };
-  for (let i = 1; i <= 7; i++) {
-    const h = HOURS.find(x => x.day === (day + i) % 7);
-    if (h.open) return { open: false, text: `Šiuo metu uždaryta, atidarysime ${i === 1 ? 'rytoj' : h.label.toLowerCase().replace(/is$/, 'į')} ${fmt(h.open)}` };
+  const today = hoursOn(date);
+  if (today.open && mins >= toMin(today.open) && mins < toMin(today.close)) return { open: true, today, text: `Dabar atidaryta, iki ${clock(today.close)}` };
+  if (today.open && mins < toMin(today.open)) return { open: false, today, text: `Šiuo metu uždaryta, atidarysime ${clock(today.open)}` };
+  const closed = !today.open && today.exception ? `Šiandien nedirbame (${today.exception})` : 'Šiuo metu uždaryta';
+  for (let i = 1; i <= 31; i++) {
+    const d = addDays(date, i), h = hoursOn(d);
+    if (h.open) return { open: false, today, text: `${closed}, atidarysime ${i === 1 ? 'rytoj' : i < 7 ? h.label.toLowerCase().replace(/is$/, 'į') : `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()} d.`} ${clock(h.open)}` };
   }
-  return { open: false, text: 'Šiuo metu uždaryta' };
+  return { open: false, today, text: closed };
+}
+
+// Exceptions in the coming 30 days, neighbouring days with the same hours joined: „Gruodžio 24–26 d. nedirbame“.
+export function upcomingExceptions(now = new Date()) {
+  const { date } = vilniusNow(now), runs = [];
+  for (let i = 0; i <= 30; i++) {
+    const d = addDays(date, i), h = hoursOn(d), last = runs.at(-1);
+    if (!h.exception) continue;
+    if (last && +addDays(last.to, 1) === +d && last.text === hoursText(h) && last.to.getUTCMonth() === d.getUTCMonth()) last.to = d;
+    else runs.push({ from: d, to: d, text: hoursText(h) });
+  }
+  return runs.map(({ from, to, text }) => {
+    const m = MONTHS[from.getUTCMonth()], days = +from === +to ? from.getUTCDate() : `${from.getUTCDate()}–${to.getUTCDate()}`;
+    return `${m[0].toUpperCase()}${m.slice(1)} ${days} d. ${text === 'Nedirbame' ? 'nedirbame' : `dirbame ${text}`}`;
+  });
+}
+
+// Doctor profile (clinic page): related services, registration for the first of them.
+export function doctorActions(ids) {
+  const list = ids.map(id => SERVICES.find(s => s.id === id)), [s] = list;
+  return `<div class="profile__services"><h4>Susijusios paslaugos</h4><p>${list.map(x => `<a href="paslaugos.html#${x.id}">${x.name}</a>`).join('')}</p></div>
+        <p class="profile__register"><a class="btn btn--primary" href="vizitas.html?tipas=${s.visit}&amp;paslauga=${s.id}#registracija" data-testid="doctor-register">${s.cta}</a></p>`;
 }
 
 // Home service index + photo peek. Each card shows the price of its representative procedure (repRow), named.
@@ -129,5 +174,5 @@ export function servicesIndex() {
     return `<li class="svc-row"><a href="paslaugos.html#${s.id}"${i >= 0 ? ` data-peek="${i}"` : ''}><span class="svc-row__name">${s.name}</span><span class="svc-row__short">${s.short}</span><span class="svc-row__from"><span data-testid="svc-from" data-service="${s.id}">${repRow(s.id).p}</span><span class="svc-row__what">${repRow(s.id).n.replace(/ \(.*\)$/, '').replace(/^./, c => c.toLowerCase())}</span></span></a></li>`;
   }).join('\n');
   const imgs = photos.map(p => `<img src="assets/img/${p}-800.webp"${(pos => pos ? ` style="object-position: ${pos}"` : '')(SERVICES.find(s => s.photo === p).photoPos)} width="1200" height="800" alt="" loading="lazy">`).join('\n');
-  return `<ul class="svc-index" role="list" data-svc-index>\n${rows}\n</ul>\n<div class="svc-peek" aria-hidden="true">\n${imgs}\n</div>`;
+  return `<ul class="svc-index" role="list" data-svc-index>\n${rows}\n</ul>\n<div class="svc-peek" aria-hidden="true">\n${imgs}\n<span class="photo-tag">Iliustracinė nuotrauka</span>\n</div>`;
 }
