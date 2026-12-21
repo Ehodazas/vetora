@@ -21,6 +21,29 @@ export const HOURS = [
   { day: 0, label: 'Sekmadienis', open: null, close: null },
 ];
 
+// Exceptions to the weekly hours. Edit here only: the status, the hours table and the holiday notice follow.
+//   date: 'MM-DD'       every year            easter: 0 | 1    Easter Sunday | Monday, computed for each year
+//   date: 'YYYY-MM-DD'  that day only; wins over the yearly entry
+//   no times = closed;  close: 'HH:MM' = closes earlier than usual;  open + close = these hours, even on a day off
+// Public holidays of Lithuania (Labour Code, Art. 123; Mother's and Father's Day are Sundays, already closed). [DEMO] closing on them is this clinic's rule.
+export const HOURS_EXCEPTIONS = [
+  { date: '01-01', label: 'Naujieji metai' },
+  { date: '02-16', label: 'Vasario 16-oji' },
+  { date: '03-11', label: 'Kovo 11-oji' },
+  { easter: 0, label: 'Velykos' },
+  { easter: 1, label: 'Velykos' },
+  { date: '05-01', label: 'Gegužės 1-oji' },
+  { date: '06-24', label: 'Joninės' },
+  { date: '07-06', label: 'Liepos 6-oji' },
+  { date: '08-15', label: 'Žolinė' },
+  { date: '11-01', label: 'Visų šventųjų diena' },
+  { date: '11-02', label: 'Vėlinės' },
+  { date: '12-24', label: 'Kūčios' },
+  { date: '12-25', label: 'Kalėdos' },
+  { date: '12-26', label: 'Kalėdos' },
+  { date: '12-31', label: 'Naujųjų metų išvakarės', close: '15:00' }, // [DEMO] shorter day
+];
+
 // Life-line explorer. General preventive guidance (WSAVA 2024 vaccination guidelines,
 // AAHA canine and AAHA/AAFP feline life stage guidelines, RWAF for rabbits). No symptoms, no diagnosis.
 export const ANIMALS = [
@@ -135,13 +158,13 @@ export const CARE = {
 
 // visit = PREP type the service registers for; cta = its registration button.
 export const SERVICES = [
-  { id: 'profilaktika', visit: 'apziura', cta: 'Registruotis apžiūrai', name: 'Profilaktika ir vakcinacija', rep: 'Pasiutligės vakcina', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'vakcinacija', match: p => p.k === 'profilaktika' },
+  { id: 'profilaktika', visit: 'apziura', cta: 'Registruotis apžiūrai', name: 'Profilaktika ir vakcinacija', rep: 'Pasiutligės vakcina', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'kates-apziura', photoPos: '56% 50%', match: p => p.k === 'profilaktika' },
   { id: 'diagnostika', visit: 'tyrimai', cta: 'Registruotis tyrimams', name: 'Diagnostika', rep: 'Bendras kraujo tyrimas', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', photo: 'echoskopija', photoPos: '65% 50%', match: p => p.k === 'diagnostika' },
   { id: 'chirurgija', visit: 'operacija', cta: 'Registruotis dėl operacijos', name: 'Chirurgija', rep: 'Katino kastracija', short: 'Sterilizacija ir kastracija, minkštųjų audinių operacijos', photo: 'operacine', photoPos: '33% 50%',
     match: p => p.k === 'chirurgija' },
   { id: 'odontologija', visit: 'dantys', cta: 'Registruotis dantų priežiūrai', name: 'Dantų priežiūra', rep: 'Dantų valymas ultragarsu (su anestezija)', short: 'Burnos apžiūra, dantų valymas ultragarsu, šalinimas', photo: 'dantu-apziura', photoPos: '40% 50%',
     match: p => p.k === 'odontologija' },
-  { id: 'mazieji', visit: 'apziura', cta: 'Registruotis su triušiu ar graužiku', name: 'Triušiai ir graužikai', rep: 'Triušio ar graužiko apžiūra', short: 'Apžiūros, vakcinacija, dantų trumpinimas', photo: 'triusis', match: p => /triuš|graužik/i.test(p.n) },
+  { id: 'mazieji', visit: 'apziura', cta: 'Registruotis su triušiu ar graužiku', name: 'Triušiai ir graužikai', rep: 'Triušio ar graužiko apžiūra', short: 'Apžiūros, vakcinacija, dantų trumpinimas', photo: 'triusio-patikra', photoPos: '42% 50%', match: p => /triuš|graužik/i.test(p.n) },
 ];
 
 // [DEMO] All prices fictional. Category ids match SERVICES where possible.

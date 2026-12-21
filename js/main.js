@@ -1,6 +1,6 @@
 // VETORA site behaviour. Each feature initialises only when its markup exists.
 import { CARE, PRICES, PRICE_SYNONYMS } from './data.js';
-import { explorerPanel, prepPanel, regCard, prepMail, visitService, openStatus } from './render.js';
+import { explorerPanel, prepPanel, regCard, prepMail, visitService, openStatus, hoursText, upcomingExceptions } from './render.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -21,10 +21,19 @@ const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
 // Open-now status + today's row
 (() => {
-  const s = openStatus();
-  $$('[data-open-status]').forEach(el => { el.textContent = s.text; el.dataset.state = s.open ? 'open' : 'closed'; el.classList.add('status'); });
-  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Vilnius', weekday: 'short' }).format(new Date()));
-  $$(`.hours tr[data-day="${day}"]`).forEach(tr => tr.classList.add('is-today'));
+  const show = () => {
+    const s = openStatus();
+    $$('[data-open-status]').forEach(el => { el.textContent = s.text; el.dataset.state = s.open ? 'open' : 'closed'; el.classList.add('status'); });
+    $$('.hours tr').forEach(tr => {
+      const now = tr.dataset.day === String(s.today.day);
+      tr.classList.toggle('is-today', now);
+      if (now && s.today.exception) $('td', tr).textContent = hoursText(s.today);
+    });
+    const soon = upcomingExceptions();
+    $$('[data-holiday-hours]').forEach(el => { el.hidden = !soon.length; if (soon.length) el.textContent = `Pakeistas darbo laikas: ${soon.map(t => t[0].toLowerCase() + t.slice(1)).join('; ')}.`; });
+  };
+  show();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) show(); }); // a tab left open overnight
 })();
 
 // Life-line explorer – signature interaction.
