@@ -54,6 +54,7 @@ let exitCode = 0;
 try {
   for (const v of views) {
     const ctx = await browser.newContext({
+      bypassCSP: true, // the script injects its own style
       viewport: { width: v.w, height: v.h }, isMobile: !!v.mobile, hasTouch: !!v.mobile,
       deviceScaleFactor: v.mobile ? 2 : 1, locale: 'lt-LT', reducedMotion: 'reduce',
     });

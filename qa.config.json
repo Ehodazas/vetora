@@ -40,6 +40,9 @@
     "best-practices": 90,
     "seo": 90
   },
+  "lighthouseSkipAudits": [
+    "is-crawlable"
+  ],
   "sourceDirs": [
     "src",
     "js",

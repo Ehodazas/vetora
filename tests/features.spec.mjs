@@ -11,7 +11,7 @@ test.describe('urgent care @urgent', () => {
     }
     await page.getByTestId('urgent-link').click();
     await expect(page).toHaveURL(/skubi-pagalba\.html$/);
-    await expect(page.getByTestId('urgent-phone')).toHaveAttribute('href', /^tel:\+370/);
+    await expect(page.getByTestId('urgent-phone')).toHaveAttribute('href', '#demo-skambutis');
     await expect(page.getByTestId('demo-warning')).toContainText(/neveikia/);
   });
 
@@ -20,7 +20,7 @@ test.describe('urgent care @urgent', () => {
     await page.goto('kainos.html');
     const call = page.getByTestId('callbar-call');
     await expect(call).toBeInViewport();
-    await expect(call).toHaveAttribute('href', /^tel:/);
+    await expect(call).toHaveAttribute('href', '#demo-skambutis');
   });
 });
 
@@ -87,7 +87,7 @@ test.describe('life-line explorer @explorer', () => {
     const next = page.getByTestId('explorer-next');
     await expect(next.getByRole('link', { name: 'Kaip pasiruošti apžiūrai' })).toHaveAttribute('href', 'vizitas.html?tipas=apziura#pasiruosimas');
     await expect(next.getByRole('link', { name: 'Triušių ir graužikų kainos' })).toHaveAttribute('href', /kainos\.html\?q=/);
-    await expect(next.getByRole('link', { name: /Skambinti/ })).toHaveAttribute('href', /^tel:\+370/);
+    await expect(next.getByRole('link', { name: /Skambinti/ })).toHaveAttribute('href', '#demo-skambutis');
     await next.getByRole('link', { name: 'Triušių ir graužikų kainos' }).click();
     await expect(page.locator('[data-testid="price-row"]:visible').first()).toContainText(/Triuš/);
   });
@@ -154,7 +154,7 @@ test.describe('pricing @pricing', () => {
   test('no match shows the phone fallback', async ({ page }) => {
     await page.goto('kainos.html?q=akupunktura');
     await expect(page.getByTestId('price-empty')).toBeVisible();
-    await expect(page.getByTestId('price-empty').getByRole('link')).toHaveAttribute('href', /^tel:/);
+    await expect(page.getByTestId('price-empty').getByRole('link')).toHaveAttribute('href', '#demo-skambutis');
     await page.getByTestId('price-search').fill('');
     await expect(page.getByTestId('price-empty')).toBeHidden();
     await expect(page.getByTestId('price-count')).toContainText('visos');
@@ -172,7 +172,7 @@ test.describe('visit preparation @prep', () => {
     await expect(panel).not.toContainText(/\d+\s*val\. nevalg/); // no universal fasting rule
     const mail = await page.getByTestId('prep-mail').getAttribute('href');
     expect(decodeURIComponent(mail)).toContain('Vizitas: Operacija ar procedūra su anestezija');
-    await expect(page.getByTestId('prep-call')).toHaveAttribute('href', /^tel:/);
+    await expect(page.getByTestId('prep-call')).toHaveAttribute('href', '#demo-skambutis');
     await expect(page).toHaveURL(/\?tipas=operacija/);
   });
 
@@ -655,4 +655,84 @@ test.describe('registration from profiles and prices @cta', () => {
     await page.getByTestId('price-register').click();
     await expect(page).toHaveURL(/vizitas\.html$/);
   });
+});
+
+// ---------- Polish round: demo calls, indexing, URL input, clock, hover ----------
+const ALL = ['', 'paslaugos.html', 'skubi-pagalba.html', 'kainos.html', 'klinika.html', 'vizitas.html', 'vizitas.html?tipas=skubu', 'kontaktai.html', 'privatumas.html', '404.html'];
+test('demo: no page can start a call, is indexed or runs without the security policy @urgent', async ({ page }) => {
+  for (const p of ALL) {
+    await page.goto(p || './');
+    await expect(page.locator('a[href^="tel:"], a[href^="sms:"]')).toHaveCount(0);
+    expect(await page.locator('body').innerText()).not.toMatch(/\+370 ?[1-9]/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('meta[name="format-detection"]')).toHaveAttribute('content', 'telephone=no');
+    await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', /default-src 'none'; script-src 'self'; style-src 'self'/);
+  }
+});
+test('urgent call opens the notice, also from the keyboard, and gives the focus back @urgent', async ({ page }) => {
+  await page.goto('skubi-pagalba.html');
+  const call = page.getByTestId('urgent-phone'), box = page.getByRole('dialog', { name: 'Skambutis neatliekamas' });
+  await call.click();
+  await expect(box).toBeVisible();
+  await expect(box).toContainText('skambinkite savo veterinarijos klinikai');
+  await page.keyboard.press('Escape');
+  await expect(box).toBeHidden();
+  await call.focus(); await page.keyboard.press('Enter');
+  await expect(box.getByRole('button', { name: 'Supratau' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(box).toBeHidden();
+  await expect(call).toBeFocused();
+  expect(page.url()).toMatch(/skubi-pagalba\.html$/);
+});
+test('call notice works without JavaScript @urgent', async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto('skubi-pagalba.html');
+  await page.getByTestId('urgent-phone').click();
+  await expect(page.locator('#demo-skambutis')).toBeVisible();
+  await ctx.close();
+});
+for (const u of ['./?gyvunas=constructor&etapas=__proto__', './?gyvunas=%E0%A4%A&etapas=toString', 'vizitas.html?tipas=constructor&paslauga=__proto__', 'vizitas.html?tipas=%22%3E%3Cimg%20src=x%3E#%', 'vizitas.html?tipas=operacija&paslauga=dantys#%E0%A4%A', 'kainos.html?k=toString&q=%', 'kontaktai.html#%', 'kontaktai.html#%E0%A4%A'])
+  test(`odd address is harmless: ${u} @prep`, async ({ page }) => {
+    const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+    const base = new URL(test.info().project.use.baseURL).href;
+    await page.goto(new URL(u.split(/[?#]/)[0], base).href + u.slice(u.search(/[?#]/)));
+    await expect(page.locator('h1')).toBeVisible();
+    if (u.startsWith('./')) { await expect(page.locator('#a-suo')).toBeChecked(); await expect(page.getByTestId('explorer-panel')).toContainText('Maždaug 1–7 metai'); }
+    if (u.includes('tipas=operacija')) { await expect(page.locator('#t-operacija')).toBeChecked(); expect(decodeURIComponent(await page.getByTestId('prep-mail').getAttribute('href'))).not.toContain('Paslauga:'); }
+    else if (u.startsWith('vizitas')) await expect(page.locator('#t-apziura')).toBeChecked();
+    if (u.startsWith('kainos')) await expect(page.locator('.price-cats button[aria-pressed="true"]')).toHaveText('Visos');
+    expect(errors).toEqual([]);
+  });
+test('an open page follows the clock: closing time, midnight and the end of a holiday @hours', async ({ page }) => {
+  const status = page.locator('.page-head__intro[data-open-status]'), row = page.getByTestId('hours-table').locator('tr.is-today');
+  await page.clock.install({ time: new Date('2026-12-23T19:59:20+02:00') }); // Wednesday
+  await page.goto('kontaktai.html');
+  await expect(status).toHaveText('Dabar atidaryta, iki 20:00');
+  await page.clock.runFor(61_000);
+  await expect(status).toHaveText('Šiuo metu uždaryta, atidarysime pirmadienį 8:00');
+  await page.clock.fastForward('04:00:00'); // past midnight: 24 December
+  await expect(status).toHaveText(/Šiandien nedirbame \(Kūčios\)/);
+  await expect(row).toHaveText(/Ketvirtadienis.*Nedirbame/);
+  await page.clock.fastForward('24:00:00'); // 25 December: Thursday's row shows its usual hours again
+  await expect(row).toHaveText(/Penktadienis.*Nedirbame/);
+  await expect(page.locator('.hours tr[data-day="4"] td')).toHaveText('8:00–20:00');
+});
+test('service rows answer hover and keyboard focus in 200 ms, still with reduced motion @services @reduced-motion', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'pointer and keyboard');
+  const row = page.locator('.svc-index a').nth(1), read = () => row.evaluate(a => ({ line: getComputedStyle(a, '::after').transform, time: getComputedStyle(a, '::after').transitionDuration, name: getComputedStyle(a.querySelector('.svc-row__name')).transform }));
+  await page.goto('./');
+  expect(await read()).toEqual({ line: 'matrix(0, 0, 0, 1, 0, 0)', time: '0.2s', name: 'none' });
+  await row.scrollIntoViewIfNeeded();
+  const before = await row.boundingBox();
+  await row.hover();
+  await expect.poll(async () => (await read()).name).toBe('matrix(1, 0, 0, 1, 6, 0)');
+  expect(await row.boundingBox()).toEqual(before); // nothing around it moves
+  await page.mouse.move(2, 2);
+  await page.locator('.svc-index a').first().focus(); await page.keyboard.press('Tab');
+  await expect.poll(async () => (await read()).name).toBe('matrix(1, 0, 0, 1, 6, 0)');
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.reload();
+  await row.hover();
+  await expect.poll(async () => (await read()).line).toBe('none');
+  expect((await read()).name).toBe('none');
 });

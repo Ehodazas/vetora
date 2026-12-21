@@ -2,6 +2,11 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- [DEMO] fictional clinic: open by direct link, kept out of search results; remove both for a real clinic -->
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Registracija vizitui veterinarijos klinikoje | VETORA</title>
 <meta name="description" content="Registracija telefonu arba el. paštu. Ką atsivežti ir kaip pasiruošti apžiūrai, vakcinacijai, operacijai, dantų valymui ar tyrimams. Su šaltiniais.">
@@ -51,7 +56,7 @@
   <div class="reg-card" id="registracija" data-reg-card data-own-actions data-testid="reg-card" aria-live="polite"><h2 class="reg-card__title">Registruokitės telefonu arba el. paštu</h2>
     <p class="reg-card__meta">Vizitas: <strong data-testid="reg-type">Profilaktinė apžiūra ar vakcinacija</strong></p>
     <div class="prep-actions">
-      <a class="btn btn--primary" href="tel:+37060000000" data-testid="prep-call">Skambinti</a>
+      <a class="btn btn--primary" href="#demo-skambutis" data-testid="prep-call">Skambinti</a>
       <a class="btn btn--quiet" href="mailto:registratura@vetora.example?subject=Vizitas%3A%20Profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija&amp;body=Laba%20diena%2C%0A%0Anor%C4%97%C4%8Diau%20u%C5%BEsiregistruoti%20vizitui%3A%20profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija.%0AGyv%C5%ABnas%20(r%C5%AB%C5%A1is%2C%20am%C5%BEius)%3A%0ATinkamos%20dienos%20ir%20laikas%3A%0ATelefonas%3A%0A%0AA%C4%8Di%C5%AB" data-testid="prep-mail">Rašyti el. laišką</a>
     </div>
     <p class="reg-card__note">Registratūra dirba I–V 8–20, VI 9–15 val., per šventes nedirba. Vizito laiką suderinsite su registratūra.</p></div>
@@ -98,7 +103,7 @@
     <div>
       <h2 class="site-footer__h">Kontaktai</h2>
       <!-- [DEMO] contacts -->
-      <p><a href="tel:+37060000000">+370 600 00000</a><br><a href="mailto:registratura@vetora.example">registratura@vetora.example</a><br>Pavyzdinė g. 12, Vilnius</p>
+      <p><a href="#demo-skambutis">+370 000 00000</a><br><a href="mailto:registratura@vetora.example">registratura@vetora.example</a><br>Pavyzdinė g. 12, Vilnius</p>
     </div>
     <div>
       <h2 class="site-footer__h">Darbo laikas</h2>
@@ -111,9 +116,17 @@
   <p class="wrap site-footer__demo">Demonstracinė svetainė. Tikru skubiu atveju kreipkitės į artimiausią veikiančią veterinarijos kliniką.</p>
 </footer>
 <nav class="callbar is-away" aria-label="Greiti veiksmai">
-  <a class="callbar__call" href="tel:+37060000000" data-testid="callbar-call">Skambinti</a>
+  <a class="callbar__call" href="#demo-skambutis" data-testid="callbar-call">Skambinti</a>
   <a class="callbar__prep" href="mailto:registratura@vetora.example?subject=Vizitas%3A%20Profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija&amp;body=Laba%20diena%2C%0A%0Anor%C4%97%C4%8Diau%20u%C5%BEsiregistruoti%20vizitui%3A%20profilaktin%C4%97%20ap%C5%BEi%C5%ABra%20ar%20vakcinacija.%0AGyv%C5%ABnas%20(r%C5%AB%C5%A1is%2C%20am%C5%BEius)%3A%0ATinkamos%20dienos%20ir%20laikas%3A%0ATelefonas%3A%0A%0AA%C4%8Di%C5%AB" data-testid="callbar-mail">Rašyti el. laišką</a>
 </nav>
+<dialog class="demo-call" id="demo-skambutis" aria-labelledby="demo-call-title">
+  <form method="dialog">
+    <h2 class="demo-call__title" id="demo-call-title">Skambutis neatliekamas</h2>
+    <p>VETORA – demonstracinė klinika, jos telefono numeris išgalvotas.</p>
+    <p><strong>Jei gyvūnui reikia pagalbos dabar,</strong> skambinkite savo veterinarijos klinikai arba artimiausiai budinčiai klinikai.</p>
+    <button class="btn btn--primary" type="submit" autofocus>Supratau</button>
+  </form>
+</dialog>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

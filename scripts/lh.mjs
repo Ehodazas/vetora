@@ -20,6 +20,10 @@ mkdirSync('.qa', { recursive: true });
 const MIN = { performance: 90, accessibility: 95, 'best-practices': 90, seo: 90,
   ...(existsSync('qa.config.json') ? JSON.parse(readFileSync('qa.config.json', 'utf8')).lighthouseMin : {}) };
 
+// Single audits left out on purpose (e.g. is-crawlable on a noindex demo); every other audit and the thresholds stay.
+const SKIP = (existsSync('qa.config.json') && JSON.parse(readFileSync('qa.config.json', 'utf8')).lighthouseSkipAudits) || [];
+if (SKIP.length) console.log(`Lighthouse audits skipped by qa.config.json: ${SKIP.join(', ')}`);
+
 let failed = 0;
 let chrome;
 try {
@@ -32,7 +36,7 @@ try {
 try {
   for (const url of urls) {
     try {
-      const flags = { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'] };
+      const flags = { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'], ...(SKIP.length ? { skipAudits: SKIP } : {}) };
       const name = (new URL(url).pathname.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home') + (desktop ? '-desktop' : '');
       const reports = [];
       for (let i = 0; i < RUNS; i++) {

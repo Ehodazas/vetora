@@ -3,8 +3,10 @@
 
 export const CLINIC = {
   name: 'VETORA',
-  phone: '+370 600 00000', // [DEMO] non-functional demo number
-  phoneHref: 'tel:+37060000000',
+  // [DEMO] Nobody can be reached by accident: no Lithuanian number starts with 0 after +370, and call links open a notice
+  // instead of the dialler. A real clinic sets its number and phoneHref 'tel:+370…'; the notice then disappears by itself.
+  phone: '+370 000 00000',
+  phoneHref: '#demo-skambutis',
   email: 'registratura@vetora.example', // [DEMO] reserved .example domain
   address: 'Pavyzdinė g. 12, Vilnius', // [DEMO]
   mapHref: 'https://www.openstreetmap.org/search?query=Vilnius', // [DEMO] address is fictional
@@ -158,13 +160,13 @@ export const CARE = {
 
 // visit = PREP type the service registers for; cta = its registration button.
 export const SERVICES = [
-  { id: 'profilaktika', visit: 'apziura', cta: 'Registruotis apžiūrai', name: 'Profilaktika ir vakcinacija', rep: 'Pasiutligės vakcina', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'kates-apziura', photoPos: '56% 50%', match: p => p.k === 'profilaktika' },
-  { id: 'diagnostika', visit: 'tyrimai', cta: 'Registruotis tyrimams', name: 'Diagnostika', rep: 'Bendras kraujo tyrimas', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', photo: 'echoskopija', photoPos: '65% 50%', match: p => p.k === 'diagnostika' },
-  { id: 'chirurgija', visit: 'operacija', cta: 'Registruotis dėl operacijos', name: 'Chirurgija', rep: 'Katino kastracija', short: 'Sterilizacija ir kastracija, minkštųjų audinių operacijos', photo: 'operacine', photoPos: '33% 50%',
+  { id: 'profilaktika', visit: 'apziura', cta: 'Registruotis apžiūrai', name: 'Profilaktika ir vakcinacija', rep: 'Pasiutligės vakcina', short: 'Apžiūros, vakcinos, ženklinimas, parazitų prevencija', photo: 'kates-apziura', match: p => p.k === 'profilaktika' },
+  { id: 'diagnostika', visit: 'tyrimai', cta: 'Registruotis tyrimams', name: 'Diagnostika', rep: 'Bendras kraujo tyrimas', short: 'Kraujo ir šlapimo tyrimai, echoskopija, rentgenas', photo: 'echoskopija', match: p => p.k === 'diagnostika' },
+  { id: 'chirurgija', visit: 'operacija', cta: 'Registruotis dėl operacijos', name: 'Chirurgija', rep: 'Katino kastracija', short: 'Sterilizacija ir kastracija, minkštųjų audinių operacijos', photo: 'operacine',
     match: p => p.k === 'chirurgija' },
-  { id: 'odontologija', visit: 'dantys', cta: 'Registruotis dantų priežiūrai', name: 'Dantų priežiūra', rep: 'Dantų valymas ultragarsu (su anestezija)', short: 'Burnos apžiūra, dantų valymas ultragarsu, šalinimas', photo: 'dantu-apziura', photoPos: '40% 50%',
+  { id: 'odontologija', visit: 'dantys', cta: 'Registruotis dantų priežiūrai', name: 'Dantų priežiūra', rep: 'Dantų valymas ultragarsu (su anestezija)', short: 'Burnos apžiūra, dantų valymas ultragarsu, šalinimas', photo: 'dantu-apziura',
     match: p => p.k === 'odontologija' },
-  { id: 'mazieji', visit: 'apziura', cta: 'Registruotis su triušiu ar graužiku', name: 'Triušiai ir graužikai', rep: 'Triušio ar graužiko apžiūra', short: 'Apžiūros, vakcinacija, dantų trumpinimas', photo: 'triusio-patikra', photoPos: '42% 50%', match: p => /triuš|graužik/i.test(p.n) },
+  { id: 'mazieji', visit: 'apziura', cta: 'Registruotis su triušiu ar graužiku', name: 'Triušiai ir graužikai', rep: 'Triušio ar graužiko apžiūra', short: 'Apžiūros, vakcinacija, dantų trumpinimas', photo: 'triusio-patikra', match: p => /triuš|graužik/i.test(p.n) },
 ];
 
 // [DEMO] All prices fictional. Category ids match SERVICES where possible.

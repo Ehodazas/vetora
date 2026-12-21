@@ -31,6 +31,16 @@ const barAction = f => f === 'vizitas.html' ? `<a class="callbar__prep" href="${
   : f === 'skubi-pagalba.html' ? '<a class="callbar__prep" href="vizitas.html">Pasiruošti vizitui</a>'
   : '<a class="callbar__prep" href="vizitas.html" data-testid="callbar-register">Registruotis vizitui</a>';
 
+// [DEMO] Opened by every call link while the clinic has no real number. Without JavaScript the link's #target shows it.
+const DEMO_CALL = `<dialog class="demo-call" id="demo-skambutis" aria-labelledby="demo-call-title">
+  <form method="dialog">
+    <h2 class="demo-call__title" id="demo-call-title">Skambutis neatliekamas</h2>
+    <p>VETORA – demonstracinė klinika, jos telefono numeris išgalvotas.</p>
+    <p><strong>Jei gyvūnui reikia pagalbos dabar,</strong> skambinkite savo veterinarijos klinikai arba artimiausiai budinčiai klinikai.</p>
+    <button class="btn btn--primary" type="submit" autofocus>Supratau</button>
+  </form>
+</dialog>`;
+
 let count = 0;
 function page(f) {
   const raw = readFileSync(`src/pages/${f}`, 'utf8');
@@ -47,6 +57,7 @@ function page(f) {
     .replace('{{barAction}}', () => barAction(f))
     .replace('{{barClass}}', content.includes('data-own-actions="register"') ? ' is-call' : content.includes('data-own-actions') ? ' is-away' : '')
     .replace('{{contactCurrent}}', meta.nav === 'kontaktai' ? ' aria-current="page"' : '')
+    .replace('{{demoCall}}', () => CLINIC.phoneHref.startsWith('#') ? DEMO_CALL : '')
     .replace('{{head}}', () => meta.head || '')
     .replace('{{content}}', () => content));
   for (let i = 0; ; i++) { // Windows may hold a page open for a moment (antivirus, preview server)

@@ -2,6 +2,11 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- [DEMO] fictional clinic: open by direct link, kept out of search results; remove both for a real clinic -->
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
@@ -72,6 +77,7 @@
   <a class="callbar__call" href="{{phoneHref}}" data-testid="callbar-call">Skambinti</a>
   {{barAction}}
 </nav>
+{{demoCall}}
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
