@@ -273,7 +273,7 @@ test.describe('service photo peek @services', () => {
     }
     await page.waitForTimeout(300);
     const top = await page.$$eval('.svc-peek img', imgs => imgs.reduce((a, b) => (+b.style.zIndex > +a.style.zIndex ? b : a)).getAttribute('src'));
-    expect(top).toContain('team-1');
+    expect(top).toContain('operacine');
   });
 });
 
@@ -428,7 +428,7 @@ test.describe('audit follow-up @services', () => {
     test.skip(isMobile, 'desktop hover');
     await page.goto('./');
     const top = () => page.$$eval('.svc-peek img', imgs => imgs.reduce((a, b) => (+b.style.zIndex > +a.style.zIndex ? b : a)).getAttribute('src'));
-    for (const [from, to, photo] of [['diagnostika', 'chirurgija', 'team-1'], ['chirurgija', 'odontologija', 'team-2'], ['odontologija', 'chirurgija', 'team-1'], ['mazieji', 'odontologija', 'team-2']]) {
+    for (const [from, to, photo] of [['diagnostika', 'chirurgija', 'operacine'], ['chirurgija', 'odontologija', 'dantu-apziura'], ['odontologija', 'chirurgija', 'operacine'], ['mazieji', 'odontologija', 'dantu-apziura']]) {
       await page.locator(`.svc-index a[href$="#${from}"]`).hover();
       await page.locator(`.svc-index a[href$="#${to}"]`).hover();
       await expect.poll(top).toContain(photo);
