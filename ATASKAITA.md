@@ -21,7 +21,7 @@ Demonstracinė išgalvotos Vilniaus veterinarijos klinikos svetainė: 8 puslapia
 | Klaviatūra, 200–400 % mastelis, „Safari“ variklis | klaidų nerasta (40 klaviatūros ir mastelio, 16 „Safari“ variklio patikrų) |
 | Publikuojamos priklausomybės | svetainė jų nenaudoja (`npm audit --omit=dev`: 0) |
 
-P – našumas, A – prieinamumas, BP – geroji praktika. SEO vertinamas be vieno kriterijaus, `is-crawlable`: jis baudžia už sąmoningai naudojamą `noindex`. Kiti SEO kriterijai tikrinami, riba lieka 90. Su šiuo kriterijumi įvertis būtų apie 54–58.
+P – našumas, A – prieinamumas, BP – geroji praktika. SEO vertinamas be vieno kriterijaus, `is-crawlable`: jis baudžia už sąmoningai naudojamą `noindex`. Kiti SEO kriterijai tikrinami, riba lieka 90. Įskaitant šį kriterijų, įvertis būtų gerokai mažesnis už 90.
 
 ## Saugumas
 - CSP per `meta`: leidžiami tik pačios svetainės ištekliai, be įterptų skriptų ir stilių. HTTPS privalomas.
